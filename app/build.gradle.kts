@@ -3,15 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.simulafin"
-    compileSdk {
-        version = release(37)
-    }
+    namespace = "com.simulafin"
+    compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.simulafin"
+        applicationId = "com.simulafin"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -20,9 +18,7 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = false
         }
     }
     compileOptions {
