@@ -1,7 +1,7 @@
 package com.simulafin.clases
 
 data class Usuario(
-    val id: Int = 0,
-    val nombre: String = "",
-    val email: String = ""
+    val idUsuario: Int = 0,
+    val nombreUsuario: String = "",
+    val claveUsuario: String = ""
 )

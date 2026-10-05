@@ -1,7 +1,9 @@
 package com.simulafin.clases
 
 data class DetalleSimulacion(
-    val id: Int = 0,
-    val simulacionId: Int = 0,
-    val descripcion: String = ""
+    val idDetalle: Int = 0,
+    val idSim: Int = 0,
+    val idItem: Int? = null,
+    val nombreItem: String = "",
+    val valorItem: Int = 0
 )
