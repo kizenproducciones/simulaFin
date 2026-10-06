@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">SimulaFin</string>
+    <string-array name="lista_opciones_simulacion">
+        <item>Seleccionar opción...</item>
+        <item>Escenario 1</item>
+        <item>Escenario 2</item>
+    </string-array>
 </resources>
