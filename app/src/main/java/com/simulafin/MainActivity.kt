@@ -11,10 +11,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // Iniciar LoginActivity al arrancar para solicitar usuario y contraseña
-        val intentLogin = Intent(this, LoginActivity::class.java)
-        startActivity(intentLogin)
-
         val btnSimulaciones = findViewById<Button>(R.id.btnSimulaciones)
         btnSimulaciones.setOnClickListener {
             val intentSimulaciones = Intent(this, SimulacionActivity::class.java)

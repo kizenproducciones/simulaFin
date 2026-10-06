@@ -3,8 +3,25 @@ package com.simulafin.clases
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import java.io.File
 
-class BaseDatosHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+
+    /**
+     * Verifica si la base de datos 'simulafin.db' existe.
+     * Si no existe, la crea llamando a writableDatabase (que desencadena onCreate).
+     * @return true si la base fue creada por primera vez, false si ya existía.
+     */
+    fun generaBaseDatos(): Boolean {
+        val dbFile: File = context.getDatabasePath(DATABASE_NAME)
+        return if (!dbFile.exists()) {
+            val db = this.writableDatabase
+            db.close()
+            true
+        } else {
+            false
+        }
+    }
 
     override fun onCreate(db: SQLiteDatabase?) {
         db?.execSQL(
@@ -82,7 +99,7 @@ class BaseDatosHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAM
     }
 
     companion object {
-        private const val DATABASE_NAME = "simulafin.db"
+        const val DATABASE_NAME = "simulafin.db"
         private const val DATABASE_VERSION = 1
     }
 }
