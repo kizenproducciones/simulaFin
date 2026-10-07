@@ -11,10 +11,79 @@
         android:id="@+id/tvTituloOutput"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="1dp"
         android:text="Fragment Salida Simulación"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/txtTotalItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Total Mensual Items"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
+
+    <EditText
+        android:id="@+id/txtTotalMeses"
+        android:layout_width="128dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Total Meses"
+        android:inputType="number"
+        app:layout_constraintStart_toEndOf="@+id/txtTotalItems"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
+
+    <EditText
+        android:id="@+id/txtExcedente"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Excedente"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtTotalMeses" />
+
+    <TextView
+        android:id="@+id/txvResultado"
+        android:layout_width="340dp"
+        android:layout_height="82dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="2dp"
+        android:text="Con el monto total de______ de la cuenta__________y el total de items de gasto de _________tiene una duración de ______meses y un excedente de_______"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtExcedente" />
+
+    <Button
+        android:id="@+id/btnGuardaSim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="2dp"
+        android:text="Guardar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
+
+    <Button
+        android:id="@+id/btnRecalcula"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="2dp"
+        android:text="Recalcular"
+        app:layout_constraintStart_toEndOf="@+id/btnGuardaSim"
+        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

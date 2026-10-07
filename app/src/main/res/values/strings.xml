@@ -1,8 +1,26 @@
 <resources>
     <string name="app_name">SimulaFin</string>
     <string-array name="lista_opciones_simulacion">
-        <item>Seleccionar opción...</item>
+        <item>Seleccionar Simulación...</item>
         <item>Escenario 1</item>
         <item>Escenario 2</item>
+    </string-array>
+    <string-array name="lista_opciones_cuentas">
+        <item>Seleccionar Cuenta...</item>
+        <item>Cuenta 1</item>
+        <item>Cuenta 2</item>
+    </string-array>
+    <string-array name="lista_items">
+        <item>Seleccionar Item...</item>
+        <item>item 1</item>
+        <item>item 2</item>
+    </string-array>
+    <string-array name="items_por_defecto">
+        <item>Luz - $15.000</item>
+        <item>Agua - $8.000</item>
+        <item>Internet - $25.000</item>
+        <item>Mercaderia - $200.000</item>
+        <item>Gastos comunes - 50.000</item>
+
     </string-array>
 </resources>

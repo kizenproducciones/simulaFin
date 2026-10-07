@@ -6,20 +6,24 @@
     android:orientation="vertical"
     tools:context=".SimulacionActivity">
 
-    <!-- Fragmento de entrada de datos (Arriba) -->
+    <!-- CONFIGURACION DE PROPORCION DE ALTURAS ENTRE FRAGMENTS: -->
+    <!-- layout_weight="3" EN INPUT Y layout_weight="2" EN OUTPUT DISTRIBUYE LA PANTALLA EN EXACTAMENTE 60% ARRIBA Y 40% ABAJO. -->
+    <!-- PARA AJUSTAR LA ALTURA, MODIFICAR LOS VALORES DE layout_weight O CAMBIAR layout_height A UN VALOR FIJO EN DP. -->
+
+    <!-- Fragmento de entrada de datos (Arriba: Ocupa el 60% del alto) -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/containerInput"
         android:name="com.simulafin.fragments.SimulacionInputFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="3" />
 
-    <!-- Fragmento de salida de resultados (Abajo) -->
+    <!-- Fragmento de salida de resultados (Abajo: Ocupa el 40% del alto) -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/containerOutput"
         android:name="com.simulafin.fragments.SimulacionOutputFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="2" />
 
 </LinearLayout>
