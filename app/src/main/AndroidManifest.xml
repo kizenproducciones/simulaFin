@@ -29,6 +29,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".MenuSimActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".RegistroActivity"
             android:exported="false" />
 
@@ -42,6 +46,18 @@
 
         <activity
             android:name=".SimulacionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".InputSimCuentaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".InputSimItemsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".OutSimResumenActivity"
             android:exported="false" />
 
         <activity
