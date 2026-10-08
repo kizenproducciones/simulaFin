@@ -12,9 +12,34 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val btnSimulaciones = findViewById<Button>(R.id.btnSimulaciones)
+        val btnCuentas = findViewById<Button>(R.id.btnCuentas)
+        val btnItems = findViewById<Button>(R.id.btnItems)
+        val btnRegistro = findViewById<Button>(R.id.btnRegistro)
+        val btnRespaldo = findViewById<Button>(R.id.btnRespaldo)
+
         btnSimulaciones.setOnClickListener {
-            val intentSimulaciones = Intent(this, SimulacionActivity::class.java)
-            startActivity(intentSimulaciones)
+            val intent = Intent(this, MenuSimActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCuentas.setOnClickListener {
+            val intent = Intent(this, CuentasActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnItems.setOnClickListener {
+            val intent = Intent(this, ItemsActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnRegistro.setOnClickListener {
+            val intent = Intent(this, RegistroActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnRespaldo.setOnClickListener {
+            val intent = Intent(this, RespaldoActivity::class.java)
+            startActivity(intent)
         }
     }
 }

@@ -1,0 +1,62 @@
+===================================================================================
+                  FLUJO COMPLETO DE NAVEGACIÓN - SIMULAFIN
+===================================================================================
+
+1. PANTALLA: LoginActivity (Pantalla Inicial de Lanzamiento)
+   - Botón: btnIngresar
+     └─> Llama a: MainActivity (Tras validar usuario y contraseña)
+
+
+2. PANTALLA: MainActivity (Menú Principal de Inicio)
+   - Botón: btnSimulaciones
+     └─> Llama a: MenuSimActivity (Submenú de opciones de simulación)
+   - Botón: btnCuentas
+     └─> Llama a: CuentasActivity (Gestión de cuentas financieras)
+   - Botón: btnItems
+     └─> Llama a: ItemsActivity (Catálogo de ítems de egreso)
+   - Botón: btnRegistro
+     └─> Llama a: RegistroActivity (Formulario de registro de usuario)
+   - Botón: btnRespaldo
+     └─> Llama a: RespaldoActivity (Gestión de copias de seguridad BD)
+
+
+3. PANTALLA: MenuSimActivity (Submenú de Simulación)
+   - Botón: btnPasoApaso
+     └─> Llama a: InputSimCuentaActivity (Paso 1 de la simulación por etapas)
+   - Botón: btnSintesis
+     └─> Llama a: SimulacionActivity (Vista integradora 60% / 40% en pantalla)
+   - Botón: btnMenuPrincipal
+     └─> Llama a: MainActivity (Regresa al Menú Principal)
+
+
+4. PANTALLA: InputSimCuentaActivity (Simulación Paso a Paso - Paso 1: Cuenta y Monto)
+   - Botón: btnOkCuenta
+     └─> Llama a: InputSimItemsActivity (Avanza al Paso 2: Ítems)
+
+
+5. PANTALLA: InputSimItemsActivity (Simulación Paso a Paso - Paso 2: Selección de Ítems)
+   - Botón: btnOkItems
+     └─> Llama a: OutSimResumenActivity (Avanza al Paso 3: Resultados)
+
+
+6. PANTALLA: OutSimResumenActivity (Simulación Paso a Paso - Paso 3: Resumen Final)
+   - Botón: btnItems ("Volver a Ítems")
+     └─> Llama a: InputSimItemsActivity (Regresa al Paso 2)
+   - Botón: btnSim ("Volver a Simulación Cuenta")
+     └─> Llama a: InputSimCuentaActivity (Regresa al Paso 1)
+   - Botón: btnMenu ("Volver a Menú")
+     └─> Llama a: MenuSimActivity (Regresa al Submenú de Simulación)
+
+
+7. PANTALLA: SimulacionActivity (Vista Síntesis Integradora)
+   - Contiene 2 Fragmentos integrados verticalmente:
+     ├─ Arriba (60%): SimulacionInputFragment (Entrada de variables)
+     └─ Abajo (40%):  SimulacionOutputFragment (Resultados proyectados)
+
+
+8. PANTALLA: RegistroActivity (Registro de Usuarios)
+   - Botón: btnResapaldar
+     └─> Llama a: RespaldoActivity
+   - Botón: btnRecuperar
+     └─> Llama a: RespaldoActivity
+
