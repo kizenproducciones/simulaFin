@@ -1,0 +1,55 @@
+Flujo de Trabajo Diario Recomendado
+1. Antes de empezar a programar 
+(Al inicio del día o de cada tarea):
+Siempre ejecuta un pull para descargarte los cambios que haya subido tu compañero:
+
+	git pull
+
+¿Por qué? Esto garantiza que siempre estés trabajando sobre la versión más actualizada del proyecto y evita conflictos de código (merge conflicts).
+
+2. Durante y al finalizar tu trabajo:
+
+	git add .
+	git commit -m "Descripción clara de lo que agregaste o corregiste"
+	git push
+-------------------- CLONAR REPOSITORIO -------------------
+git clone https://github.com/kizenproducciones/simulaFin.git
+
+
+
+Vía ventana emergente (Navegador) - Lo más común: Al ejecutar git clone (o al intentar abrirlo en Android Studio), se abrirá automáticamente una ventana emergente de GitHub Credential Manager pidiéndole hacer clic en "Sign in with your browser". Solo debe hacer clic ahí, iniciar sesión con su cuenta de GitHub en el navegador, autorizar y listo.
+
+
+Username: Su usuario de GitHub.
+Password: Su Token de Acceso Personal (PAT) de GitHub (no su contraseña normal).
+
+🔑 Pasos para generar el Token en GitHub:
+1.Iniciar sesión: Entrar a https://github.com e iniciar sesión con su cuenta.
+2.Ir a Configuración:
+◦
+Hacer clic en su foto de perfil (esquina superior derecha).
+◦
+Seleccionar Settings (Configuración).
+3.Ir a Developer Settings:
+◦En el menú lateral izquierdo, deslizarse hasta el final y hacer clic en Developer settings.
+4.Crear Token:
+◦En el menú izquierdo, hacer clic en Personal access tokens ➡️ Tokens (classic).
+◦Hacer clic en el botón desplegable Generate new token y elegir Generate new token (classic).
+5.Configurar el Token:
+◦Note (Nombre): Escribir una descripción (por ejemplo: Android Studio Mi PC).
+◦Expiration (Expiración): Elegir la duración deseada (por ejemplo, 90 days o No expiration).
+◦Select scopes (Permisos): Marcar la casilla repo (esto selecciona todos los permisos necesarios para leer y escribir en repositorios).
+6.Generar y Copiar:
+◦
+Deslizarse hasta el final y hacer clic en el botón verde Generate token.
+◦
+⚠️ MUY IMPORTANTE: Copiar el código que aparece (empieza por ghp_...) y guardarlo en un lugar seguro. GitHub solo lo mostrará esta vez.
+💡 ¿Cómo usar el token?
+Cuando Git o Android Studio le pida la contraseña (Password), deberá pegar ese código token en lugar de su contraseña normal.
+
+
+
+
+
+	
+

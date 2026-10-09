@@ -1,0 +1,47 @@
+app/
+└── src/
+    └── main/
+        ├── java/
+        │   └── com/
+        │       └── simulafin/
+        │           ├── clases/
+        │           │   ├── Usuario.kt
+        │           │   ├── Cuenta.kt
+        │           │   ├── Item.kt
+        │           │   ├── Simulacion.kt
+        │           │   ├── DetalleSimulacion.kt
+        │           │   ├── BaseDatosHelper.kt
+        │           │   └── GestorRespaldo.kt
+        │           │
+        │           ├── fragments/
+        │           │   ├── SimulacionInputFragment.kt
+        │           │   └── SimulacionOutputFragment.kt
+        │           │
+        │           ├── interfaces/
+        │           │   ├── OnSimulacionDatosListener.kt
+        │           │   └── OnItemClickListener.kt
+        │           │
+        │           ├── LoginActivity.kt
+        │           ├── RegistroActivity.kt
+        │           ├── MainActivity.kt
+        │           ├── CuentasActivity.kt
+        │           ├── ItemsActivity.kt
+        │           ├── SimulacionActivity.kt
+        │           ├── ConsultaSimulacionesActivity.kt
+        │           └── RespaldoActivity.kt
+        │
+        └── res/
+            └── layout/
+                ├── activity_login.xml
+                ├── activity_registro.xml
+                ├── activity_main.xml
+                ├── activity_cuentas.xml
+                ├── activity_items.xml
+                ├── activity_simulacion.xml
+                ├── activity_consulta_simulaciones.xml
+                ├── activity_respaldo.xml
+                ├── fragment_simulacion_input.xml
+                ├── fragment_simulacion_output.xml
+                ├── item_cuenta.xml
+                ├── item_egreso.xml
+                └── item_simulacion.xml

@@ -1,0 +1,717 @@
+FECHA: 05/10/2026 19:56:00
+PROYECTO: SimulaFin - Codigo Base
+
+TABLA DE ARCHIVOS:
+| Nombre | Extension | Ruta | Utilidad |
+| MainActivity | .kt | app/src/main/java/com/simulafin/ | Menú principal y punto de arranque |
+| LoginActivity | .kt | app/src/main/java/com/simulafin/ | Autenticación y solicitud de clave |
+| RegistroActivity | .kt | app/src/main/java/com/simulafin/ | Registro de nuevos usuarios |
+| CuentasActivity | .kt | app/src/main/java/com/simulafin/ | Gestión CRUD de cuentas de proyectos |
+| ItemsActivity | .kt | app/src/main/java/com/simulafin/ | Catálogo de ítems de egreso |
+| SimulacionActivity | .kt | app/src/main/java/com/simulafin/ | Orquestación de simulaciones |
+| ConsultaSimulacionesActivity | .kt | app/src/main/java/com/simulafin/ | Historial de escenarios guardados |
+| RespaldoActivity | .kt | app/src/main/java/com/simulafin/ | Exportación e importación de la BD |
+| SimulacionInputFragment | .kt | app/src/main/java/com/simulafin/fragments/ | Captura de variables de escenario |
+| SimulacionOutputFragment | .kt | app/src/main/java/com/simulafin/fragments/ | Presentación de meses y excedente |
+| OnSimulacionDatosListener | .kt | app/src/main/java/com/simulafin/interfaces/ | Evento Fragment a Activity |
+| OnItemClickListener | .kt | app/src/main/java/com/simulafin/interfaces/ | Evento de selección en listas |
+| BaseDatosHelper | .kt | app/src/main/java/com/simulafin/clases/ | Administración del esquema SQLite |
+| GestorRespaldo | .kt | app/src/main/java/com/simulafin/clases/ | Operaciones backup y validación |
+| Usuario | .kt | app/src/main/java/com/simulafin/clases/ | Entidad modelo Usuario |
+| Cuenta | .kt | app/src/main/java/com/simulafin/clases/ | Entidad modelo Cuenta |
+| Item | .kt | app/src/main/java/com/simulafin/clases/ | Entidad modelo Item de egreso |
+| Simulacion | .kt | app/src/main/java/com/simulafin/clases/ | Entidad cabecera de Simulación |
+| DetalleSimulacion | .kt | app/src/main/java/com/simulafin/clases/ | Entidad renglón de Simulación |
+| AndroidManifest | .xml | app/src/main/ | Registro oficial de componentes |
+| activity_main | .xml | app/src/main/res/layout/ | UI de Menú principal |
+| activity_login | .xml | app/src/main/res/layout/ | UI de Formulario de inicio sesión |
+| activity_registro | .xml | app/src/main/res/layout/ | UI de Formulario de registro |
+| activity_cuentas | .xml | app/src/main/res/layout/ | UI de Lista de cuentas |
+| activity_items | .xml | app/src/main/res/layout/ | UI de Catálogo de ítems |
+| activity_simulacion | .xml | app/src/main/res/layout/ | UI Contenedor de simulación |
+| activity_consulta_simulaciones | .xml | app/src/main/res/layout/ | UI de Historial de simulaciones |
+| activity_respaldo | .xml | app/src/main/res/layout/ | UI de Copias de seguridad BD |
+| fragment_simulacion_input | .xml | app/src/main/res/layout/ | UI de Entrada de datos |
+| fragment_simulacion_output | .xml | app/src/main/res/layout/ | UI de Resultados proyectados |
+| item_cuenta | .xml | app/src/main/res/layout/ | UI Renglón de cuenta en lista |
+| item_egreso | .xml | app/src/main/res/layout/ | UI Renglón de ítem en lista |
+| item_simulacion | .xml | app/src/main/res/layout/ | UI Renglón de simulación en lista |
+
+
+FLUJO COMPLETO DE APLICACION:
+    1. INICIO Y AUTENTICACION
+        Al abrir la aplicación, MainActivity arranca en onCreate() y llama inmediatamente a LoginActivity mediante un Intent.
+        En LoginActivity, el usuario ingresa su nombreUsuario y claveUsuario en los campos etUsuario y etPassword.
+        Se presiona el botón btnIngresar, el cual valida las credenciales consultando la tabla 'Usuario' a través de BaseDatosHelper.
+        Si la validación es correcta, LoginActivity finaliza con finish() y devuelve el control a MainActivity.
+        Si es la primera vez que se usa la app en el dispositivo, se navega hacia RegistroActivity para insertar el primer registro en la tabla 'Usuario'.
+
+    2. PANEL PRINCIPAL (MAIN ACTIVITY)
+        MainActivity presenta las opciones principales del sistema:
+        - Ir a CuentasActivity para gestionar fondos de proyectos en la tabla 'Cuenta'.
+        - Ir a ItemsActivity para administrar el catálogo de egresos en la tabla 'Item'.
+        - Ir a SimulacionActivity para configurar y ejecutar un escenario.
+        - Ir a ConsultaSimulacionesActivity para examinar el historial guardado en 'Simulacion' y 'DetalleSimulacion'.
+        - Ir a RespaldoActivity para exportar e importar la base 'simulafin.db'.
+
+    3. GESTION DE CUENTAS E ITEMS
+        CuentasActivity permite crear, editar y eliminar registros en la tabla 'Cuenta' (idCuenta, idUsuario, nombreCuenta, totalCuenta).
+        ItemsActivity administra el catálogo en la tabla 'Item' (idItem, idUsuario, nombreItem, valorItem).
+        Ambas actividades emplean la interfaz OnItemClickListener para detectar la selección de elementos en sus respectivos RecyclerView.
+
+    4. PROCESO Y CALCULO DE SIMULACION
+        SimulacionActivity carga inicialmente SimulacionInputFragment para capturar los datos del escenario.
+        El usuario elige la cuenta, ingresa el monto total disponible y selecciona los ítems ajustando sus valores.
+        Al confirmar la entrada, el fragment dispara el evento onDatosSimulacionIngresados() de la interfaz OnSimulacionDatosListener.
+        SimulacionActivity recibe los datos, calcula la duración en meses (monto DIV egresos) y el excedente (monto - (meses x egresos)).
+        SimulacionActivity reemplaza el fragment por SimulacionOutputFragment para mostrar los resultados.
+        Si el usuario guarda el escenario, se inserta la cabecera en 'Simulacion' y cada renglón ajustado en 'DetalleSimulacion' (con su nombreItem y valorItem).
+
+    5. CONSULTA HISTORIAL Y RESPALDO
+        ConsultaSimulacionesActivity consulta las tablas 'Simulacion' y 'DetalleSimulacion' filtrando por la cuenta seleccionada.
+        RespaldoActivity invoca a GestorRespaldo para ejecutar respaldar(ruta) o importar(archivo) validando previamente con validarArchivo(archivo).
+
+
+DETALLE DE ARCHIVOS PRINCIPALES:
+
+    ARCHIVO: MainActivity.kt
+        DETALLE: Punto de lanzamiento y menú.
+        DESCRIPCION: Actividad raíz de la aplicación que inicia la pantalla de autenticación y gestiona la navegación principal.
+        RELACIONES: Invoca a LoginActivity mediante Intent en onCreate(). Sirve de enlace hacia CuentasActivity, ItemsActivity, SimulacionActivity, ConsultaSimulacionesActivity y RespaldoActivity.
+        PANTALLA:
+            +------------------------------------+
+            |          SimulaFin - Main          |
+            |                                    |
+            |  [ TextView: tvTituloMain ]        |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    // SUGERENCIA: EN onCreate() SE ARRANCA AUTOMATICAMENTE LoginActivity CON UN INTENT EXPLICITO
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // Iniciar LoginActivity al arrancar para solicitar usuario y contraseña
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+    }
+}
+
+
+    ARCHIVO: LoginActivity.kt
+        DETALLE: Pantalla de inicio de sesión.
+        DESCRIPCION: Recibe las credenciales ingresadas por el usuario y valida el acceso con la base de datos local.
+        RELACIONES: Lee etUsuario y etPassword del layout activity_login.xml. Al autenticar, ejecuta finish() devolviendo el control a MainActivity.
+        PANTALLA:
+            +------------------------------------+
+            |           Iniciar Sesión           |
+            |                                    |
+            |  [ EditText: etUsuario ]           |
+            |  [ EditText: etPassword ]          |
+            |  [ Button: btnIngresar ]            |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class LoginActivity : AppCompatActivity() {
+
+    // SUGERENCIA: CONSULTAR BaseDatosHelper CON EL USUARIO Y LA CLAVE INGRESADOS ANTES DE PERMITIR EL ACCESO
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login)
+
+        val etUsuario = findViewById<EditText>(R.id.etUsuario)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val btnIngresar = findViewById<Button>(R.id.btnIngresar)
+
+        btnIngresar.setOnClickListener {
+            val usuario = etUsuario.text.toString()
+            val password = etPassword.text.toString()
+
+            if (usuario.isNotEmpty() && password.isNotEmpty()) {
+                Toast.makeText(this, "Bienvenido $usuario", Toast.LENGTH_SHORT).show()
+                finish() // Cierra LoginActivity y vuelve a MainActivity
+            } else {
+                Toast.makeText(this, "Por favor ingrese usuario y contraseña", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+
+    ARCHIVO: Usuario.kt
+        DETALLE: Entidad de usuario.
+        DESCRIPCION: Clase de datos que representa a la persona registrada en la tabla 'Usuario' de la base de datos SQLite.
+        RELACIONES: Mapeada en la tabla 'Usuario' por BaseDatosHelper (idUsuario, nombreUsuario, claveUsuario).
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+data class Usuario(
+    val idUsuario: Int = 0,
+    val nombreUsuario: String = "",
+    val claveUsuario: String = ""
+)
+
+
+    ARCHIVO: Cuenta.kt
+        DETALLE: Entidad de cuenta de proyecto.
+        DESCRIPCION: Representa una cuenta de origen con su saldo real en pesos chilenos sin decimales.
+        RELACIONES: Mapeada en la tabla 'Cuenta' con llave foránea idUsuario hacia la tabla 'Usuario'.
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+data class Cuenta(
+    val idCuenta: Int = 0,
+    val idUsuario: Int = 0,
+    val nombreCuenta: String = "",
+    val totalCuenta: Int = 0
+)
+
+
+    ARCHIVO: Item.kt
+        DETALLE: Entidad del catálogo de egresos.
+        DESCRIPCION: Representa un concepto de gasto periódico del catálogo general del usuario.
+        RELACIONES: Mapeada en la tabla 'Item' con llave foránea idUsuario hacia 'Usuario'.
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+data class Item(
+    val idItem: Int = 0,
+    val idUsuario: Int = 0,
+    val nombreItem: String = "",
+    val valorItem: Int = 0
+)
+
+
+    ARCHIVO: Simulacion.kt
+        DETALLE: Entidad cabecera de simulación.
+        DESCRIPCION: Almacena los resultados generales de un escenario simulado (monto, total egresos, meses y excedente).
+        RELACIONES: Mapeada en la tabla 'Simulacion' vinculada a la tabla 'Cuenta' mediante idCuenta.
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+data class Simulacion(
+    val idSim: Int = 0,
+    val idCuenta: Int = 0,
+    val nombreSim: String = "",
+    val fechaHoraSim: String = "",
+    val totalDisponible: Int = 0,
+    val totalEgresos: Int = 0,
+    val meses: Int = 0,
+    val excedente: Int = 0
+)
+
+
+    ARCHIVO: DetalleSimulacion.kt
+        DETALLE: Entidad renglón de simulación.
+        DESCRIPCION: Guarda el valor ajustado y nombre de cada ítem en el escenario específico sin afectar el catálogo.
+        RELACIONES: Mapeada en la tabla 'DetalleSimulacion' con FK idSim hacia 'Simulacion' y FK idItem hacia 'Item' (SET NULL).
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+data class DetalleSimulacion(
+    val idDetalle: Int = 0,
+    val idSim: Int = 0,
+    val idItem: Int? = null,
+    val nombreItem: String = "",
+    val valorItem: Int = 0
+)
+
+
+    ARCHIVO: BaseDatosHelper.kt
+        DETALLE: Administrador del esquema SQLite.
+        DESCRIPCION: Crea y actualiza las 5 tablas SQLite (Usuario, Cuenta, Item, Simulacion, DetalleSimulacion) con sus restricciones.
+        RELACIONES: Utilizada por todas las actividades y controladores para realizar operaciones de persistencia.
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+
+class BaseDatosHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+
+    // SUGERENCIA: SE EJECUTAN LAS SENTENCIAS CREATE TABLE RESPETANDO LAS LLAVES FORANEAS Y CASCADAS
+    override fun onCreate(db: SQLiteDatabase?) {
+        db?.execSQL(
+            """
+            CREATE TABLE Usuario (
+                idUsuario INTEGER PRIMARY KEY AUTOINCREMENT,
+                nombreUsuario TEXT NOT NULL,
+                claveUsuario TEXT NOT NULL
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Cuenta (
+                idCuenta INTEGER PRIMARY KEY AUTOINCREMENT,
+                idUsuario INTEGER NOT NULL,
+                nombreCuenta TEXT NOT NULL,
+                totalCuenta INTEGER NOT NULL,
+                FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Item (
+                idItem INTEGER PRIMARY KEY AUTOINCREMENT,
+                idUsuario INTEGER NOT NULL,
+                nombreItem TEXT NOT NULL,
+                valorItem INTEGER NOT NULL,
+                FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Simulacion (
+                idSim INTEGER PRIMARY KEY AUTOINCREMENT,
+                idCuenta INTEGER NOT NULL,
+                nombreSim TEXT NOT NULL,
+                fechaHoraSim TEXT NOT NULL,
+                totalDisponible INTEGER NOT NULL,
+                totalEgresos INTEGER NOT NULL,
+                meses INTEGER NOT NULL,
+                excedente INTEGER NOT NULL,
+                FOREIGN KEY (idCuenta) REFERENCES Cuenta(idCuenta) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE DetalleSimulacion (
+                idDetalle INTEGER PRIMARY KEY AUTOINCREMENT,
+                idSim INTEGER NOT NULL,
+                idItem INTEGER,
+                nombreItem TEXT NOT NULL,
+                valorItem INTEGER NOT NULL,
+                FOREIGN KEY (idSim) REFERENCES Simulacion(idSim) ON DELETE CASCADE,
+                FOREIGN KEY (idItem) REFERENCES Item(idItem) ON DELETE SET NULL
+            )
+            """.trimIndent()
+        )
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
+        db?.execSQL("DROP TABLE IF EXISTS DetalleSimulacion")
+        db?.execSQL("DROP TABLE IF EXISTS Simulacion")
+        db?.execSQL("DROP TABLE IF EXISTS Item")
+        db?.execSQL("DROP TABLE IF EXISTS Cuenta")
+        db?.execSQL("DROP TABLE IF EXISTS Usuario")
+        onCreate(db)
+    }
+
+    companion object {
+        private const val DATABASE_NAME = "simulafin.db"
+        private const val DATABASE_VERSION = 1
+    }
+}
+
+
+    ARCHIVO: GestorRespaldo.kt
+        DETALLE: Módulo de copia de seguridad.
+        DESCRIPCION: Proporciona las funciones de exportación, importación y validación del archivo de base de datos 'simulafin.db'.
+        RELACIONES: Invocado por RespaldoActivity para respaldar y restaurar la información.
+        CODIGO COMPLETO:
+package com.simulafin.clases
+
+class GestorRespaldo {
+
+    // SUGERENCIA: IMPLEMENTAR LA COPIA DEL ARCHIVO .db DESDE/HACIA LA RUTA INDICADA POR EL SELECTOR DE ARCHIVOS
+    fun respaldar(ruta: String): Boolean {
+        return true
+    }
+
+    fun importar(archivo: String): Boolean {
+        return true
+    }
+
+    fun validarArchivo(archivo: String): Boolean {
+        return true
+    }
+}
+
+
+    ARCHIVO: RegistroActivity.kt
+        DETALLE: Pantalla de registro inicial.
+        DESCRIPCION: Permite crear un nuevo usuario registrando su nombreUsuario y claveUsuario en la tabla 'Usuario'.
+        RELACIONES: Inserta registros en BaseDatosHelper y redirige a LoginActivity.
+        PANTALLA:
+            +------------------------------------+
+            |              Registro              |
+            |                                    |
+            |  [ TextView: tvTituloRegistro ]    |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class RegistroActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_registro)
+    }
+}
+
+
+    ARCHIVO: CuentasActivity.kt
+        DETALLE: Gestión de cuentas de proyectos.
+        DESCRIPCION: Permite administrar las cuentas del usuario y editar directamente el saldo totalDisponible.
+        RELACIONES: Opera sobre la tabla 'Cuenta' mediante BaseDatosHelper y usa la interfaz OnItemClickListener.
+        PANTALLA:
+            +------------------------------------+
+            |        Gestión de Cuentas          |
+            |                                    |
+            |  [ TextView: tvTituloCuentas ]     |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class CuentasActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_cuentas)
+    }
+}
+
+
+    ARCHIVO: ItemsActivity.kt
+        DETALLE: Gestión de catálogo de egresos.
+        DESCRIPCION: Administra los conceptos e importes base almacenados en la tabla 'Item'.
+        RELACIONES: Interactúa con la tabla 'Item' de BaseDatosHelper.
+        PANTALLA:
+            +------------------------------------+
+            |         Gestión de Items           |
+            |                                    |
+            |  [ TextView: tvTituloItems ]       |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class ItemsActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_items)
+    }
+}
+
+
+    ARCHIVO: SimulacionActivity.kt
+        DETALLE: Orquestador del flujo de simulación.
+        DESCRIPCION: Gestiona la entrada de datos, el cálculo matemático y el guardado en 'Simulacion' y 'DetalleSimulacion'.
+        RELACIONES: Carga SimulacionInputFragment, implementa OnSimulacionDatosListener y despliega SimulacionOutputFragment.
+        PANTALLA:
+            +------------------------------------+
+            |             Simulación             |
+            |                                    |
+            |  [ TextView: tvTituloSimulacion ]  |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class SimulacionActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_simulacion)
+    }
+}
+
+
+    ARCHIVO: ConsultaSimulacionesActivity.kt
+        DETALLE: Consulta del historial.
+        DESCRIPCION: Despliega la lista de escenarios guardados previamente.
+        RELACIONES: Consulta los datos guardados en las tablas 'Simulacion' y 'DetalleSimulacion'.
+        PANTALLA:
+            +------------------------------------+
+            |      Consulta de Simulaciones      |
+            |                                    |
+            | [TextView: tvTituloConsulta...]   |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class ConsultaSimulacionesActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_consulta_simulaciones)
+    }
+}
+
+
+    ARCHIVO: RespaldoActivity.kt
+        DETALLE: Copias de seguridad.
+        DESCRIPCION: Coordina la exportación e importación de la base de datos 'simulafin.db'.
+        RELACIONES: Llama a los métodos de GestorRespaldo.
+        PANTALLA:
+            +------------------------------------+
+            |         Gestor de Respaldo         |
+            |                                    |
+            |  [ TextView: tvTituloRespaldo ]    |
+            |                                    |
+            +------------------------------------+
+        CODIGO COMPLETO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class RespaldoActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_respaldo)
+    }
+}
+
+
+    ARCHIVO: SimulacionInputFragment.kt
+        DETALLE: Fragmento de captura de datos.
+        DESCRIPCION: Captura la cuenta elegida, el monto y los ítems seleccionados con sus valores ajustados.
+        RELACIONES: Se infla en fragment_simulacion_input.xml e invoca la interfaz OnSimulacionDatosListener.
+        CODIGO COMPLETO:
+package com.simulafin.fragments
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.simulafin.R
+
+class SimulacionInputFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_simulacion_input, container, false)
+    }
+}
+
+
+    ARCHIVO: SimulacionOutputFragment.kt
+        DETALLE: Fragmento de resultados.
+        DESCRIPCION: Muestra la proyección en meses y el excedente calculated.
+        RELACIONES: Se infla en fragment_simulacion_output.xml.
+        CODIGO COMPLETO:
+package com.simulafin.fragments
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.simulafin.R
+
+class SimulacionOutputFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_simulacion_output, container, false)
+    }
+}
+
+
+    ARCHIVO: OnSimulacionDatosListener.kt
+        DETALLE: Interfaz de eventos de simulación.
+        DESCRIPCION: Notifica cuando los parámetros de simulación han sido ingresados por el usuario.
+        RELACIONES: Conecta SimulacionInputFragment con SimulacionActivity.
+        CODIGO COMPLETO:
+package com.simulafin.interfaces
+
+interface OnSimulacionDatosListener {
+    fun onDatosSimulacionIngresados()
+}
+
+
+    ARCHIVO: OnItemClickListener.kt
+        DETALLE: Interfaz de clics en listas.
+        DESCRIPCION: Maneja eventos de selección sobre los elementos de listas.
+        RELACIONES: Usada por Adaptadores de RecyclerView.
+        CODIGO COMPLETO:
+package com.simulafin.interfaces
+
+interface OnItemClickListener {
+    fun onItemClick(position: Int)
+}
+
+
+    ARCHIVO: AndroidManifest.xml
+        DETALLE: Registro oficial del sistema.
+        DESCRIPCION: Declara el paquete base com.simulafin, permisos y actividades registradas.
+        RELACIONES: Define a MainActivity como actividad principal y registra el resto de pantallas.
+        CODIGO COMPLETO:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.simulafin">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SimulaFin">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RegistroActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CuentasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ItemsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SimulacionActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ConsultaSimulacionesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RespaldoActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
+
+
+LAYOUTS XML DE INTERFAZ DE USUARIO:
+
+    LAYOUT: activity_login.xml
+        DETALLE: Layout del inicio de sesión.
+        DESCRIPCION: Formulario con campos etUsuario, etPassword y botón btnIngresar.
+        CODIGO COMPLETO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    tools:context=".LoginActivity">
+
+    <TextView
+        android:id="@+id/tvTituloLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Iniciar Sesión"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/etUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de Usuario / Email"
+        android:inputType="textEmailAddress"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Contraseña"
+        android:inputType="textPassword"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnIngresar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ingresar" />
+
+</LinearLayout>
+
+
+ARCHIVOS ACCESORIOS Y RECICLAJE:
+
+    ARCHIVOS IMPRESCINDIBLES DEL SISTEMA:
+        - app/build.gradle.kts: Configuración de compilación, namespace com.simulafin, compileSdk 37 y dependencias. (IMPRESCINDIBLE)
+        - build.gradle.kts: Configuración raíz de plugins de Gradle. (IMPRESCINDIBLE)
+        - settings.gradle.kts: Declaración de módulos e inclusión del proyecto :app. (IMPRESCINDIBLE)
+        - gradle/libs.versions.toml: Catálogo de versiones centralizado de dependencias Android. (IMPRESCINDIBLE)
+        - gradle/wrapper/gradle-wrapper.properties: Configuración de versión del motor Gradle. (IMPRESCINDIBLE)
+        - res/values/strings.xml: Tabla de textos traducibles de la aplicación. (IMPRESCINDIBLE)
+        - res/values/colors.xml: Paleta de colores de la interfaz. (IMPRESCINDIBLE)
+        - res/values/themes.xml: Definición del tema Material/AppCompat. (IMPRESCINDIBLE)
+
+    ARCHIVOS RECICLAJE SECUNDARIOS:
+        - documentacion/*: Archivos de guiones, diagramas y referencias fuera del binario ejecutable. (RECICLABLE)
+        - .idea/*: Archivos de configuración interna de Android Studio IDE. (RECICLABLE)
+        - .gitignore: Filtro de archivos a ignorar en control de versiones Git. (RECICLABLE)
+        - gradlew / gradlew.bat: Scripts ejecutables de consola para build headless. (RECICLABLE)

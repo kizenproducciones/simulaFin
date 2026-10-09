@@ -1,0 +1,1608 @@
+SIMULAFIN
+    Informe de Proyecto – Metodología y Calidad del Software
+
+
+PORTADA INSTITUCIONAL
+
+    (Insertar logo institucional)
+
+    Título: SimulaFin - Aplicación móvil para la gestión financiera de proyectos personales.
+    Carrera: Técnico Analista Programador.
+    Asignatura: Metodología y Calidad del Software (en articulación con Taller de Nuevas Tecnologías).
+    Sección: [código de sección, por ejemplo XXX-000-N].
+    Docente: Carla Rojas Viveros.
+    Integrantes: Ignacio [apellidos], Jorge [apellidos], Ahilin [apellidos].
+    Fecha de entrega: 20 de octubre de 2026.
+
+
+ÍNDICES DEL INFORME
+
+    ÍNDICE DE CONTENIDO
+
+        Introducción general
+        Capítulo I: Análisis y planeación
+            1.1 Descripción del área de estudio
+            1.2 Descripción de la solución
+            1.3 Planificación del proyecto (Carta Gantt)
+            1.4 Definición de la metodología
+        Capítulo II: Modelado de requisitos
+            2.1  Nombre del software y de la aplicación
+            2.2  Objetivo general del software
+            2.3  Objetivos específicos del software
+            2.4  Usuarios directos
+            2.5  Funcionalidades principales
+            2.6  Requisitos funcionales de usuario
+            2.7  Requisitos funcionales del sistema
+            2.8  Requisitos no funcionales de producto
+            2.9  Requisitos no funcionales organizacionales
+            2.10 Requisitos no funcionales externos
+            2.11 Requisitos técnicos de desarrollo (SW/HW)
+            2.12 Requisitos técnicos de puesta en marcha (SW/HW)
+        Capítulo III: Diseño de la solución
+            3.1  Diseño conceptual de datos (MER)
+            3.2  Diseño lógico
+            3.3  Diagrama de casos de uso
+            3.4  Documentación de actores y casos de uso
+            3.5  Diagrama de clases
+            3.6  Pantallas de la aplicación
+        Conclusiones
+        Bibliografía
+        Anexos
+            Anexo A: Presentación del proyecto (12 diapositivas)
+            Anexo B: Autoevaluación
+            Anexo C: Coevaluación
+
+    ÍNDICE DE ILUSTRACIONES
+
+        Figura 1: Flujo actual del cálculo manual
+        Figura 2: Flujo del cálculo con SimulaFin
+        Figura 3: Modelo entidad-relación (MER)
+        Figura 4: Diagrama de casos de uso
+        Figura 5: Diagrama de clases
+        Figura 6: Pantalla 01 Splash
+        Figura 7: Pantalla 02 Registro
+        Figura 8: Pantalla 03 Inicio de sesión
+        Figura 9: Pantalla 04 Menú principal
+        Figura 10: Pantalla 05 Gestión de cuentas
+        Figura 11: Pantalla 06 Catálogo de ítems de egreso
+        Figura 12: Pantalla 07 Nueva simulación – Paso 1
+        Figura 13: Pantalla 08 Nueva simulación – Paso 2
+        Figura 14: Pantalla 09 Nueva simulación – Paso 3
+        Figura 15: Pantalla 10 Consultar simulaciones
+        Figura 16: Pantalla 11 Respaldo de base de datos
+
+    ÍNDICE DE TABLAS
+
+        Tabla 1: Carta Gantt por sprints y tareas
+        Tabla 2: Responsables y roles
+        Tabla 3: Requisitos funcionales de usuario
+        Tabla 4: Requisitos funcionales del sistema
+        Tabla 5: Requisitos no funcionales de producto
+        Tabla 6: Requisitos no funcionales organizacionales
+        Tabla 7: Requisitos no funcionales externos
+        Tabla 8: Requisitos técnicos de desarrollo
+        Tabla 9: Requisitos técnicos de puesta en marcha
+        Tabla 10: Diseño lógico de la base de datos
+        Tabla 11: Documentación del actor
+
+
+INTRODUCCIÓN GENERAL
+
+    La gestión de las finanzas personales es una actividad cotidiana que acompaña a cualquier
+    persona que financia un proyecto con recursos limitados, ya sea un estudiante que administra
+    una beca, un emprendedor que reserva capital para sus primeros meses o una persona natural que
+    ahorra para una meta. En todos estos casos es necesario saber por cuánto tiempo alcanzará el
+    dinero disponible frente a gastos mensuales que cambian con frecuencia. Hoy esta tarea se
+    resuelve habitualmente con planillas de cálculo, calculadoras o anotaciones en papel, métodos
+    que obligan a repetir las cuentas cada vez que varía un monto y que dificultan conservar el
+    historial de los escenarios revisados.
+
+    En particular, este informe documenta el análisis, diseño y planificación de SimulaFin, una
+    aplicación móvil para Android que calcula cuántos meses durará un fondo y cuál será su
+    excedente, a partir de un monto total y de egresos mensuales fijos y variables. La aplicación
+    permitirá crear y guardar múltiples simulaciones, gestionar un catálogo de ítems de egreso,
+    ajustar el valor de un ítem dentro de una simulación sin alterar el catálogo y funcionar sin
+    conexión a internet, respaldando e importando su base de datos local. El proyecto se desarrolla
+    en la asignatura Metodología y Calidad del Software, en articulación con Taller de Nuevas
+    Tecnologías, y se organiza en tres capítulos: análisis y planeación, modelado de requisitos y
+    diseño de la solución.
+
+
+CAPÍTULO I: ANÁLISIS Y PLANEACIÓN
+
+    Introducción Capítulo I
+        Este capítulo describe el contexto en el que nace el proyecto: el área de estudio, los
+        procesos que hoy realiza el usuario, la problemática detectada y sus características
+        particulares. Se presenta de lo general a lo particular, sentando las bases para el
+        modelado de requisitos del Capítulo II.
+
+        En particular, el capítulo expone la solución propuesta y cómo surgió la idea, y presenta la
+        planificación mediante una carta Gantt organizada en sprints, con sus tareas y
+        dependencias. Finalmente, define la metodología de trabajo con sus entregables,
+        priorización de tareas, responsables y roles. De este modo, se entrega el contexto
+        necesario para comprender las decisiones de diseño que se desarrollan en los capítulos
+        siguientes.
+
+    1.1 Descripción del área de estudio
+        El área de estudio corresponde a la gestión de finanzas para proyectos personales. En este
+        dominio, una persona natural (estudiante, emprendedor o cualquier individuo con un proyecto
+        definido) administra un fondo de dinero finito, destinado a financiar dicho proyecto
+        durante un período. Ese fondo debe cubrir egresos mensuales fijos y variables, como luz,
+        agua, celular o arriendo, de modo que la persona necesita saber cuántos meses le alcanzará
+        el dinero y si quedará un excedente al final.
+
+        En la actualidad, el usuario realiza este cálculo de forma manual, con una planilla Excel,
+        una calculadora o anotaciones en papel. El proceso comienza reuniendo el monto total
+        disponible en la cuenta del proyecto, continúa listando los egresos mensuales con sus
+        valores y termina calculando a mano cuántos meses dura el fondo y cuánto sobra. Cada vez
+        que cambia un monto, un ítem o una condición, el proceso completo se repite desde el
+        inicio, tal como se muestra en la Figura 1.
+
+        Figura 1: Flujo actual del cálculo manual
+
+            +-------+    +---------+    +----------+    +---------+
+            | Monto |--->|  Lista  |--->| Cálculo  |--->|Resultado|
+            | total |    | egresos |    |  manual  |    |  meses  |
+            +-------+    +---------+    +----------+    +----+----+
+                 ^                                          |
+                 |      cambia un monto o un ítem           |
+                 +------------------------------------------+
+                          (se rehace todo el cálculo)
+
+        La problemática principal radica en que los montos cambian constantemente, tanto el total
+        disponible como los egresos mensuales, y el usuario no cuenta con una herramienta que le
+        permita ajustar y contrastar distintos escenarios sin rehacer todo el cálculo. Esto
+        genera pérdida de tiempo, errores humanos, ausencia de historial y dificultad para tomar
+        decisiones informadas. Además, el usuario no puede anticiparse a condiciones cambiantes,
+        como la aparición de nuevos ítems de egreso o la variación de sus valores.
+
+        El problema presenta características particulares. El fondo es finito y tiene un monto
+        total conocido; los egresos son mensuales y pueden ser fijos o variables; el usuario
+        necesita probar varios escenarios y conservarlos para consultarlos después; pueden surgir
+        nuevos ítems de egreso o cambiar sus valores con el tiempo; el valor de un ítem debe poder
+        ajustarse dentro de un escenario sin alterar el valor base del catálogo; y, por último, la
+        herramienta debe funcionar sin conexión a internet, de modo que pueda usarse en cualquier
+        momento y lugar.
+
+    1.2 Descripción de la solución
+        La solución propuesta es SimulaFin, una aplicación móvil que permite ingresar el monto
+        total disponible de un fondo personal y sus egresos mensuales (fijos y variables), y
+        calcular automáticamente cuántos meses durará ese fondo y cuál será el excedente, si lo
+        hubiera. Su funcionalidad principal es realizar este cálculo de forma rápida y precisa,
+        sin planillas ni calculadoras, y conservar los escenarios ya probados en un historial.
+
+        La idea surgió de una necesidad cotidiana del propio equipo: planificar un proyecto con
+        un fondo limitado exige repetir una y otra vez el mismo cálculo cada vez que cambia un
+        monto, y las planillas existentes no guardan los escenarios ya revisados.
+        [Agregar aquí un ejemplo concreto vivido por el equipo, por ejemplo una situación real
+        en la que tuvieron que recalcular un presupuesto varias veces.]
+
+        SimulaFin responde a esa necesidad permitiendo crear y guardar múltiples simulaciones con
+        distintos escenarios y consultarlas sin conexión a internet. Además, dentro de una
+        simulación el usuario puede ajustar el valor mensual de cada ítem seleccionado
+        exclusivamente para ese escenario, sin modificar el catálogo, lo que conserva la
+        trazabilidad del historial. El flujo con la aplicación se muestra en la Figura 2.
+
+        Figura 2: Flujo del cálculo con SimulaFin
+
+            +-------+    +---------+    +----------+    +---------+
+            | Monto |--->| Marcar  |--->|  Cálculo |--->|  Meses  |
+            | total |    | egresos |    | automat. |    | + resto |
+            +-------+    +---------+    +----------+    +----+----+
+                                                             |
+                                          guardar escenario  v
+                                                       +-----------+
+                                                       | Historial |
+                                                       |  offline  |
+                                                       +-----------+
+
+    1.3 Planificación del proyecto (Carta Gantt)
+        El proyecto se planifica en 6 sprints distribuidos en 18 días, entre el día 1 (3 de
+        octubre de 2026) y el día 18 (20 de octubre de 2026, fecha de entrega). La Tabla 1
+        muestra cada tarea con su duración, sus predecesoras y su ubicación en el tiempo.
+
+        Tabla 1: Carta Gantt por sprints y tareas  (### = día de trabajo)
+
+            Tarea                                 Pred.       1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+            S1 Definición (días 1-3: 03 al 05 oct)
+            T1.1 Problema y área de estudio       -         ######
+            T1.2 Solución y objetivos             T1.1            ###
+            S2 Requisitos (días 4-7: 06 al 09 oct)
+            T2.1 RF de usuario y de sistema       T1.2               ######
+            T2.2 RNF (prod., organiz., externos)  T2.1                     ###
+            T2.3 Requisitos técnicos              T2.2                        ###
+            S3 Modelado y diseño (días 8-12: 10 al 14 oct)
+            T3.1 Casos de uso (diagrama y doc.)   T2.1                           ######
+            T3.2 MER                              T3.1                                 ###
+            T3.3 Diseño lógico                    T3.2                                    ###
+            T3.4 Diagrama de clases               T3.3                                       ###
+            S4 Desarrollo (días 13-16: 15 al 18 oct)
+            T4.1 Proyecto Android y BD SQLite     T3.3                                          ###
+            T4.2 Interfaces en Kotlin             T3.4                                          #########
+            T4.3 Lógica de simulación/persistenc. T4.1,T3.4                                        #########
+            T4.4 Respaldo e importación           T4.3                                                   ###
+            S5 Pruebas y correcciones (día 17: 19 oct)
+            T5.1 Pruebas y matriz verificación    T4.4                                                      ###
+            T5.2 Corrección de errores            T5.1                                                      ###
+            S6 Informe y presentación (día 18: 20 oct)
+            T6.1 Redacción final del informe      T5.2                                                         ###
+            T6.2 Diapositivas y ensayo de demo    T5.2                                                         ###
+
+        Interdependencias principales:
+
+            Área y solución --> Requisitos --> Casos de uso --> MER --> Diseño lógico
+            --> Diagrama de clases --> Código --> Pruebas --> Informe y presentación
+
+        La redacción del informe avanza en paralelo durante todos los sprints; el día 18 se
+        realiza su revisión final.
+
+    1.4 Definición de la metodología
+        Se implementa un Scrum ligero, adaptado a un equipo de tres integrantes y a la
+        complejidad de la aplicación (Schwaber y Sutherland, 2020). Se eligió este enfoque porque
+        permite dividir el trabajo en entregas cortas, revisar el avance con frecuencia y ajustar
+        el rumbo ante cambios.
+
+        Implementación:
+
+            - Seis sprints de 1 a 5 días de duración, cada uno con objetivo y entregables propios.
+            - Reunión diaria de 10 minutos para informar avances y bloqueos.
+            - Revisión al final de cada sprint, donde se verifica lo entregado y se ajusta el
+              sprint siguiente.
+            - Tablero visual Por hacer / En progreso / Hecho, mantenido en el repositorio GitHub
+              del proyecto (carpeta "planificacion") con un archivo Excel de seguimiento.
+
+        Entregables por sprint:
+
+            S1 Definición ............ Descripción del problema, del área de estudio, de la
+                                       solución y de los objetivos.
+            S2 Requisitos ............ Requisitos funcionales, no funcionales y técnicos.
+            S3 Modelado y diseño ..... Casos de uso, MER, diseño lógico y diagrama de clases.
+            S4 Desarrollo ............ Aplicación Android funcional (SimulaFin Móvil).
+            S5 Pruebas ............... Matriz de verificación y errores corregidos.
+            S6 Informe y presentación  Informe Word final y presentación de 12 diapositivas.
+
+        Entregables finales del proyecto: informe Word con los capítulos I, II y III; aplicación
+        Android funcional; presentación de 12 diapositivas con demostración; autoevaluación y
+        coevaluación.
+
+        Priorización: las tareas se ordenan por dependencia y valor para el usuario. Primero se
+        define el problema y la solución (Sprint 1), luego los requisitos (Sprint 2), luego el
+        modelado (Sprint 3), la codificación (Sprint 4), las pruebas (Sprint 5) y, por último, el
+        informe y la presentación (Sprint 6). Dentro de la codificación se prioriza el cálculo y
+        guardado de simulaciones (valor central) sobre el respaldo e importación de la base de
+        datos.
+
+        Tabla 2: Responsables y roles
+
+            Integrante   Rol Scrum                   Responsabilidades por sprint
+            Ignacio      Scrum Master y              S1-S2: aporta al análisis.
+                         desarrollador               S3: casos de uso y diagrama de clases.
+                                                     S4: interfaces en Kotlin.
+                                                     S6: diapositivas y demo.
+                                                     Facilita reuniones y elimina bloqueos.
+            Jorge        Desarrollador y             S1-S2: aporta al análisis.
+                         responsable de pruebas      S3: MER y diseño lógico.
+                                                     S4: persistencia, respaldo e importación.
+                                                     S5: diseña y ejecuta las pruebas.
+            Ahilin       Product Owner y analista    S1-S2: define y prioriza requisitos.
+                                                     S3: valida los modelos con el usuario.
+                                                     S6: redacción final del informe.
+
+        Todos los integrantes participan en análisis, diseño, documentación, pruebas y
+        presentación, en coherencia con el perfil de Analista Programador.
+
+
+CAPÍTULO II: MODELADO DE REQUISITOS
+
+    Introducción Capítulo II
+        Este capítulo presenta el modelado de requisitos del software SimulaFin. Se define el
+        nombre del software y de la aplicación, el objetivo general y los específicos, y los
+        usuarios directos que interactúan con el sistema.
+
+        En particular, el capítulo formaliza los requisitos del software. Se listan las
+        funcionalidades principales y se detallan los requisitos funcionales de usuario y del
+        sistema, los no funcionales (de producto, organizacionales y externos) y los requisitos
+        técnicos de desarrollo y de puesta en marcha, distinguiendo software y hardware. Este
+        conjunto constituye la base para el diseño de la solución del Capítulo III.
+
+    2.1 Nombre del software y de la aplicación
+
+        Software ........ SimulaFin (sistema de simulación financiera para proyectos personales).
+        Aplicación ...... SimulaFin Móvil.
+
+        El nombre proviene de "simular" y "finanzas". SimulaFin designa al software completo:
+        las reglas de cálculo, la base de datos local y el mecanismo de respaldo. SimulaFin Móvil
+        es la aplicación Android que implementa ese software y con la que interactúa el usuario.
+
+    2.2 Objetivo general del software
+
+        Desarrollar una aplicación móvil que calcule la duración y el excedente de un fondo
+        personal, para facilitar la planificación financiera de proyectos.
+
+    2.3 Objetivos específicos del software
+
+        1. Permitir el registro y acceso seguro mediante nombre y contraseña, con ingreso posterior
+           solo con la clave.
+        2. Gestionar cuentas, catálogo de ítems de egreso y simulaciones, permitiendo crearlas,
+           guardarlas, editarlas y consultarlas.
+        3. Calcular la duración y el excedente del fondo a partir del monto disponible y los
+           egresos mensuales seleccionados, permitiendo ajustar el valor de cada ítem dentro de la
+           simulación.
+        4. Garantizar el funcionamiento sin conexión a internet para consultar y editar
+           simulaciones.
+        5. Respaldar e importar la base de datos local para proteger la información del usuario.
+
+    2.4 Usuarios directos
+
+        Son usuarios directos de SimulaFin las personas que administran un fondo acotado para
+        financiar un proyecto personal. Se distinguen tres perfiles:
+
+            - Estudiantes: administran becas, aportes familiares o ahorros para un período
+              académico y necesitan saber cuántos meses les alcanzará el dinero.
+            - Emprendedores: reservan capital para sostener los primeros meses de un negocio y
+              requieren probar escenarios según cambien sus costos.
+            - Personas naturales: ahorran o planifican una meta personal (viaje, mudanza, estudio)
+              con egresos mensuales conocidos.
+
+        El segmento objetivo corresponde a personas con un teléfono Android y conocimientos
+        básicos de manejo de dinero. Dentro del sistema, el usuario ingresa el monto total
+        disponible, mantiene un catálogo de ítems de egreso, genera simulaciones con distintos
+        escenarios, ajusta el valor de los ítems en cada simulación sin alterar el catálogo, y
+        las guarda, edita y consulta. Cada instalación de la aplicación tiene un único usuario
+        registrado, que es el dueño de los datos en su dispositivo.
+
+    2.5 Funcionalidades principales
+
+        - Registrar usuario con nombre y contraseña.
+        - Iniciar y cerrar sesión; en accesos posteriores el ingreso es solo con la clave.
+        - Crear, editar y eliminar cuentas, con saldo editable directamente.
+        - Crear, editar y eliminar ítems de egreso.
+        - Crear, guardar, editar y eliminar simulaciones.
+        - Seleccionar ítems de egreso y ajustar su valor mensual para el escenario.
+        - Calcular duración y excedente del fondo.
+        - Consultar simulaciones guardadas y contrastar sus resultados.
+        - Funcionar sin conexión a internet.
+        - Respaldar e importar la base de datos.
+
+    2.6 Requisitos funcionales de usuario
+
+        Tabla 3: Requisitos funcionales de usuario
+
+        RFU-01  Registrarse
+                El usuario podrá registrarse indicando un nombre y una contraseña, la primera vez
+                que usa la aplicación en su dispositivo. Prioridad: Alta.
+
+        RFU-02  Iniciar y cerrar sesión
+                El usuario podrá ingresar a la aplicación escribiendo solo su clave en los accesos
+                posteriores, y podrá cerrar su sesión desde el menú principal. Prioridad: Alta.
+
+        RFU-03  Gestionar cuentas
+                El usuario podrá crear, editar y eliminar cuentas, asignándoles un nombre y un
+                saldo, para representar los fondos de sus proyectos. Prioridad: Alta.
+
+        RFU-04  Editar el saldo de una cuenta
+                El usuario podrá modificar directamente el saldo total de una cuenta cuando este
+                cambie, sin registrar transacciones de ingreso. Prioridad: Media.
+
+        RFU-05  Gestionar ítems de egreso
+                El usuario podrá crear, editar y eliminar ítems de egreso (nombre y valor mensual)
+                que forman su catálogo. Prioridad: Alta.
+
+        RFU-06  Seleccionar ítems para una simulación
+                El usuario podrá elegir, desde su catálogo, los ítems de egreso que formarán parte
+                de una simulación. Prioridad: Alta.
+
+        RFU-07  Ajustar el valor de un ítem en la simulación
+                El usuario podrá cambiar el valor mensual de un ítem seleccionado solo para la
+                simulación en curso, sin modificar el valor almacenado en el catálogo.
+                Prioridad: Alta.
+
+        RFU-08  Calcular duración y excedente
+                El usuario podrá obtener cuántos meses dura el fondo y cuánto dinero sobra, a
+                partir del monto disponible y de los egresos seleccionados. Prioridad: Alta.
+
+        RFU-09  Gestionar simulaciones
+                El usuario podrá crear, guardar, editar y eliminar simulaciones, conservando su
+                historial de escenarios. Prioridad: Alta.
+
+        RFU-10  Consultar simulaciones guardadas
+                El usuario podrá ver la lista de simulaciones guardadas, con su fecha, duración y
+                excedente, y abrir el detalle de cada una para contrastar escenarios.
+                Prioridad: Media.
+
+        RFU-11  Respaldar la base de datos
+                El usuario podrá generar una copia de seguridad de sus datos en una ubicación que
+                elija. Prioridad: Media.
+
+        RFU-12  Importar la base de datos
+                El usuario podrá restaurar sus datos desde un archivo de respaldo previamente
+                generado. Prioridad: Media.
+
+    2.7 Requisitos funcionales del sistema
+
+        Tabla 4: Requisitos funcionales del sistema
+
+        RFS-01  Validar datos de registro
+                El sistema verificará que el nombre de usuario no esté vacío y que la contraseña
+                tenga al menos 6 caracteres, rechazando el registro en caso contrario.
+
+        RFS-02  Almacenar datos localmente
+                El sistema guardará usuarios, cuentas, ítems y simulaciones en una base de datos
+                SQLite local del dispositivo, sin enviar información a servidores externos.
+
+        RFS-03  Proteger la clave
+                El sistema almacenará la clave del usuario como hash con sal, nunca en texto
+                plano.
+
+        RFS-04  Verificar la clave al ingresar
+                El sistema comparará el hash de la clave ingresada con el almacenado y permitirá o
+                denegará el acceso al menú principal.
+
+        RFS-05  Calcular la duración del fondo
+                El sistema dividirá el monto total disponible por la suma de los egresos
+                mensuales seleccionados, usando división entera para obtener los meses completos.
+
+        RFS-06  Calcular el excedente
+                El sistema restará al monto total disponible el producto de los meses por los
+                egresos mensuales, informando cuánto dinero sobra.
+
+        RFS-07  Usar el valor ajustado en la simulación
+                El sistema utilizará para el cálculo el valor del ítem ajustado en la simulación,
+                no el del catálogo, y al guardar conservará en DetalleSimulacion el valor
+                ajustado (valorItem) y el nombre del ítem (nombreItem).
+
+        RFS-08  Proteger el catálogo
+                El sistema no modificará el valor del catálogo cuando el usuario ajuste el valor
+                de un ítem dentro de una simulación.
+
+        RFS-09  Recuperar simulaciones
+                El sistema recuperará las simulaciones guardadas, con su detalle, para
+                consultarlas o editarlas.
+
+        RFS-10  Editar y recalcular
+                El sistema permitirá editar ítems y simulaciones existentes, actualizando los
+                registros y recalculando duración y excedente cuando corresponda.
+
+        RFS-11  Respaldar la base de datos
+                El sistema copiará el archivo de la base de datos a la ruta indicada por el
+                usuario.
+
+        RFS-12  Restaurar la base de datos
+                El sistema validará que el archivo elegido sea una base válida de SimulaFin y,
+                solo entonces, reemplazará la base actual, informando al usuario que sus datos
+                actuales serán sustituidos.
+
+        RFS-13  Conservar el historial
+                El sistema mantendrá el nombre y el valor de cada ítem dentro de las simulaciones
+                guardadas, aun cuando el ítem sea modificado o eliminado del catálogo.
+
+    2.8 Requisitos no funcionales de producto
+
+        Los requisitos no funcionales se clasifican en producto, organizacionales y externos,
+        según la taxonomía de Sommerville (2011).
+
+        Tabla 5: Requisitos no funcionales de producto
+
+        RNFP-01  Usabilidad
+                 Un usuario nuevo deberá poder completar su primera simulación en menos de 5
+                 minutos, sin necesidad de instrucciones externas.
+
+        RNFP-02  Rendimiento
+                 La aplicación deberá responder a cada acción del usuario, incluido el cálculo de
+                 una simulación, en menos de 2 segundos.
+
+        RNFP-03  Seguridad y privacidad
+                 Los datos permanecerán solo en el dispositivo y la clave se almacenará como hash
+                 con sal, de modo que no pueda leerse en texto plano.
+
+        RNFP-04  Disponibilidad
+                 Todas las funciones deberán estar disponibles sin conexión a internet.
+
+        RNFP-05  Compatibilidad
+                 La aplicación deberá funcionar en dispositivos con Android 8.0 (API 26) o
+                 superior.
+
+        RNFP-06  Confiabilidad
+                 La aplicación no deberá perder ni corromper datos: la importación de un respaldo
+                 solo reemplazará la base actual si el archivo fue validado previamente.
+
+    2.9 Requisitos no funcionales organizacionales
+
+        Tabla 6: Requisitos no funcionales organizacionales
+
+        RNFO-01  Estándar de codificación
+                 El código Kotlin seguirá un estándar definido por el equipo (nombres, estructura
+                 de carpetas model, data y ui, y comentarios), para facilitar su mantenimiento.
+
+        RNFO-02  Control de versiones
+                 Todo el código y la documentación se gestionarán en un repositorio Git alojado en
+                 GitHub, con commits asociados a las tareas del tablero.
+
+        RNFO-03  Proceso de desarrollo
+                 El trabajo se organizará con Scrum ligero, con sprints, reuniones diarias y
+                 revisión al cierre de cada sprint.
+
+        RNFO-04  Entrega de documentación
+                 El informe se entregará en formato Word, con el formato institucional exigido,
+                 mediante Canvas en la fecha indicada por la docente.
+
+        RNFO-05  Validación del usuario
+                 La aplicación será revisada por un usuario representativo antes de su liberación
+                 final.
+
+    2.10 Requisitos no funcionales externos
+
+        Tabla 7: Requisitos no funcionales externos
+
+        RNFE-01  Protección de datos personales
+                 El tratamiento de datos deberá respetar la Ley 19.628 sobre protección de la vida
+                 privada y la Ley 21.719, que la reemplaza y cuya entrada en vigencia está
+                 prevista para el 1 de diciembre de 2026 [verificar la fecha vigente al momento
+                 de la entrega].
+
+        RNFE-02  Licencias de las herramientas
+                 El proyecto usará herramientas y librerías de uso libre o gratuito para fines
+                 académicos (Android Studio, Kotlin, SQLite, Git), respetando sus licencias.
+
+        RNFE-03  Lineamientos de la plataforma
+                 La aplicación cumplirá las pautas de diseño de Android (Material Design) y las
+                 reglas de permisos del sistema operativo.
+
+        RNFE-04  Ética en el manejo de la información
+                 La aplicación no recopilará, transmitirá ni compartirá información financiera del
+                 usuario con terceros.
+
+    2.11 Requisitos técnicos de desarrollo (SW/HW)
+
+        Tabla 8: Requisitos técnicos de desarrollo
+
+        Software:
+            RTD-01  Android Studio (versión estable vigente) como entorno de desarrollo.
+            RTD-02  Kotlin como lenguaje principal.
+            RTD-03  SQLite como motor de persistencia local.
+            RTD-04  Git y GitHub para gestionar el código.
+            RTD-05  Emulador de Android integrado a Android Studio para pruebas.
+
+        Hardware:
+            RTD-06  Computadores con al menos 8 GB de RAM.
+            RTD-07  Procesador de al menos 2 núcleos.
+            RTD-08  Al menos 10 GB de espacio libre en disco.
+            RTD-09  Un dispositivo Android físico para pruebas.
+
+    2.12 Requisitos técnicos de puesta en marcha (SW/HW)
+
+        Tabla 9: Requisitos técnicos de puesta en marcha
+
+        Software:
+            RTP-01  Android 8.0 (API 26) o superior.
+            RTP-02  No requiere conexión a internet ni servicios de Google Play para funcionar.
+            RTP-03  Uso del selector de archivos del sistema para respaldar e importar, sin
+                    solicitar permisos amplios de almacenamiento.
+            RTP-04  SQLite incluido en Android; no requiere instalación adicional.
+
+        Hardware:
+            RTP-05  Al menos 2 GB de RAM.
+            RTP-06  Al menos 500 MB libres para la instalación.
+            RTP-07  Pantalla táctil de al menos 5 pulgadas.
+            RTP-08  Almacenamiento interno para la base de datos local.
+
+
+CAPÍTULO III: DISEÑO DE LA SOLUCIÓN
+
+    Introducción Capítulo III
+        Este capítulo presenta el diseño de la solución para SimulaFin. Se abordan los modelos que
+        representan la estructura de datos, la funcionalidad desde la perspectiva del usuario y los
+        objetos que darán forma al código. Se presenta de lo general a lo particular: diseño
+        conceptual de datos, diseño lógico, diagrama de casos de uso con su documentación y,
+        por último, el diagrama de clases.
+
+        El diseño constituye el puente entre los requisitos del capítulo anterior y la
+        construcción de la aplicación. El MER y el diseño lógico establecen la estructura de la
+        base de datos local; los casos de uso describen la funcionalidad; y el diagrama de clases
+        modela los objetos del código Kotlin. Al final se incluyen las pantallas de la aplicación.
+
+    3.1 Diseño conceptual de datos (MER)
+
+        Nota: el archivo físico de base de datos (.db) es el contenedor del modelo; no es una
+        entidad del MER.
+
+        Nota: los ítems son exclusivamente de egreso. El saldo de la cuenta se edita directamente,
+        sin transacciones de ingreso. El valor ajustado de un ítem en una simulación se conserva
+        en la entidad DetalleSimulacion y no modifica el catálogo.
+
+        Entidades y atributos (5):
+
+            Usuario ........... idUsuario (identificador), nombreUsuario, claveUsuario
+            Cuenta ............ idCuenta (identificador), nombreCuenta, totalCuenta
+            Item .............. idItem (identificador), nombreItem, valorItem
+            Simulación ........ idSim (identificador), nombreSim, fechaHoraSim, totalDisponible,
+                                totalEgresos, meses, excedente
+            DetalleSimulacion . idDetalle (identificador), nombreItem, valorItem
+
+        Relaciones (5), con cardinalidades (mínima, máxima):
+
+            Usuario     (1,1) posee         (0,N) Cuenta
+            Usuario     (1,1) define        (0,N) Item
+            Cuenta      (1,1) contiene      (0,N) Simulación
+            Simulación  (1,1) se compone de (1,N) DetalleSimulacion
+            Item        (0,1) se usa en     (0,N) DetalleSimulacion
+
+        Figura 3: Modelo entidad-relación (MER)
+
+                          +------------------+
+                          |     USUARIO      |
+                          |------------------|
+                          | idUsuario        |
+                          | nombreUsuario    |
+                          | claveUsuario     |
+                          +--------+---------+
+                                   |
+                  +----------------+----------------+
+                  | (1,1)                           | (1,1)
+               <posee>                           <define>
+                  | (0,N)                           | (0,N)
+        +---------+--------+               +--------+---------+
+        |      CUENTA      |               |       ITEM       |
+        |------------------|               |------------------|
+        | idCuenta         |               | idItem           |
+        | nombreCuenta     |               | nombreItem       |
+        | totalCuenta      |               | valorItem        |
+        +---------+--------+               +--------+---------+
+                  | (1,1)                           | (0,1)
+              <contiene>                        <se usa en>
+                  | (0,N)                           | (0,N)
+        +---------+--------+                        |
+        |    SIMULACIÓN    |                        |
+        |------------------|                        |
+        | idSim            |                        |
+        | nombreSim        |                        |
+        | fechaHoraSim     |                        |
+        | totalDisponible  |                        |
+        | totalEgresos     |                        |
+        | meses            |                        |
+        | excedente        |                        |
+        +---------+--------+                        |
+                  | (1,1)                           |
+           <se compone de>                          |
+                  | (1,N)                           |
+        +---------+---------------------------------+---+
+        |              DETALLE_SIMULACION               |
+        |-----------------------------------------------|
+        | idDetalle                                     |
+        | nombreItem  (nombre del ítem al simular)      |
+        | valorItem   (valor ajustado en la simulación) |
+        +-----------------------------------------------+
+
+        Notación: (mín,máx) indica la cardinalidad de la relación; N = muchos.
+
+        DetalleSimulacion actúa como entidad intermedia entre Simulación e Item. Su atributo
+        valorItem guarda el valor efectivamente usado en ese escenario, que puede diferir del
+        valor del catálogo, y nombreItem guarda el nombre del ítem en ese momento. Así, si el
+        catálogo se modifica o el ítem se elimina, el historial de la simulación no se altera.
+
+        Los atributos totalEgresos, meses y excedente de Simulación son derivados (se pueden
+        recalcular), pero se almacenan de forma deliberada para preservar el resultado exacto
+        con que se guardó cada escenario.
+
+    3.2 Diseño lógico
+
+        El diseño lógico convierte el MER en tablas con tipos de datos, claves primarias (PK),
+        claves foráneas (FK) y restricciones, listas para SQLite. Se usa INTEGER para
+        identificadores y montos, ya que los valores están en pesos chilenos sin decimales, y TEXT
+        para cadenas y fechas (formato ISO 8601), que son los tipos nativos de SQLite. Los
+        límites de largo de los nombres se validan en la aplicación.
+
+        Tabla 10: Diseño lógico de la base de datos
+
+        Usuario
+            idUsuario ........ INTEGER   PK
+            nombreUsuario .... TEXT      NOT NULL (máx. 50)
+            claveUsuario ..... TEXT      NOT NULL (hash con sal de la clave)
+
+        Cuenta
+            idCuenta ......... INTEGER   PK
+            idUsuario ........ INTEGER   FK -> Usuario    NOT NULL, ON DELETE CASCADE
+            nombreCuenta ..... TEXT      NOT NULL (máx. 50)
+            totalCuenta ...... INTEGER   NOT NULL, mayor o igual a 0 (saldo real, editable)
+
+        Item
+            idItem ........... INTEGER   PK
+            idUsuario ........ INTEGER   FK -> Usuario    NOT NULL, ON DELETE CASCADE
+            nombreItem ....... TEXT      NOT NULL (máx. 50)
+            valorItem ........ INTEGER   NOT NULL, mayor o igual a 0 (valor del catálogo)
+
+        Simulacion
+            idSim ............ INTEGER   PK
+            idCuenta ......... INTEGER   FK -> Cuenta     NOT NULL, ON DELETE CASCADE
+            nombreSim ........ TEXT      NOT NULL (máx. 50), único por cuenta
+            fechaHoraSim ..... TEXT      NOT NULL (fecha y hora, ISO 8601)
+            totalDisponible .. INTEGER   NOT NULL (monto con que se simuló)
+            totalEgresos ..... INTEGER   NOT NULL
+            meses ............ INTEGER   NOT NULL, mayor o igual a 0
+            excedente ........ INTEGER   NOT NULL, mayor o igual a 0
+
+        DetalleSimulacion
+            idDetalle ........ INTEGER   PK
+            idSim ............ INTEGER   FK -> Simulacion NOT NULL, ON DELETE CASCADE
+            idItem ........... INTEGER   FK -> Item       NULL, ON DELETE SET NULL
+            nombreItem ....... TEXT      NOT NULL (nombre del ítem al simular)
+            valorItem ........ INTEGER   NOT NULL, mayor o igual a 0 (valor ajustado)
+
+        Nota: totalCuenta es el saldo real; totalDisponible es el monto con el que se simuló.
+        Pueden diferir para probar escenarios distintos al saldo real. No es duplicación.
+
+        Nota: DetalleSimulacion.valorItem es independiente de Item.valorItem. El cálculo usa el
+        primero. Al eliminar un ítem del catálogo, idItem queda en NULL pero el detalle conserva
+        nombreItem y valorItem, por lo que el historial permanece completo.
+
+        Mapa de claves foráneas:
+
+            Usuario <---- Cuenta <---- Simulacion <---- DetalleSimulacion
+               ^                                              |
+               |                                              |
+               +------------- Item <--------------------------+
+
+    3.3 Diagrama de casos de uso
+
+        El sistema SimulaFin tiene un único actor: el Usuario. Las operaciones de respaldo e
+        importación usan el selector de archivos del sistema operativo, que se considera parte de
+        la plataforma y no un actor del sistema. El diagrama contiene 13 casos de uso.
+
+        Figura 4: Diagrama de casos de uso
+
+                  +-----------------------------------------------+
+                  |               SIMULAFIN MOVIL                 |
+                  |                                               |
+                  |   ( CU-01 Registrarse )                       |
+                  |   ( CU-02 Iniciar y cerrar sesión )           |
+                  |   ( CU-03 Gestionar cuentas )                 |
+                  |   ( CU-04 Gestionar ítems de egreso )         |
+                  |                                               |
+                  |   ( CU-05 Crear simulación )                  |
+                  |      |            |              ^            |
+                  |      |<<include>> |<<include>>   |<<extend>>  |
+                  |      v            v              |            |
+                  | (CU-06 Seleccionar) (CU-07 Calcular) (CU-08   |
+                  |  ítems de egreso)   duración y       Guardar  |
+                  |      ^              excedente )^     simul.)  |
+                  |      |<<include>>              |<<include>>   |
+                  |   ( CU-10 Editar simulación ) -+  (CU-08 tam- |
+                  |                                   bién extiende CU-10)
+                  |   ( CU-09 Consultar simulaciones )            |
+                  |   ( CU-11 Eliminar simulación )               |
+                  |   ( CU-12 Respaldar base de datos )           |
+                  |   ( CU-13 Importar base de datos )            |
+                  |                                               |
+                  +-----------------------+-----------------------+
+                                          |
+                                      \o/ |
+                                       |  |
+                                      / \ |
+                                    Usuario
+
+        Relaciones:
+
+            - Usuario se asocia a los casos de uso CU-01 a CU-05, CU-09, CU-10, CU-11, CU-12 y
+              CU-13 (CU-06, CU-07 y CU-08 se ejecutan dentro de otros casos de uso).
+            - CU-05 incluye CU-06 y CU-07: ambas acciones son obligatorias al crear.
+            - CU-10 también incluye CU-06 y CU-07, porque al editar se vuelven a elegir ítems y se
+              recalcula.
+            - CU-08 extiende a CU-05 y a CU-10: el guardado ocurre solo si el usuario confirma.
+            - CU-09, CU-10 y CU-11 operan sobre simulaciones ya guardadas.
+            - CU-12 y CU-13 son independientes (copiar y restaurar la base).
+
+    3.4 Documentación de actores y casos de uso
+
+        Tabla 11: Documentación del actor
+
+            Actor ............ Usuario
+            Descripción ...... Persona natural (estudiante, emprendedor u otra) que administra un
+                               fondo para un proyecto personal y es dueña de los datos en su
+                               dispositivo.
+            Tipo ............. Principal.
+            Casos de uso ..... CU-01 a CU-13.
+            Conocimientos .... Manejo básico de un teléfono Android y de conceptos de gasto
+                               mensual.
+
+        CU-01  Registrarse
+            Actor ............ Usuario
+            Descripción ...... Crear el usuario de la aplicación con nombre y contraseña.
+            Requisitos ....... RFU-01, RFS-01, RFS-02, RFS-03.
+            Precondición ..... No existe un usuario registrado en el dispositivo.
+            Flujo principal:
+                1. El usuario abre la aplicación.
+                2. El sistema muestra la pantalla de registro.
+                3. El usuario ingresa nombre, contraseña y repetición de la contraseña.
+                4. El sistema valida los datos.
+                5. El sistema guarda el usuario (clave con hash y sal).
+                6. El sistema confirma el registro.
+            Flujos alternativos:
+                A1. Datos incompletos o contraseñas distintas: mensaje de error.
+                A2. Ya existe un usuario registrado: se indica que debe iniciar sesión.
+            Postcondición .... Usuario registrado en la base local.
+
+        CU-02  Iniciar y cerrar sesión
+            Actor ............ Usuario
+            Descripción ...... Acceder a la aplicación con su clave y cerrar la sesión al terminar.
+            Requisitos ....... RFU-02, RFS-04.
+            Precondición ..... El usuario está registrado.
+            Flujo principal:
+                1. El usuario abre la aplicación.
+                2. El sistema muestra la pantalla de inicio de sesión.
+                3. El usuario ingresa su clave.
+                4. El sistema compara el hash de la clave.
+                5. El sistema permite el acceso al menú principal.
+                6. Al terminar, el usuario selecciona "Cerrar sesión" y el sistema vuelve a la
+                   pantalla de inicio de sesión.
+            Flujos alternativos:
+                A1. Clave incorrecta: mensaje de error.
+                A2. No hay usuario registrado: se dirige al registro (CU-01).
+            Postcondición .... El usuario accede al sistema o su sesión queda cerrada.
+
+        CU-03  Gestionar cuentas
+            Actor ............ Usuario
+            Descripción ...... Crear, editar y eliminar cuentas, incluida la edición directa del
+                               saldo total.
+            Requisitos ....... RFU-03, RFU-04.
+            Precondición ..... Sesión iniciada.
+            Flujo principal:
+                1. El usuario selecciona "Cuentas".
+                2. El sistema muestra la lista de cuentas.
+                3. El usuario elige crear, editar o eliminar.
+                4. El sistema valida y actualiza la base de datos.
+                5. El sistema confirma la operación.
+            Flujos alternativos:
+                A1. Datos inválidos: mensaje de error.
+                A2. Cuenta con simulaciones asociadas: advertencia de que se eliminarán también
+                    sus simulaciones; el usuario puede cancelar.
+            Postcondición .... Cuenta creada, actualizada o eliminada.
+
+        CU-04  Gestionar ítems de egreso
+            Actor ............ Usuario
+            Descripción ...... Crear, editar y eliminar ítems de egreso del catálogo.
+            Requisitos ....... RFU-05, RFS-13.
+            Precondición ..... Sesión iniciada.
+            Flujo principal:
+                1. El usuario selecciona "Ítems de egreso".
+                2. El sistema muestra la lista de ítems.
+                3. El usuario elige crear, editar o eliminar un ítem.
+                4. El usuario indica nombre y valor.
+                5. El sistema valida los datos.
+                6. El sistema actualiza la base de datos.
+                7. El sistema confirma la operación.
+            Flujos alternativos:
+                A1. Datos inválidos: mensaje de error.
+                A2. Valor vacío o negativo: se impide guardar y se advierte.
+                A3. Ítem usado en simulaciones: se advierte antes de eliminar; las simulaciones
+                    conservan el nombre y el valor guardados en DetalleSimulacion.
+            Postcondición .... Ítem creado, actualizado o eliminado.
+
+        CU-05  Crear simulación
+            Actor ............ Usuario
+            Descripción ...... Crear una simulación eligiendo cuenta, monto disponible e ítems de
+                               egreso, ajustando su valor para el escenario, para calcular la
+                               duración y el excedente.
+            Requisitos ....... RFU-09.
+            Precondición ..... Sesión iniciada, al menos una cuenta y al menos un ítem de egreso.
+            Flujo principal:
+                1. El usuario selecciona "Nueva simulación".
+                2. El sistema muestra el formulario de creación.
+                3. El usuario asigna un nombre y elige la cuenta.
+                4. El usuario ingresa el monto total disponible.
+                5. El usuario selecciona los ítems de egreso y ajusta su valor (incluye CU-06).
+                6. El sistema calcula duración y excedente (incluye CU-07).
+                7. El sistema muestra los resultados.
+                8. Si el usuario confirma, el sistema guarda la simulación (extiende CU-08).
+            Flujos alternativos:
+                A1. Sin ítems seleccionados: se impide continuar.
+                A2. Monto vacío o inválido: mensaje de error.
+                A3. El usuario decide no guardar: se descarta la simulación.
+            Postcondición .... Simulación registrada con su detalle (si el usuario la guardó).
+
+        CU-06  Seleccionar ítems de egreso
+            Actor ............ Usuario
+            Descripción ...... Seleccionar los ítems de egreso de la simulación y, si lo desea,
+                               ajustar su valor mensual exclusivamente para ese escenario, sin
+                               modificar el catálogo.
+            Requisitos ....... RFU-06, RFU-07, RFS-07, RFS-08.
+            Precondición ..... Creando o editando una simulación, con al menos un ítem en el
+                               catálogo.
+            Flujo principal:
+                1. El usuario elige un ítem del listado desplegable.
+                2. El sistema muestra el valor del catálogo en un campo editable.
+                3. El usuario conserva o modifica el valor; el cambio aplica solo a la simulación
+                   en curso.
+                4. El usuario presiona "Agregar" y el ítem pasa a la lista de seleccionados.
+                5. El usuario repite los pasos 1 a 4 para otros ítems, o usa "Quitar" para sacar
+                   uno.
+                6. El sistema calcula y muestra el total de egresos mensuales con los valores
+                   ajustados.
+            Flujos alternativos:
+                A1. No hay ítems en el catálogo: se sugiere crearlos primero (CU-04).
+                A2. Ningún ítem seleccionado: advertencia.
+                A3. Valor ajustado vacío o negativo: se advierte y se conserva el valor anterior.
+                A4. Ítem ya agregado: se avisa y no se duplica.
+            Postcondición .... Ítems seleccionados con sus valores ajustados.
+
+        CU-07  Calcular duración y excedente
+            Actor ............ Usuario
+            Descripción ...... Calcular cuántos meses dura el fondo y cuál es el excedente, usando
+                               los valores ajustados de la simulación.
+            Requisitos ....... RFU-08, RFS-05, RFS-06.
+            Precondición ..... Monto disponible ingresado y al menos un ítem seleccionado.
+            Flujo principal:
+                1. El sistema suma los valores ajustados de los ítems seleccionados.
+                2. El sistema divide el monto por el total mensual para obtener los meses.
+                3. El sistema calcula el excedente.
+                4. El sistema muestra meses y excedente.
+            Flujos alternativos:
+                A1. Total de egresos cero: se impide el cálculo y se advierte.
+                A2. Monto menor que el egreso mensual: la duración es 0 meses y el excedente es
+                    igual al monto; se informa que el fondo no alcanza para un mes completo.
+            Postcondición .... Duración y excedente calculados.
+
+            Fórmula:
+
+                meses      =  monto disponible  DIV  egresos mensuales ajustados
+                excedente  =  monto disponible  -  (meses x egresos mensuales ajustados)
+
+        CU-08  Guardar simulación
+            Actor ............ Usuario
+            Descripción ...... Guardar la simulación con sus datos, valores ajustados y
+                               resultados.
+            Requisitos ....... RFU-09, RFS-02, RFS-07.
+            Precondición ..... Simulación creada o editada con datos válidos.
+            Flujo principal:
+                1. El usuario selecciona "Guardar".
+                2. El sistema valida nombre, cuenta, monto y al menos un ítem.
+                3. El sistema guarda la simulación y su detalle, conservando en DetalleSimulacion
+                   el nombre y el valor ajustado de cada ítem.
+                4. El sistema confirma el guardado.
+            Flujos alternativos:
+                A1. Datos incompletos: mensaje de error.
+                A2. Nombre duplicado en la misma cuenta: se pide cambiarlo.
+            Postcondición .... Simulación y detalle almacenados.
+
+        CU-09  Consultar simulaciones
+            Actor ............ Usuario
+            Descripción ...... Ver la lista de simulaciones guardadas y su detalle, para contrastar
+                               escenarios.
+            Requisitos ....... RFU-10, RFS-09.
+            Precondición ..... Sesión iniciada y al menos una simulación.
+            Flujo principal:
+                1. El usuario selecciona "Consultar simulaciones".
+                2. El sistema lista nombre, fecha, meses y excedente de cada simulación.
+                3. El usuario selecciona una simulación.
+                4. El sistema muestra cuenta, monto, ítems con sus valores ajustados, meses y
+                   excedente.
+            Flujos alternativos:
+                A1. No hay simulaciones: se informa que aún no existen registros.
+            Postcondición .... El usuario visualiza la simulación.
+
+        CU-10  Editar simulación
+            Actor ............ Usuario
+            Descripción ...... Modificar una simulación guardada y recalcular.
+            Requisitos ....... RFU-09, RFS-10.
+            Precondición ..... Sesión iniciada y al menos una simulación.
+            Flujo principal:
+                1. El usuario selecciona una simulación de la lista.
+                2. El usuario selecciona "Editar".
+                3. El sistema muestra el formulario con los datos actuales, incluidos los valores
+                   ajustados.
+                4. El usuario modifica nombre, monto, ítems o valores (incluye CU-06).
+                5. El sistema recalcula duración y excedente (incluye CU-07).
+                6. Si el usuario confirma, el sistema actualiza la base local (extiende CU-08).
+            Flujos alternativos:
+                A1. Datos inválidos: mensaje de error.
+                A2. El usuario cancela: no se guardan cambios.
+            Postcondición .... Simulación actualizada.
+
+        CU-11  Eliminar simulación
+            Actor ............ Usuario
+            Descripción ...... Eliminar una simulación guardada.
+            Requisitos ....... RFU-09.
+            Precondición ..... Sesión iniciada y al menos una simulación.
+            Flujo principal:
+                1. El usuario selecciona una simulación.
+                2. El usuario selecciona "Eliminar".
+                3. El sistema solicita confirmación.
+                4. El usuario confirma.
+                5. El sistema elimina la simulación y su detalle.
+            Flujos alternativos:
+                A1. El usuario cancela: no se elimina.
+            Postcondición .... Simulación eliminada de la base local.
+
+        CU-12  Respaldar base de datos
+            Actor ............ Usuario
+            Descripción ...... Copiar la base de datos local a una ruta de respaldo.
+            Requisitos ....... RFU-11, RFS-11.
+            Precondición ..... Sesión iniciada y datos almacenados.
+            Clase asociada ... GestorRespaldo.respaldar(ruta)
+            Flujo principal:
+                1. El usuario selecciona "Respaldar base de datos".
+                2. El sistema abre el selector del sistema para elegir la ubicación de destino.
+                3. El usuario confirma la ubicación.
+                4. El sistema copia el archivo de base de datos a la ruta.
+                5. El sistema confirma el respaldo.
+            Flujos alternativos:
+                A1. Sin espacio en el destino: mensaje de error.
+                A2. El usuario cancela: no se respalda.
+            Postcondición .... Copia de respaldo generada.
+
+        CU-13  Importar base de datos
+            Actor ............ Usuario
+            Descripción ...... Restaurar la base local desde un archivo de respaldo.
+            Requisitos ....... RFU-12, RFS-12.
+            Precondición ..... Sesión iniciada y archivo de respaldo disponible.
+            Clase asociada ... GestorRespaldo.importar(archivo) y GestorRespaldo.validarArchivo(archivo)
+            Flujo principal:
+                1. El usuario selecciona "Importar base de datos".
+                2. El sistema abre el selector del sistema para elegir el archivo.
+                3. El usuario selecciona el archivo.
+                4. El sistema valida que sea una base válida de SimulaFin (validarArchivo).
+                5. El sistema advierte que los datos actuales serán reemplazados y pide confirmación.
+                6. El usuario confirma y el sistema reemplaza la base actual (importar).
+                7. El sistema confirma la importación.
+            Flujos alternativos:
+                A1. Archivo no válido o corrupto: error, no se reemplaza nada.
+                A2. El usuario cancela: no se importa.
+            Postcondición .... Base local restaurada.
+
+    3.5 Diagrama de clases
+
+        Las clases se derivan del MER y del diseño lógico y son la base del código Kotlin. Se
+        incluyen cinco clases de datos y dos clases de servicio: BaseDatos, que gestiona el acceso
+        a SQLite, y GestorRespaldo, que implementa el respaldo y la importación.
+
+        Figura 5: Diagrama de clases
+
+        +----------------------------------------+
+        |                Usuario                 |
+        +----------------------------------------+
+        | - idUsuario: Int                       |
+        | - nombreUsuario: String                |
+        | - claveUsuario: String  (hash con sal) |
+        +----------------------------------------+
+        | + registrar(): Boolean                 |
+        | + iniciarSesion(clave: String): Boolean|
+        | + cerrarSesion(): Unit                 |
+        | + validarDatos(): Boolean              |
+        +----------+------------------+----------+
+                   |                  |
+                   | 1                | 1
+                   | 0..N             | 0..N
+                   v                  v
+        +---------------------+   +-----------------------------+
+        |       Cuenta        |   |            Item             |
+        +---------------------+   +-----------------------------+
+        | - idCuenta: Int     |   | - idItem: Int               |
+        | - nombreCuenta: Str |   | - nombreItem: String        |
+        | - totalCuenta: Int  |   | - valorItem: Int            |
+        +---------------------+   +-----------------------------+
+        | + crear(): Boolean  |   | + crear(): Boolean          |
+        | + editar(): Boolean |   | + editar(): Boolean         |
+        | + editarSaldo(      |   | + eliminar(): Boolean       |
+        |   nuevo: Int):      |   +--------------+--------------+
+        |   Boolean           |                  |
+        | + eliminar(): Boolean                  |
+        +----------+----------+                  |
+                   | 1                           | 0..1
+                   | 0..N                        | 0..N
+                   v                             |
+        +---------------------------------+      |
+        |           Simulacion            |      |
+        +---------------------------------+      |
+        | - idSim: Int                    |      |
+        | - nombreSim: String             |      |
+        | - fechaHoraSim: String          |      |
+        | - totalDisponible: Int          |      |
+        | - totalEgresos: Int             |      |
+        | - meses: Int                    |      |
+        | - excedente: Int                |      |
+        +---------------------------------+      |
+        | + crear(): Boolean              |      |
+        | + calcularDuracion(): Int       |      |
+        | + calcularExcedente(): Int      |      |
+        | + guardar(): Boolean            |      |
+        | + editar(): Boolean             |      |
+        | + eliminar(): Boolean           |      |
+        | + consultarTodas():             |      |
+        |   List<Simulacion>              |      |
+        +----------------+----------------+      |
+                         | 1                     |
+                         | 1..N                  |
+                         v                       v
+        +-----------------------------------------------------+
+        |                  DetalleSimulacion                  |
+        +-----------------------------------------------------+
+        | - idDetalle: Int                                    |
+        | - nombreItem: String   (nombre al simular)          |
+        | - valorItem: Int       (valor ajustado en la simul.)|
+        +-----------------------------------------------------+
+        | + agregarItem(): Boolean                            |
+        | + editarValor(nuevoValor: Int): Boolean             |
+        | + eliminarItem(): Boolean                           |
+        +-----------------------------------------------------+
+
+        Clases de servicio (no de datos):
+
+        +-------------------------------------------+     +----------------------------------------+
+        |                BaseDatos                  |     |            GestorRespaldo              |
+        +-------------------------------------------+     +----------------------------------------+
+        | - nombreArchivo: String  (simulafin.db)   |     | + respaldar(ruta: String): Boolean     |
+        +-------------------------------------------+     | + importar(archivo: String): Boolean   |
+        | + abrir(): Unit                           |<----| + validarArchivo(archivo: String):     |
+        | + cerrar(): Unit                          |     |   Boolean                              |
+        | + obtenerRuta(): String                   |     +----------------------------------------+
+        +-------------------------------------------+     | Usa: BaseDatos                         |
+                                                          +----------------------------------------+
+
+        Relaciones:
+
+            Usuario     1 --- 0..N  Cuenta
+            Usuario     1 --- 0..N  Item
+            Cuenta      1 --- 0..N  Simulacion
+            Simulacion  1 --- 1..N  DetalleSimulacion
+            Item        0..1 --- 0..N  DetalleSimulacion
+            GestorRespaldo ..> BaseDatos (dependencia de uso)
+            Usuario, Cuenta, Item, Simulacion y DetalleSimulacion ..> BaseDatos (persistencia)
+
+        Nota: DetalleSimulacion.editarValor ajusta el valor de un ítem dentro de la simulación sin
+        afectar Item.valorItem. BaseDatos y GestorRespaldo no son clases de datos: BaseDatos
+        administra el archivo .db y GestorRespaldo implementa CU-12 y CU-13 sobre ese archivo.
+
+    3.6 Pantallas de la aplicación
+
+        Se presentan las pantallas principales de SimulaFin Móvil. Corresponden a los prototipos
+        de interfaz que guiarán el desarrollo en Android.
+
+        Figura 6: Pantalla 01 Splash
+
+            +---------------------------------------+
+            |                                       |
+            |              SIMULAFIN                |
+            |           [ LOGO DEL PROYECTO ]       |
+            |                                       |
+            |      Gestión de fondos personales     |
+            |                                       |
+            |       Cargando...                     |
+            |       [#####------------]             |
+            |                                       |
+            +---------------------------------------+
+
+        Figura 7: Pantalla 02 Registro
+
+            +---------------------------------------+
+            |  <- Registro                          |
+            +---------------------------------------+
+            |         Crear cuenta                  |
+            |                                       |
+            |  Nombre de usuario                    |
+            |  +---------------------------------+  |
+            |  |                                 |  |
+            |  +---------------------------------+  |
+            |                                       |
+            |  Contraseña                           |
+            |  +---------------------------------+  |
+            |  | ••••••••••                      |  |
+            |  +---------------------------------+  |
+            |                                       |
+            |  Repetir contraseña                   |
+            |  +---------------------------------+  |
+            |  | ••••••••••                      |  |
+            |  +---------------------------------+  |
+            |                                       |
+            |  +---------------------------------+  |
+            |  |         REGISTRARSE             |  |
+            |  +---------------------------------+  |
+            |                                       |
+            |  ¿Ya tienes cuenta? Iniciar sesión    |
+            +---------------------------------------+
+
+        Figura 8: Pantalla 03 Inicio de sesión
+
+            +---------------------------------------+
+            |  <- Iniciar sesión                    |
+            +---------------------------------------+
+            |              SIMULAFIN                |
+            |                                       |
+            |         Bienvenido de nuevo           |
+            |                                       |
+            |  Contraseña                           |
+            |  +---------------------------------+  |
+            |  | ••••••••••                      |  |
+            |  +---------------------------------+  |
+            |                                       |
+            |  +---------------------------------+  |
+            |  |           INGRESAR              |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 9: Pantalla 04 Menú principal
+
+            +---------------------------------------+
+            |  SIMULAFIN            [Cerrar sesión] |
+            +---------------------------------------+
+            |  Hola, [nombreUsuario]                |
+            |                                       |
+            |  +---------------------------------+  |
+            |  |   >>  NUEVA SIMULACIÓN          |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |   []  CONSULTAR SIMULACIONES    |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |   $   MIS CUENTAS               |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |   #   ÍTEMS DE EGRESO           |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |   ()  RESPALDAR / IMPORTAR BASE |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 10: Pantalla 05 Gestión de cuentas
+
+            +---------------------------------------+
+            |  <- Mis cuentas            [+]        |
+            +---------------------------------------+
+            |  +---------------------------------+  |
+            |  | Cuenta Ahorro                   |  |
+            |  | Saldo: $ 1.000.000              |  |
+            |  | [Editar]  [Eliminar]            |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Cuenta Proyecto                 |  |
+            |  | Saldo: $ 500.000                |  |
+            |  | [Editar]  [Eliminar]            |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |          NUEVA CUENTA           |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Diálogo Nueva Cuenta:
+
+            +---------------------------------------+
+            |  Nueva cuenta                    [X]  |
+            +---------------------------------------+
+            |  Nombre                               |
+            |  +---------------------------------+  |
+            |  |                                 |  |
+            |  +---------------------------------+  |
+            |  Saldo total                          |
+            |  +---------------------------------+  |
+            |  | $ 0                             |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |           GUARDAR               |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 11: Pantalla 06 Catálogo de ítems de egreso
+
+            +---------------------------------------+
+            |  <- Ítems de egreso        [+]        |
+            +---------------------------------------+
+            |  +---------------------------------+  |
+            |  | Luz             $   5.000       |  |
+            |  |                     [E]  [X]    |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Agua            $   3.000       |  |
+            |  |                     [E]  [X]    |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Arriendo        $ 250.000       |  |
+            |  |                     [E]  [X]    |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Celular         $  15.000       |  |
+            |  |                     [E]  [X]    |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |          NUEVO ÍTEM             |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 12: Pantalla 07 Nueva simulación – Paso 1
+
+            +---------------------------------------+
+            |  <- Nueva simulación         (1 / 3)  |
+            +---------------------------------------+
+            |  PASO 1: Datos de la simulación       |
+            |                                       |
+            |  Nombre de la simulación              |
+            |  +---------------------------------+  |
+            |  | Ej: Escenario junio 2026        |  |
+            |  +---------------------------------+  |
+            |  Cuenta                               |
+            |  +---------------------------------+  |
+            |  | Cuenta Proyecto             [v] |  |
+            |  +---------------------------------+  |
+            |  Monto total disponible               |
+            |  +---------------------------------+  |
+            |  | $ 1.000.000                     |  |
+            |  +---------------------------------+  |
+            |  * El monto puede coincidir o no con  |
+            |    el saldo real de la cuenta.        |
+            |  +---------------------------------+  |
+            |  |           SIGUIENTE  ->         |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 13: Pantalla 08 Nueva simulación – Paso 2
+
+            +---------------------------------------+
+            |  <- Nueva simulación         (2 / 3)  |
+            +---------------------------------------+
+            |  PASO 2: Seleccionar egresos          |
+            |                                       |
+            |  Ítem                                 |
+            |  +---------------------------------+  |
+            |  | Luz                         [v] |  |
+            |  +---------------------------------+  |
+            |  Valor mensual                        |
+            |  +---------------------------------+  |
+            |  | $   5.000                       |  |
+            |  +---------------------------------+  |
+            |  [ + AGREGAR ]      [ - QUITAR ]      |
+            |                                       |
+            |  Ítems seleccionados:                 |
+            |  +---------------------------------+  |
+            |  | Luz              $   5.000   [X]|  |
+            |  | Agua             $   3.000   [X]|  |
+            |  | Arriendo         $ 250.000   [X]|  |
+            |  | Celular          $  15.000   [X]|  |
+            |  +---------------------------------+  |
+            |  Total egresos mensuales: $ 273.000   |
+            |  +---------------------------------+  |
+            |  |         CALCULAR  ->            |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 14: Pantalla 09 Nueva simulación – Paso 3
+
+            +---------------------------------------+
+            |  <- Nueva simulación         (3 / 3)  |
+            +---------------------------------------+
+            |  RESULTADOS                           |
+            |  Escenario junio 2026                 |
+            |  +---------------------------------+  |
+            |  | Cuenta:  Cuenta Proyecto        |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Total disponible                |  |
+            |  |        $ 1.000.000              |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Egresos mensuales               |  |
+            |  |        $   273.000              |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Duración del fondo              |  |
+            |  |        3 meses                  |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Excedente                       |  |
+            |  |        $   181.000              |  |
+            |  +---------------------------------+  |
+            |  Detalle de ítems:                    |
+            |  - Luz        $   5.000               |
+            |  - Agua       $   3.000               |
+            |  - Arriendo   $ 250.000               |
+            |  - Celular    $  15.000               |
+            |  +---------------------------------+  |
+            |  |          GUARDAR                |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |          VOLVER A CALCULAR      |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Cálculo aplicado:
+
+            meses      = 1.000.000 DIV 273.000     = 3
+            excedente  = 1.000.000 - (3 x 273.000) = 181.000
+
+        Figura 15: Pantalla 10 Consultar simulaciones
+
+            +---------------------------------------+
+            |  <- Simulaciones guardadas            |
+            +---------------------------------------+
+            |  +---------------------------------+  |
+            |  | Escenario junio 2026            |  |
+            |  | 04-10-2026 15:32                |  |
+            |  | 3 meses | Excedente $ 181.000   |  |
+            |  | [Ver]  [Editar]  [Eliminar]     |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Escenario verano                |  |
+            |  | 02-10-2026 11:05                |  |
+            |  | 5 meses | Excedente $ 250.000   |  |
+            |  | [Ver]  [Editar]  [Eliminar]     |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  | Escenario con menos gastos      |  |
+            |  | 30-09-2026 20:14                |  |
+            |  | 7 meses | Excedente $  95.000   |  |
+            |  | [Ver]  [Editar]  [Eliminar]     |  |
+            |  +---------------------------------+  |
+            +---------------------------------------+
+
+        Figura 16: Pantalla 11 Respaldo de base de datos
+
+            +---------------------------------------+
+            |  <- Respaldo de base de datos         |
+            +---------------------------------------+
+            |  Base actual: simulafin.db            |
+            |  Última modificación: 04-10-2026      |
+            |  +---------------------------------+  |
+            |  |    RESPALDAR BASE               |  |
+            |  +---------------------------------+  |
+            |  +---------------------------------+  |
+            |  |    IMPORTAR BASE                |  |
+            |  +---------------------------------+  |
+            |  Al respaldar, se copia el archivo    |
+            |  .db a la ubicación que elijas.       |
+            |  Al importar, se reemplaza la base    |
+            |  actual por la del archivo elegido.   |
+            +---------------------------------------+
+
+
+CONCLUSIONES
+
+    El presente informe formaliza el análisis, diseño y planificación del proyecto SimulaFin,
+    aplicando de manera integral los conceptos de la asignatura Metodología y Calidad del
+    Software. A través de las etapas de definición del problema, modelado de requisitos, diseño de
+    la solución y planificación se construyó una documentación coherente y trazable, que servirá
+    como insumo para la implementación de la aplicación móvil en Android.
+
+    La problemática identificada, la dificultad de calcular manualmente la duración y el excedente
+    de un fondo personal ante cambios constantes en los montos, se aborda con una solución
+    concreta: una aplicación móvil que funciona sin conexión, automatiza el cálculo, permite
+    crear y guardar múltiples simulaciones y facilita el contraste entre escenarios. Los
+    requisitos y los casos de uso reflejan las necesidades de los usuarios directos: estudiantes,
+    emprendedores y personas naturales que administran un proyecto personal.
+
+    Se adoptó un Scrum ligero para organizar el trabajo en sprints, asignar roles y priorizar
+    tareas según dependencia y valor, apoyado en un tablero visual en GitHub y un archivo de
+    seguimiento adecuados a un equipo reducido.
+
+    El modelado (MER, diseño lógico, casos de uso y diagrama de clases) entrega una base sólida
+    para la codificación en Kotlin con persistencia en SQLite. Durante el diseño se simplificó el
+    modelo de datos a cinco tablas, con ítems exclusivamente de egreso, una cuenta de saldo
+    editable directamente y la posibilidad de ajustar el valor de cada ítem dentro de una
+    simulación sin alterar el catálogo. Además, el historial conserva el nombre y el valor de cada
+    ítem, de modo que no se altera aunque el catálogo cambie. El respaldo y la importación de la
+    base refuerzan la seguridad de la información del usuario.
+
+    Como proyección, se recomienda implementar la aplicación siguiendo los modelos presentados,
+    realizar pruebas con usuarios reales y considerar mejoras como la sincronización en la nube,
+    los reportes en PDF y los gráficos comparativos de escenarios. En síntesis, el proyecto
+    cumple con los objetivos planteados y sienta las bases para una herramienta útil en la gestión
+    financiera de proyectos personales.
+
+
+BIBLIOGRAFÍA
+
+    - Android Developers. (2026). Documentación oficial de Android. https://developer.android.com
+    - Biblioteca del Congreso Nacional de Chile. (1999). Ley 19.628 sobre protección de la vida
+      privada. https://www.bcn.cl/leychile
+    - Biblioteca del Congreso Nacional de Chile. (2024). Ley 21.719 que regula la protección y el
+      tratamiento de los datos personales y crea la Agencia de Protección de Datos Personales.
+      https://www.bcn.cl/leychile
+    - Kotlin Programming Language. (2026). Documentación oficial de Kotlin. https://kotlinlang.org
+    - Pressman, R. S. (2010). Ingeniería del software: Un enfoque práctico (7.a ed.). McGraw-Hill.
+    - Rojas Viveros, C. (2026). Material de clases de Metodología y Calidad del Software.
+      Material de la asignatura.
+    - Schwaber, K., y Sutherland, J. (2020). La Guía de Scrum. https://scrumguides.org
+    - SQLite. (2026). SQLite Documentation. https://www.sqlite.org/docs.html
+    - Sommerville, I. (2011). Ingeniería de software (9.a ed.). Pearson Educación.
+
+
+ANEXOS
+
+    ANEXO A: PRESENTACIÓN DEL PROYECTO (12 DIAPOSITIVAS)
+
+        D01 Portada
+            Título: SimulaFin - Aplicación móvil para la gestión financiera de proyectos
+            personales.
+            Integrantes: Ignacio, Jorge, Ahilin.
+            Carrera: Técnico Analista Programador.
+            Asignatura: Metodología y Calidad del Software.
+            Docente: Carla Rojas Viveros.  Fecha: 20 de octubre de 2026.
+
+        D02 Problemática
+            Cálculo manual en Excel o calculadora.
+            Los montos cambian constantemente (fondo y egresos).
+            Pérdida de tiempo, errores humanos y ausencia de historial.
+            Dificultad para contrastar escenarios.
+
+        D03 Solución propuesta
+            SimulaFin: app móvil sin conexión a internet.
+            Calcula la duración del fondo y el excedente.
+            Permite crear, guardar y consultar simulaciones.
+            Gestiona un catálogo de ítems de egreso.
+            Permite ajustar el valor de un ítem dentro de una simulación sin alterar el catálogo.
+
+        D04 Objetivos
+            General: app móvil que calcule duración y excedente.
+            Específicos: registro seguro, gestión de cuentas, ítems y simulaciones, cálculo con
+            valores ajustables, funcionamiento sin conexión y respaldo de la base.
+
+        D05 Usuarios directos
+            Estudiantes, emprendedores y personas naturales.
+            Administran un fondo para un proyecto personal.
+            Un único usuario por instalación, dueño de sus datos.
+
+        D06 Requisitos funcionales
+            Usuario: registrarse, iniciar y cerrar sesión, gestionar cuentas e ítems, simular,
+            ajustar valores, calcular, guardar, consultar, respaldar e importar.
+            Sistema: validar datos, almacenar en SQLite, calcular con valores ajustados, conservar
+            nombre y valor en DetalleSimulacion, clave con hash y sal, restaurar respaldo validado.
+
+        D07 Requisitos no funcionales
+            Usabilidad: primera simulación en menos de 5 minutos.
+            Rendimiento: respuesta en menos de 2 segundos.
+            Seguridad y privacidad de los datos.
+            Disponibilidad sin conexión.  Compatibilidad: Android 8.0 o superior.
+
+        D08 Casos de uso
+            Diagrama de casos de uso (Figura 4).
+            Actor único: Usuario.
+            13 casos de uso documentados.
+
+        D09 MER y diseño lógico
+            MER con 5 entidades: Usuario, Cuenta, Item, Simulacion, DetalleSimulacion.
+            Diseño lógico con tipos de datos, PK, FK y restricciones.
+            Destacar: ítems solo de egreso; cuenta con saldo editable; DetalleSimulacion guarda
+            nombre y valor ajustado de cada ítem.
+
+        D10 Diagrama de clases
+            Clases de datos y de servicio, con atributos, métodos y relaciones.
+            Destacar el método editarValor en DetalleSimulacion y la clase GestorRespaldo.
+
+        D11 Arquitectura y diseño de la app
+            Android Studio + Kotlin + SQLite.
+            Estructura de carpetas: model, data, ui.
+            En la capa data se encuentra el archivo .db, que se copia y se restaura.
+            Pantallas: registro, inicio de sesión, menú, cuentas, ítems de egreso, simulación
+            (3 pasos), consulta de simulaciones y respaldo.
+
+        D12 Demo de la aplicación
+            En vivo o en video.
+            Registro -> inicio de sesión -> crear cuenta -> editar saldo -> crear ítems de egreso
+            -> crear simulación -> seleccionar ítems -> ajustar el valor de un ítem -> calcular
+            -> guardar -> consultar -> respaldar e importar.
+            Enfatizar que al ajustar el valor de un ítem en la simulación, el catálogo no se
+            modifica.
+
+    ANEXO B: AUTOEVALUACIÓN
+        Cada integrante evalúa su propio desempeño. Escala de 1 a 5 (1 = muy bajo, 5 = muy alto).
+
+        Integrante: ______________________________
+
+            Criterio                                                             Puntaje (1-5)
+            C1  Cumplí con las tareas asignadas en los plazos acordados.         ____
+            C2  Participé activamente en las reuniones y decisiones.             ____
+            C3  Aporté en el análisis, diseño y documentación.                   ____
+            C4  Colaboré con mis compañeros y ayudé a resolver bloqueos.         ____
+            C5  Mi nivel de compromiso con el proyecto fue alto.                 ____
+
+        Comentario final: ____________________________________________________
+
+    ANEXO C: COEVALUACIÓN
+        Cada integrante evalúa a sus dos compañeros. Escala de 1 a 5 (1 = muy bajo, 5 = muy alto).
+
+        Evaluador: ______________________     Evaluado: ______________________
+
+            Criterio                                                             Puntaje (1-5)
+            C1  Cumplió con las tareas asignadas.                                ____
+            C2  Participó activamente en las reuniones.                          ____
+            C3  Aportó ideas y soluciones al proyecto.                           ____
+            C4  Colaboró con el equipo y mantuvo buena comunicación.             ____
+            C5  Demostró compromiso y responsabilidad.                           ____
+
+        Comentario final: ____________________________________________________
