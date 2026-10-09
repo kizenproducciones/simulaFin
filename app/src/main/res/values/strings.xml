@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">SimulaFin</string>
+    <string-array name="lista_opciones_simulacion">
+        <item>Seleccione la simulación</item>
+        <item>Escenario 1</item>
+        <item>Escenario 2</item>
+        <item>Escenario 3</item>
+    </string-array>
+    <string-array name="lista_opciones_cuentas">
+        <item>Seleccione la cuenta</item>
+        <item>Cuenta Sercotec</item>
+        <item>Cuenta Personal</item>
+        <item>Cuenta Ahorro</item>
+    </string-array>
+    <string-array name="lista_items">
+        <item>Seleccione el Item Mensual</item>
+        <item>luz</item>
+        <item>agua</item>
+        <item>arriendo</item>
+        <item>celular</item>
+    </string-array>
+    <string-array name="items_por_defecto">
+        <item>Luz - $15.000</item>
+        <item>Agua - $8.000</item>
+        <item>Internet - $25.000</item>
+        <item>Mercaderia - $200.000</item>
+        <item>Gastos comunes - 50.000</item>
+
+    </string-array>
+</resources>
