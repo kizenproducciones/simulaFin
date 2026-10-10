@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <style name="SfText" parent="">
+    <item name="android:textColor">@color/sf_olive</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:fontFamily">sans</item>
+  </style>
+  <style name="SfLabel" parent="">
+    <item name="android:textColor">@color/sf_muted</item>
+    <item name="android:textSize">13sp</item>
+    <item name="android:layout_marginTop">16dp</item>
+    <item name="android:layout_marginBottom">6dp</item>
+  </style>
+  <style name="SfTitle" parent="">
+    <item name="android:textColor">@color/sf_olive</item>
+    <item name="android:textSize">20sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:layout_marginBottom">12dp</item>
+  </style>
+  <style name="SfField" parent="">
+    <item name="android:background">@drawable/sf_field</item>
+    <item name="android:backgroundTint">@null</item>
+    <item name="android:textColor">@color/sf_olive</item>
+    <item name="android:textColorHint">@color/sf_muted</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:padding">12dp</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:singleLine">true</item>
+  </style>
+  <style name="SfButton" parent="">
+    <item name="android:background">@drawable/sf_primary</item>
+    <item name="android:backgroundTint">@null</item>
+    <item name="backgroundTint">@null</item>
+    <item name="android:textColor">@color/sf_warm_background</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:paddingLeft">16dp</item>
+    <item name="android:paddingRight">16dp</item>
+    <item name="android:layout_marginTop">12dp</item>
+    <item name="android:stateListAnimator">@null</item>
+    <item name="android:elevation">0dp</item>
+  </style>
+  <style name="SfSecondary" parent="SfButton">
+    <item name="android:background">@drawable/sf_outline</item>
+    <item name="android:textColor">@color/sf_olive</item>
+  </style>
+  <style name="SfMenu" parent="SfButton">
+    <item name="android:background">@drawable/sf_card</item>
+    <item name="android:textColor">@color/sf_olive</item>
+    <item name="android:gravity">start|center_vertical</item>
+    <item name="android:padding">18dp</item>
+    <item name="android:minHeight">60dp</item>
+  </style>
+  <style name="SfSmall" parent="SfButton">
+    <item name="android:background">@drawable/sf_field</item>
+    <item name="android:textColor">@color/sf_olive</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:minHeight">48dp</item>
+    <item name="android:paddingLeft">8dp</item>
+    <item name="android:paddingRight">8dp</item>
+  </style>
+  <style name="SfScreen" parent="ThemeOverlay.AppCompat.Light">
+    <item name="colorPrimary">@color/sf_olive</item>
+    <item name="colorAccent">@color/sf_olive</item>
+    <item name="android:colorAccent">@color/sf_olive</item>
+  </style>
+</resources>

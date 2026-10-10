@@ -1,73 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.simulafin">
-
-    <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
-        android:supportsRtl="true"
-        android:theme="@style/Theme.SimulaFin">
-
-        <!-- Pantalla inicial de inicio de sesión -->
-        <activity
-            android:name=".LoginActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".MenuSimActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".RegistroActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".CuentasActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ItemsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SimulacionActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".InputSimCuentaActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".InputSimItemsActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".OutSimResumenActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ConsultaSimulacionesActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".RespaldoActivity"
-            android:exported="false" />
-
-    </application>
-
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.simulafin">
+  <application android:allowBackup="true" android:dataExtractionRules="@xml/data_extraction_rules" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.SimulaFin">
+    <activity android:name=".LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize">
+            </activity>
+    <activity android:name=".MainActivity" android:exported="false" />
+    <activity android:name=".MenuSimActivity" android:exported="false" />
+    <activity android:name=".RegistroActivity" android:exported="false" />
+    <activity android:name=".CuentasActivity" android:exported="false" />
+    <activity android:name=".ItemsActivity" android:exported="false" />
+    <activity android:name=".SimulacionActivity" android:exported="false" />
+    <activity android:name=".InputSimCuentaActivity" android:exported="false" />
+    <activity android:name=".InputSimItemsActivity" android:exported="false" />
+    <activity android:name=".OutSimResumenActivity" android:exported="false" />
+    <activity android:name=".ConsultaSimulacionesActivity" android:exported="false" />
+    <activity android:name=".RespaldoActivity" android:exported="false" />
+    <activity android:name=".BienvenidaActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
 </manifest>

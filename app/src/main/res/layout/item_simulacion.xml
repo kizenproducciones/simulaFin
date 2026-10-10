@@ -1,18 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/tvTituloItemSimulacion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:theme="@style/SfScreen" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/sf_card" android:padding="16dp" android:layout_marginBottom="12dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvTituloItemSimulacion" style="@style/SfText" android:textStyle="bold" tools:text="Escenario junio 2026" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvFechaSimulacion" style="@style/SfLabel" tools:text="04-10-2026 15:32" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/tvDuracionSimulacion" style="@style/SfText" android:textColor="@color/sf_olive" android:textStyle="bold" tools:text="3 meses" />
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/tvExcedenteSimulacion" style="@style/SfText" tools:text="Excedente $ 181.000" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:baselineAligned="false" android:paddingTop="12dp" android:paddingBottom="4dp" android:minHeight="68dp">
+        <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/btnVerSimulacion" android:text="Ver" style="@style/SfSmall" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:minHeight="52dp" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" />
+        <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/btnEditarItemSimulacion" android:text="Editar" style="@style/SfSmall" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:minHeight="52dp" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" />
+        <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:id="@+id/btnEliminarItemSimulacion" android:text="Eliminar" style="@style/SfSmall" android:textColor="#A7463E" android:layout_marginStart="8dp" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:minHeight="52dp" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" />
+    </LinearLayout>
+</LinearLayout>

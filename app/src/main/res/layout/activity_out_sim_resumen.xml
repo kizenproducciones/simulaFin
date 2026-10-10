@@ -1,116 +1,47 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    tools:context=".OutSimResumenActivity">
-
-    <ImageView
-        android:id="@+id/btnHome"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:contentDescription="Inicio / Home"
-        android:src="@drawable/ic_home"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/txvUsuarioActivo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Usuario: Activo"
-        android:textSize="14sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvTituloOutSimResumen"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Resumen de Simulación"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:layout_marginTop="32dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvExplicacionResumen"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="4dp"
-        android:gravity="center"
-        android:text="Aqui se presentara el resumen completo de la simulación presentando el nombre de la simulacion la cuenta asociada..todos los montos y el resultado de los meses y excedente..."
-        android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnItems"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="5dp"
-        android:text="Volver a Ítems"
-        app:backgroundTint="@color/button_celeste"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/btnSim"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnSim"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="6dp"
-        android:text="Volver a Simulación Cuenta"
-        app:backgroundTint="@color/button_celeste"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/btnGrabaSim"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnGrabaSim"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="6dp"
-        android:text="Guardar Simulación"
-        app:backgroundTint="@color/button_green"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/btnMenu"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/btnMenu"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginBottom="6dp"
-        android:text="Volver a Menú"
-        app:backgroundTint="@color/button_celeste"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/tvExplicacionResumen"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/txvResumen"
-        android:layout_width="354dp"
-        android:layout_height="324dp"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="15dp"
-        android:scrollbars="vertical"
-        android:text="Resumen"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/btnItems"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutSimResumen" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/sf_warm_background" android:theme="@style/SfScreen" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="12dp" android:background="@color/sf_warm_background" android:baselineAligned="false">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnVolver" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/sf_back" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Volver a la pantalla anterior" />
+        <TextView android:id="@+id/tvTituloOutSimResumen" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Nueva simulación" android:textColor="@color/sf_olive" android:textSize="17sp" android:textStyle="bold" android:paddingTop="12dp" android:paddingBottom="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SfLabel" android:text="3 / 3" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfTitle" android:text="Resultados" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvNombreResultado" style="@style/SfText" android:text="" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvCuentaResultado" style="@style/SfLabel" android:text="" android:layout_marginTop="4dp" android:layout_marginBottom="16dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Toca un recuadro para ver qué significa." android:textColor="@color/sf_muted" android:textSize="12sp" android:layout_marginBottom="12dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:baselineAligned="false">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sf_card" android:layout_marginBottom="12dp" android:layout_weight="1" android:minHeight="100dp" android:id="@+id/cardTotalDisponible" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:contentDescription="Total disponible. Mostrar explicación">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Total disponible ▾" android:layout_marginTop="0dp" android:textColor="@color/sf_muted" android:id="@+id/tituloTotalDisponible" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvMontoResultado" style="@style/SfTitle" android:text="—" android:textSize="20sp" android:layout_marginBottom="0dp" android:textColor="@color/sf_olive" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sf_card" android:layout_marginBottom="12dp" android:layout_weight="1" android:layout_marginStart="12dp" android:minHeight="100dp" android:id="@+id/cardEgresosMensuales" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:contentDescription="Egresos mensuales. Mostrar explicación">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Egresos mensuales ▾" android:layout_marginTop="0dp" android:textColor="@color/sf_muted" android:id="@+id/tituloEgresosMensuales" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvGastosResultado" style="@style/SfTitle" android:text="—" android:textSize="20sp" android:layout_marginBottom="0dp" android:textColor="@color/sf_olive" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/ayudaEgresosMensuales" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Egresos mensuales: Es la suma de los gastos que seleccionaste para un mes. La simulación supone que ese total se repite cada mes." android:textColor="@color/sf_olive" android:textSize="14sp" android:lineSpacingExtra="4dp" android:padding="14dp" android:layout_marginBottom="12dp" android:background="@drawable/sf_card" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <TextView android:id="@+id/ayudaTotalDisponible" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Total disponible: Es el dinero con el que comienza esta simulación. Puede ser distinto del saldo real de la cuenta." android:textColor="@color/sf_olive" android:textSize="14sp" android:lineSpacingExtra="4dp" android:padding="14dp" android:layout_marginBottom="12dp" android:background="@drawable/sf_card" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:baselineAligned="false">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sf_primary" android:layout_marginBottom="12dp" android:layout_weight="1" android:minHeight="100dp" android:id="@+id/cardDuracionFondo" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:contentDescription="Duración del fondo. Mostrar explicación">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Duración del fondo ▾" android:layout_marginTop="0dp" android:textColor="@color/sf_warm_background" android:id="@+id/tituloDuracionFondo" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvMesesResultado" style="@style/SfTitle" android:text="—" android:textSize="20sp" android:layout_marginBottom="0dp" android:textColor="@color/sf_warm_background" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp" android:background="@drawable/sf_primary" android:layout_marginBottom="12dp" android:layout_weight="1" android:layout_marginStart="12dp" android:minHeight="100dp" android:id="@+id/cardExcedente" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:contentDescription="Excedente. Mostrar explicación">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Excedente ▾" android:layout_marginTop="0dp" android:textColor="@color/sf_warm_background" android:id="@+id/tituloExcedente" />
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvExcedenteResultado" style="@style/SfTitle" android:text="—" android:textSize="20sp" android:layout_marginBottom="0dp" android:textColor="@color/sf_warm_background" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/ayudaExcedente" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Excedente: Es el dinero que queda después de cubrir esos meses completos. Por ejemplo, con $100.000 y gastos de $30.000 al mes, cubres 3 meses y quedan $10.000." android:textColor="@color/sf_olive" android:textSize="14sp" android:lineSpacingExtra="4dp" android:padding="14dp" android:layout_marginBottom="12dp" android:background="@drawable/sf_card" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <TextView android:id="@+id/ayudaDuracionFondo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="• Duración del fondo: Indica cuántos meses completos puedes cubrir con el dinero disponible. Se divide el total disponible por los egresos mensuales y se toman solo los meses enteros." android:textColor="@color/sf_olive" android:textSize="14sp" android:lineSpacingExtra="4dp" android:padding="14dp" android:layout_marginBottom="12dp" android:background="@drawable/sf_card" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Detalle de ítems" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/sf_card">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvDetalleResultado" style="@style/SfText" android:text="" android:lineSpacingExtra="10dp" />
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/btnGuardarSimulacion" style="@style/SfButton" android:text="Guardar" />
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/btnItems" style="@style/SfSecondary" android:text="Volver a calcular" />
+            <androidx.appcompat.widget.AppCompatButton style="@style/SfSecondary" android:id="@+id/btnVolverMenuPrincipal" android:layout_width="match_parent" android:layout_height="52dp" android:text="Volver al menú principal" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

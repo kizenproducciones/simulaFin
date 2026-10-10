@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:theme="@style/SfScreen" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/sf_card" android:padding="16dp" android:layout_marginBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="Nueva cuenta" style="@style/SfTitle" android:layout_weight="1" android:id="@+id/tvTituloDialogCuenta" />
+        <Button android:id="@+id/btnCancelarCuenta" android:layout_width="48dp" android:layout_height="48dp" android:text="×" android:textSize="24sp" android:textColor="@color/sf_olive" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Cerrar formulario" />
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nombre" style="@style/SfLabel" />
+    <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etNombreCuenta" style="@style/SfField" android:hint="Nombre de la cuenta" android:inputType="text" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Saldo total" style="@style/SfLabel" />
+    <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etSaldoCuenta" style="@style/SfField" android:hint="$ 0" android:inputType="number" />
+    <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnGuardarCuenta" android:text="Guardar" style="@style/SfButton" />
+</LinearLayout>

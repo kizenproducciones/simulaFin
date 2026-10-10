@@ -1,163 +1,27 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    tools:context=".InputSimItemsActivity">
-
-    <ImageView
-        android:id="@+id/btnHome"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:contentDescription="Inicio / Home"
-        android:src="@drawable/ic_home"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/txvUsuarioActivo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Usuario: Activo"
-        android:textSize="14sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/btnNuevoItem"
-        android:layout_width="59dp"
-        android:layout_height="54dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="80dp"
-        android:text="+"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:backgroundTint="@color/button_celeste"
-        app:layout_constraintStart_toEndOf="@+id/spnSeleccionItem"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvTituloInputSimItems"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:text="Selección de Ítems"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:layout_editor_absoluteX="24dp" />
-
-    <Button
-        android:id="@+id/btnOkItems"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        android:text="OK"
-        app:backgroundTint="@color/button_green"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/textView"
-        tools:layout_editor_absoluteX="2dp" />
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginBottom="12dp"
-        android:text="Aqui ingresamos los items de gastos mensuales y formamos la lista de items de la simulación teniendo con esto el monto total de egreso mensual. Al ckick en OK  envia los datos al resumen final"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Spinner
-        android:id="@+id/spnSeleccionItem"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="5dp"
-        android:background="@drawable/bg_spinner_border"
-        android:minHeight="48dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimItems" />
-
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="5dp"
-        android:text="Valor Item"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionItem" />
-
-    <EditText
-        android:id="@+id/txtValorItem"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="5dp"
-        android:ems="10"
-        android:inputType="number"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView3" />
-
-    <ListView
-        android:id="@+id/lvItems"
-        android:layout_width="347dp"
-        android:layout_height="255dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="60dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
-
-    <Button
-        android:id="@+id/btnAgregarItem"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="75dp"
-        android:layout_marginTop="5dp"
-        android:text="Agregar"
-        app:backgroundTint="@color/button_green"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
-
-    <Button
-        android:id="@+id/bynEliminarItem"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="4dp"
-        android:text="Eliminar"
-        app:backgroundTint="@color/button_red"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toEndOf="@+id/btnAgregarItem"
-        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
-
-    <Button
-        android:id="@+id/btnGrabarValorItem"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
-        android:text="Grabar"
-        app:backgroundTint="@color/button_green"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toEndOf="@+id/txtValorItem"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionItem" />
-
-    <TextView
-        android:id="@+id/txvTotalItems"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="90dp"
-        android:layout_marginBottom="5dp"
-        android:text="Total"
-        app:layout_constraintBottom_toTopOf="@+id/btnOkItems"
-        app:layout_constraintStart_toStartOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/sf_warm_background" android:theme="@style/SfScreen" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="12dp" android:background="@color/sf_warm_background" android:baselineAligned="false">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnVolver" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/sf_back" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Volver a la pantalla anterior" />
+        <TextView android:id="@+id/tvTituloInputSimItems" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Nueva simulación" android:textColor="@color/sf_olive" android:textSize="17sp" android:textStyle="bold" android:paddingTop="12dp" android:paddingBottom="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SfLabel" android:text="2 / 3" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfTitle" android:text="Paso 2: seleccionar egresos" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Ítem" />
+            <Spinner android:layout_width="match_parent" android:layout_height="48dp" android:id="@+id/spnSeleccionItem" android:background="@drawable/sf_field" android:paddingStart="12dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Valor mensual" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txtValorItem" style="@style/SfField" android:hint="$ 0" android:gravity="center_vertical" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:baselineAligned="false" android:paddingTop="12dp" android:paddingBottom="4dp" android:minHeight="68dp">
+                <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/btnAgregarItem" style="@style/SfButton" android:text="Agregar" android:layout_weight="1" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:minHeight="52dp" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" />
+                <androidx.appcompat.widget.AppCompatButton android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/bynEliminarItem" style="@style/SfSecondary" android:text="Quitar" android:layout_weight="1" android:layout_marginStart="12dp" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:minHeight="52dp" android:gravity="center" android:paddingTop="10dp" android:paddingBottom="10dp" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Ítems seleccionados" />
+            <ListView android:layout_width="match_parent" android:layout_height="180dp" android:id="@+id/lvItems" android:background="@drawable/sf_card" android:divider="@color/sf_border" android:dividerHeight="1dp" android:choiceMode="singleChoice" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Selecciona una fila para quitarla." android:layout_marginTop="8dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txvTotalItems" style="@style/SfTitle" android:text="Total: $0" android:gravity="end" android:layout_marginTop="16dp" />
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/btnOkItems" style="@style/SfButton" android:text="Calcular" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Para modificar un valor mensual, edita el ítem desde Ítems de egreso en el menú principal." android:textColor="@color/sf_muted" android:textSize="12sp" android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

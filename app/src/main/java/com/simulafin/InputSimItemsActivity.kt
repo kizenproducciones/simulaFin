@@ -8,7 +8,6 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Spinner
@@ -16,48 +15,27 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
-import com.simulafin.clases.presentaPie
 
 class InputSimItemsActivity : AppCompatActivity() {
 
     private lateinit var spnSeleccionItem: Spinner
     private lateinit var adapterItem: ArrayAdapter<String>
-    private val listaItems = mutableListOf<String>()
+    private val listaItems = ArrayList<String>()
 
-    private val mapaValoresItems = mutableMapOf(
-        "luz" to "20000",
-        "agua" to "15000",
-        "arriendo" to "250000",
-        "celular" to "10000",
-        "Cekukar" to "10000"
-    )
-
-    private lateinit var txtValorItem: EditText
+    private lateinit var txtValorItem: TextView
     private lateinit var txvTotalItems: TextView
     private lateinit var lvItems: ListView
     private lateinit var adapterListado: ArrayAdapter<String>
-    private val listaItemsAgregados = mutableListOf<String>()
+    private val listaItemsAgregados = ArrayList<String>()
+    private val nombresAgregados = ArrayList<String>()
     private var itemSeleccionadoListViewPosition: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_input_sim_items)
+        configurarCabecera()
 
-        presentaPie("Aqui ingresamos los items de gastos mensuales y formamos la lista de items de la simulación teniendo con esto el monto total de egreso mensual.")
-
-        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
-        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
-
-        val btnHome = findViewById<ImageView>(R.id.btnHome)
-        btnHome?.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            }
-            startActivity(intent)
-            finish()
-        }
 
         // Recuperar datos pasados desde InputSimCuentaActivity
         val simulacion = intent.getStringExtra("EXTRA_SIMULACION") ?: ""
@@ -68,14 +46,18 @@ class InputSimItemsActivity : AppCompatActivity() {
         txtValorItem = findViewById(R.id.txtValorItem)
         txvTotalItems = findViewById(R.id.txvTotalItems)
         lvItems = findViewById(R.id.lvItems)
-        val btnNuevoItem = findViewById<Button>(R.id.btnNuevoItem)
         val btnAgregarItem = findViewById<Button>(R.id.btnAgregarItem)
         val bynEliminarItem = findViewById<Button>(R.id.bynEliminarItem)
         val btnOkItems = findViewById<Button>(R.id.btnOkItems)
 
+        savedInstanceState?.getStringArrayList("itemsAgregados")?.let { listaItemsAgregados.addAll(it) }
+        savedInstanceState?.getStringArrayList("nombresAgregados")?.let { nombresAgregados.addAll(it) }
+
         // Configurar lista de ítems dinámicamente para el Spinner
-        val recursosItems = resources.getStringArray(R.array.lista_items)
-        listaItems.addAll(recursosItems)
+        listaItems.add("Selecciona un ítem")
+        for (item in EgresosSesion.items) {
+            listaItems.add(item.nombre)
+        }
         adapterItem = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
@@ -83,6 +65,7 @@ class InputSimItemsActivity : AppCompatActivity() {
         )
         adapterItem.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spnSeleccionItem.adapter = adapterItem
+        actualizarItemsDisponibles()
 
         // Configurar adaptador para el ListView
         adapterListado = ArrayAdapter(
@@ -93,12 +76,7 @@ class InputSimItemsActivity : AppCompatActivity() {
         lvItems.adapter = adapterListado
         lvItems.choiceMode = ListView.CHOICE_MODE_SINGLE
 
-        // Cargar ítems previos desde SesionSimulacion si existen
-        listaItemsAgregados.clear()
-        listaItemsAgregados.addAll(SesionSimulacion.listaItemsAgregados)
-        adapterListado.notifyDataSetChanged()
-
-        // Calcular e informar el total inicial
+        // Calcular e informar el total inicial (0)
         calcularYActualizarTotal()
 
         // Listener para registrar la posición al seleccionar una fila en el ListView
@@ -113,7 +91,13 @@ class InputSimItemsActivity : AppCompatActivity() {
                 if (position == 0) {
                     txtValorItem.setText("")
                 } else {
-                    val valorRef = mapaValoresItems[itemSeleccionado] ?: ""
+                    var valorRef = ""
+                    for (item in EgresosSesion.items) {
+                        if (item.nombre == itemSeleccionado) {
+                            valorRef = item.saldo.toString()
+                            break
+                        }
+                    }
                     txtValorItem.setText(valorRef)
                 }
             }
@@ -123,60 +107,44 @@ class InputSimItemsActivity : AppCompatActivity() {
             }
         }
 
-        // Vaciar txtValorItem y enfocar al hacer clic para ingresar un valor personalizado
-        txtValorItem.setOnClickListener {
-            txtValorItem.text.clear()
-            txtValorItem.requestFocus()
-            txtValorItem.selectAll()
-        }
 
-        // Al presionar el botón btnNuevoItem (+) despliega el diálogo para nuevo ítem
-        btnNuevoItem.setOnClickListener {
-            mostrarDialogNuevoItem()
-        }
-
-        val btnGrabarValorItem = findViewById<Button>(R.id.btnGrabarValorItem)
-        btnGrabarValorItem?.setOnClickListener {
-            val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
-            val nuevoValor = txtValorItem.text.toString().trim()
-
-            if (spnSeleccionItem.selectedItemPosition == 0 || itemSeleccionado.isEmpty()) {
-                Toast.makeText(this, "Por favor seleccione un ítem para guardar el valor", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            if (nuevoValor.isEmpty()) {
-                Toast.makeText(this, "Por favor ingrese el valor del ítem", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            mapaValoresItems[itemSeleccionado] = nuevoValor
-            Toast.makeText(this, "Valor guardado para $itemSeleccionado: $$nuevoValor", Toast.LENGTH_SHORT).show()
-        }
 
         btnAgregarItem.setOnClickListener {
             val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
-            val valorItem = txtValorItem.text.toString().trim()
-
             if (spnSeleccionItem.selectedItemPosition == 0 || itemSeleccionado.isEmpty()) {
                 Toast.makeText(this, "Por favor seleccione un ítem válido", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            if (valorItem.isEmpty()) {
-                Toast.makeText(this, "Por favor ingrese o verifique el monto del ítem", Toast.LENGTH_SHORT).show()
+            // Tomar el monto registrado en Ítems de egreso, nunca el texto de pantalla.
+            var montoItem = 0L
+            for (item in EgresosSesion.items) {
+                if (item.nombre == itemSeleccionado) {
+                    montoItem = item.saldo
+                    break
+                }
+            }
+            if (montoItem <= 0L) {
+                Toast.makeText(this, "Ingresa un valor mensual mayor que cero", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val registro = "$itemSeleccionado - $$valorItem"
+            if (itemYaAgregado(itemSeleccionado)) {
+                Toast.makeText(this, "Este ítem ya está agregado", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            nombresAgregados.add(itemSeleccionado)
+            val registro = "$itemSeleccionado - $$montoItem"
             listaItemsAgregados.add(registro)
-            SesionSimulacion.listaItemsAgregados.add(registro)
             adapterListado.notifyDataSetChanged()
             calcularYActualizarTotal()
 
-            // Resetear Spinner y EditText
+            actualizarItemsDisponibles()
+
+            // Resetear selección y valor mostrado
             spnSeleccionItem.setSelection(0)
-            txtValorItem.text.clear()
+            txtValorItem.text = ""
             itemSeleccionadoListViewPosition = -1
             lvItems.clearChoices()
         }
@@ -186,7 +154,8 @@ class InputSimItemsActivity : AppCompatActivity() {
             val pos = if (itemSeleccionadoListViewPosition != -1) itemSeleccionadoListViewPosition else lvItems.checkedItemPosition
             if (pos != ListView.INVALID_POSITION && pos >= 0 && pos < listaItemsAgregados.size) {
                 val itemEliminado = listaItemsAgregados.removeAt(pos)
-                SesionSimulacion.listaItemsAgregados.remove(itemEliminado)
+                nombresAgregados.removeAt(pos)
+                actualizarItemsDisponibles()
                 adapterListado.notifyDataSetChanged()
                 calcularYActualizarTotal()
                 itemSeleccionadoListViewPosition = -1
@@ -203,80 +172,76 @@ class InputSimItemsActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            var totalGastos = 0L
-            for (registro in listaItemsAgregados) {
-                val montoString = registro.substringAfter("-").replace("[^0-9]".toRegex(), "")
-                totalGastos += (montoString.toLongOrNull() ?: 0L)
-            }
+            val totalGastos = calcularTotal()
 
-            val intent = Intent(this, OutSimResumenActivity::class.java).apply {
-                putExtra("EXTRA_SIMULACION", simulacion)
-                putExtra("EXTRA_CUENTA", cuenta)
-                putExtra("EXTRA_VALOR_CUENTA", valorCuenta)
-                putStringArrayListExtra("EXTRA_LISTA_ITEMS", ArrayList(listaItemsAgregados))
-                putExtra("EXTRA_TOTAL_GASTOS", totalGastos)
-            }
-            startActivity(intent)
+            val siguientePantalla = Intent(this, OutSimResumenActivity::class.java)
+            siguientePantalla.putExtra("EXTRA_SIMULACION", simulacion)
+            siguientePantalla.putExtra("EXTRA_CUENTA", cuenta)
+            siguientePantalla.putExtra("EXTRA_VALOR_CUENTA", valorCuenta)
+            siguientePantalla.putStringArrayListExtra("EXTRA_LISTA_ITEMS", ArrayList(listaItemsAgregados))
+            siguientePantalla.putExtra("EXTRA_TOTAL_GASTOS", totalGastos)
+            startActivity(siguientePantalla)
         }
     }
 
-    private fun calcularYActualizarTotal() {
+    /** Indica si el ítem ya está en la simulación actual. */
+    private fun itemYaAgregado(nombre: String): Boolean {
+        for (agregado in nombresAgregados) {
+            if (agregado.trim().equals(nombre.trim(), ignoreCase = true)) {
+                return true
+            }
+        }
+        return false
+    }
+
+    /** Muestra solo ítems que aún no se han agregado, sin repetir sus nombres. */
+    private fun actualizarItemsDisponibles() {
+        val disponibles = ArrayList<String>()
+        for (item in EgresosSesion.items) {
+            var repetido = false
+            for (nombre in disponibles) {
+                if (nombre.trim().equals(item.nombre.trim(), ignoreCase = true)) {
+                    repetido = true
+                    break
+                }
+            }
+            if (!repetido && !itemYaAgregado(item.nombre)) {
+                disponibles.add(item.nombre)
+            }
+        }
+        listaItems.clear()
+        if (disponibles.isEmpty()) {
+            listaItems.add("No hay ítems disponibles")
+        } else {
+            listaItems.add("Selecciona un ítem")
+        }
+        listaItems.addAll(disponibles)
+        adapterItem.notifyDataSetChanged()
+        spnSeleccionItem.setSelection(0)
+        txtValorItem.text = ""
+        findViewById<Button>(R.id.btnAgregarItem).isEnabled = disponibles.isNotEmpty()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putStringArrayList("itemsAgregados", ArrayList(listaItemsAgregados))
+        outState.putStringArrayList("nombresAgregados", ArrayList(nombresAgregados))
+        super.onSaveInstanceState(outState)
+    }
+
+    /** Suma los montos de los ítems que el usuario ya agregó. */
+    private fun calcularTotal(): Long {
         var total = 0L
         for (registro in listaItemsAgregados) {
-            val montoString = registro.substringAfter("-").replace("[^0-9]".toRegex(), "")
-            val monto = montoString.toLongOrNull() ?: 0L
+            // El valor está después del último signo $, aunque el nombre tenga guiones.
+            val monto = registro.substringAfterLast('$').toLongOrNull() ?: 0L
             total += monto
         }
-        txvTotalItems.text = "Total: $$total"
+        return total
     }
 
-    private fun mostrarDialogNuevoItem() {
-        val builder = AlertDialog.Builder(this)
-        builder.setTitle("Nuevo Ítem y Valor")
-
-        val layout = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(50, 40, 50, 40)
-        }
-
-        val inputNombre = EditText(this).apply {
-            hint = "Nombre del nuevo ítem"
-            setPadding(0, 0, 0, 30)
-        }
-        layout.addView(inputNombre)
-
-        val inputValor = EditText(this).apply {
-            hint = "Monto/Valor del ítem"
-            inputType = InputType.TYPE_CLASS_NUMBER
-        }
-        layout.addView(inputValor)
-
-        builder.setView(layout)
-
-        builder.setPositiveButton("OK") { dialog, _ ->
-            val nuevoItem = inputNombre.text.toString().trim()
-            val valorItem = inputValor.text.toString().trim()
-
-            if (nuevoItem.isNotEmpty() && valorItem.isNotEmpty()) {
-                listaItems.add(nuevoItem)
-                mapaValoresItems[nuevoItem] = valorItem
-                adapterItem.notifyDataSetChanged()
-                
-                // Selecciona el ítem nuevo en el Spinner spnSeleccionItem
-                spnSeleccionItem.setSelection(listaItems.size - 1)
-                
-                // Presenta su valor referenciado en txtValorItem
-                txtValorItem.setText(valorItem)
-            } else {
-                Toast.makeText(this, "Debe ingresar nombre y valor del ítem", Toast.LENGTH_SHORT).show()
-            }
-            dialog.dismiss()
-        }
-
-        builder.setNegativeButton("Cancelar") { dialog, _ ->
-            dialog.cancel()
-        }
-
-        builder.show()
+    /** Muestra el total calculado en el TextView. */
+    private fun calcularYActualizarTotal() {
+        txvTotalItems.text = "Total: $${calcularTotal()}"
     }
+
 }

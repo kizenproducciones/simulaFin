@@ -1,166 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    tools:context=".InputSimCuentaActivity">
-
-    <ImageView
-        android:id="@+id/btnHome"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:contentDescription="Inicio / Home"
-        android:src="@drawable/ic_home"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/txvUsuarioActivo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Usuario: Activo"
-        android:textSize="14sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/btnNuevaCuenta"
-        android:layout_width="59dp"
-        android:layout_height="54dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="23dp"
-        android:text="+"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:backgroundTint="@color/button_celeste"
-        app:layout_constraintStart_toEndOf="@+id/spnSeleccionCuenta"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
-
-    <TextView
-        android:id="@+id/tvTituloInputSimCuenta"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="32dp"
-        android:text="Datos de Simulación y Cuenta"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <Button
-        android:id="@+id/btnOkCuenta"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:text="OK"
-        app:backgroundTint="@color/button_green"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/textView2"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="52dp"
-        android:text="Aqui seleccionaremos la simulacion o crearemos una nueva simulacion, seleccionando la cuenta en la que simularemos que presentara el moto disponible de esa cuenta...al hacer ckick salta a la vista para elejir los items de gastos"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Spinner
-        android:id="@+id/spnSeleccioSim"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/bg_spinner_border"
-        android:minHeight="48dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
-
-    <Spinner
-        android:id="@+id/spnSeleccionCuenta"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
-        android:background="@drawable/bg_spinner_border"
-        android:minHeight="48dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
-
-    <EditText
-        android:id="@+id/txtValorCuenta"
-        android:layout_width="222dp"
-        android:layout_height="43dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="30dp"
-        android:ems="10"
-        android:hint="Monto Cuenta selección"
-        android:inputType="number"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionCuenta" />
-
-    <Button
-        android:id="@+id/btnNuevaSim"
-        android:layout_width="59dp"
-        android:layout_height="54dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="25dp"
-        android:text="+"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        app:backgroundTint="@color/button_celeste"
-        app:layout_constraintStart_toEndOf="@+id/spnSeleccioSim"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
-
-    <TextView
-        android:id="@+id/txvSimulacion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="5dp"
-        android:text="Simulación"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
-
-    <TextView
-        android:id="@+id/txvCuenta"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="5dp"
-        android:text="Cuenta"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
-
-    <TextView
-        android:id="@+id/txvValor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="5dp"
-        android:text="Total en la Cuenta"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionCuenta" />
-
-    <Button
-        android:id="@+id/btnGrabaSim"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="33dp"
-        android:text="Grabar"
-        android:textColor="@color/white"
-        app:backgroundTint="@color/button_green"
-        app:layout_constraintStart_toEndOf="@+id/txtValorCuenta"
-        app:layout_constraintTop_toBottomOf="@+id/btnNuevaCuenta" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/sf_warm_background" android:theme="@style/SfScreen" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="12dp" android:background="@color/sf_warm_background" android:baselineAligned="false">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnVolver" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/sf_back" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Volver a la pantalla anterior" />
+        <TextView android:id="@+id/tvTituloInputSimCuenta" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Nueva simulación" android:textColor="@color/sf_olive" android:textSize="17sp" android:textStyle="bold" android:paddingTop="12dp" android:paddingBottom="12dp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/SfLabel" android:text="1 / 3" android:layout_marginTop="0dp" android:layout_marginBottom="0dp" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfTitle" android:text="Paso 1: datos de la simulación" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Nombre de la simulación" />
+            <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etNombreSimulacion" style="@style/SfField" android:hint="Ej.: Escenario junio" android:inputType="text" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Cuenta" />
+            <Spinner android:layout_width="match_parent" android:layout_height="48dp" android:id="@+id/spnSeleccionCuenta" android:background="@drawable/sf_field" android:paddingStart="12dp" android:paddingEnd="12dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Monto total disponible" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txtValorCuenta" style="@style/SfField" android:hint="$ 0" android:gravity="center_vertical" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Este monto corresponde al saldo registrado en Mis cuentas y no se puede modificar aquí." />
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/btnOkCuenta" style="@style/SfButton" android:text="Siguiente" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Administra las opciones disponibles en Mis cuentas, desde el menú principal." android:textColor="@color/sf_muted" android:textSize="12sp" android:layout_marginTop="12dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

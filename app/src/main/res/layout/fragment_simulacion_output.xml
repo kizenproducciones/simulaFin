@@ -1,89 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp"
-    tools:context=".fragments.SimulacionOutputFragment">
-
-    <TextView
-        android:id="@+id/tvTituloOutput"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="1dp"
-        android:text="Fragment Salida Simulación"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/txtTotalItems"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="2dp"
-        android:ems="10"
-        android:hint="Total Mensual Items"
-        android:inputType="number"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
-
-    <EditText
-        android:id="@+id/txtTotalMeses"
-        android:layout_width="128dp"
-        android:layout_height="48dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="2dp"
-        android:ems="10"
-        android:hint="Total Meses"
-        android:inputType="number"
-        app:layout_constraintStart_toEndOf="@+id/txtTotalItems"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
-
-    <EditText
-        android:id="@+id/txtExcedente"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="2dp"
-        android:ems="10"
-        android:hint="Excedente"
-        android:inputType="number"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtTotalMeses" />
-
-    <TextView
-        android:id="@+id/txvResultado"
-        android:layout_width="340dp"
-        android:layout_height="82dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="2dp"
-        android:text="Con el monto total de______ de la cuenta__________y el total de items de gasto de _________tiene una duración de ______meses y un excedente de_______"
-        android:textSize="15sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtExcedente" />
-
-    <Button
-        android:id="@+id/btnGuardaSim"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="35dp"
-        android:layout_marginTop="2dp"
-        android:text="Guardar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
-
-    <Button
-        android:id="@+id/btnRecalcula"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="30dp"
-        android:layout_marginTop="2dp"
-        android:text="Recalcular"
-        app:layout_constraintStart_toEndOf="@+id/btnGuardaSim"
-        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:ns0="http://schemas.android.com/apk/res/android" xmlns:ns1="http://schemas.android.com/tools" ns0:background="@color/sf_warm_background" ns0:theme="@style/SfScreen" ns0:fitsSystemWindows="true" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:orientation="vertical">
+    <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/tvTituloOutput" ns0:text="Resultados" style="@style/SfText" ns0:textColor="@color/sf_warm_background" ns0:textStyle="bold" ns0:padding="18dp" ns0:background="@color/sf_olive" ns0:minHeight="56dp" />
+    <ScrollView ns0:layout_width="match_parent" ns0:layout_height="0dp" ns0:layout_weight="1" ns0:fillViewport="true">
+        <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:orientation="vertical" ns0:padding="24dp">
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="Total de egresos mensuales" style="@style/SfLabel" />
+            <EditText ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/txtTotalItems" style="@style/SfField" ns0:hint="$ 0" ns0:inputType="number" />
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="Duración del fondo (meses)" style="@style/SfLabel" />
+            <EditText ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/txtTotalMeses" style="@style/SfField" ns0:hint="0" ns0:inputType="number" />
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="Excedente" style="@style/SfLabel" />
+            <EditText ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/txtExcedente" style="@style/SfField" ns0:hint="$ 0" ns0:inputType="number" />
+            <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/txvResultado" ns0:text="" style="@style/SfText" ns1:text="El fondo alcanza para 3 meses." ns0:layout_marginTop="16dp" />
+            <androidx.appcompat.widget.AppCompatButton ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/btnGuardaSim" ns0:text="Guardar" style="@style/SfButton" />
+            <androidx.appcompat.widget.AppCompatButton ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:id="@+id/btnRecalcula" ns0:text="Volver a calcular" style="@style/SfSecondary" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

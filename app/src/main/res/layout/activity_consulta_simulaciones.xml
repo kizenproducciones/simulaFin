@@ -1,54 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="24dp"
-    tools:context=".ConsultaSimulacionesActivity">
-
-    <ImageView
-        android:id="@+id/btnHome"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:contentDescription="Inicio / Home"
-        android:src="@drawable/ic_home"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/txvUsuarioActivo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Usuario: Activo"
-        android:textSize="14sp"
-        android:textStyle="bold|italic"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvTituloConsultaSimulaciones"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Consulta de Simulaciones"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/txvPiePagina"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textSize="14sp"
-        android:layout_marginBottom="8dp"
-        android:text="Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos."
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools" android:background="@color/sf_warm_background" android:theme="@style/SfScreen" android:fitsSystemWindows="true" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="8dp" android:paddingEnd="12dp" android:background="@color/sf_warm_background" android:baselineAligned="false">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/btnVolver" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/sf_back" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Volver a la pantalla anterior" />
+        <TextView android:id="@+id/tvTituloConsultaSimulaciones" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Simulaciones guardadas" android:textColor="@color/sf_olive" android:textSize="17sp" android:textStyle="bold" android:paddingTop="12dp" android:paddingBottom="12dp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:padding="20dp" android:layout_weight="1">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ListView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/lvSimulaciones" android:divider="@android:color/transparent" android:dividerHeight="12dp" android:clipToPadding="false" tools:listitem="@layout/item_simulacion" tools:itemCount="3" />
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent" android:id="@+id/tvListaVacia" style="@style/SfLabel" android:text="Aún no has guardado simulaciones." android:gravity="center" android:padding="24dp" android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

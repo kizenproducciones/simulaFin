@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <color name="sf_olive">#2A3B19</color>
+ <color name="sf_warm_background">#DDDCD7</color>
+ <color name="sf_surface">#EAE9E4</color>
+ <color name="sf_border">#B9BDAF</color>
+ <color name="sf_muted">#58604F</color>
+</resources>

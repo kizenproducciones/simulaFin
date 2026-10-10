@@ -1,9 +1,17 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.SimulaFin" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">@color/dark_background</item>
-        <item name="colorSurface">@color/dark_surface</item>
-    </style>
-
-    <style name="Theme.SimulaFin" parent="Base.Theme.SimulaFin" />
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <style name="Base.Theme.SimulaFin" parent="Theme.Material3.Light.NoActionBar">
+    <item name="android:windowBackground">@color/sf_warm_background</item>
+    <item name="colorPrimary">@color/sf_olive</item>
+    <item name="colorOnPrimary">@color/sf_warm_background</item>
+    <item name="colorSecondary">@color/sf_olive</item>
+    <item name="colorSurface">@color/sf_surface</item>
+    <item name="colorOnSurface">@color/sf_olive</item>
+    <item name="android:colorAccent">@color/sf_olive</item>
+    <item name="android:statusBarColor">@color/sf_warm_background</item>
+    <item name="android:navigationBarColor">@color/sf_warm_background</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightNavigationBar">true</item>
+  </style>
+  <style name="Theme.SimulaFin" parent="Base.Theme.SimulaFin" />
 </resources>

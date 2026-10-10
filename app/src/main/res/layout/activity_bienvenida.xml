@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent"
+ android:fillViewport="true" android:fitsSystemWindows="true"
+ android:background="@color/sf_warm_background" android:theme="@style/SfScreen">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:orientation="vertical" android:gravity="center" android:padding="28dp">
+  <com.simulafin.LogoImageView android:id="@+id/imgLogo"
+   android:layout_width="match_parent" android:layout_height="300dp"
+   android:src="@drawable/simula_fin_logo"
+   android:contentDescription="Simula Fin. Simula, ahorra, administra, planifica."
+   android:layout_marginBottom="32dp" />
+  <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnIniciarSesion"
+   style="@style/SfButton" android:layout_width="match_parent" android:layout_height="56dp"
+   android:text="Iniciar sesión" />
+  <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnRegistrarse"
+   style="@style/SfSecondary" android:layout_width="match_parent" android:layout_height="56dp"
+   android:text="Registrarse" android:layout_marginBottom="24dp" />
+ </LinearLayout>
+</ScrollView>

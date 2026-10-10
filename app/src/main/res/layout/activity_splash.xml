@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:ns0="http://schemas.android.com/apk/res/android" ns0:layout_width="match_parent" ns0:layout_height="match_parent" ns0:orientation="vertical" ns0:gravity="center" ns0:padding="40dp" ns0:background="@color/sf_olive">
+    <TextView ns0:layout_width="96dp" ns0:layout_height="wrap_content" ns0:text="SF" style="@style/SfTitle" ns0:gravity="center" ns0:textColor="@color/sf_olive" ns0:background="@drawable/sf_field" ns0:padding="24dp" ns0:layout_gravity="center" />
+    <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="SimulaFin" style="@style/SfTitle" ns0:textColor="@color/sf_warm_background" ns0:gravity="center" ns0:layout_marginTop="24dp" />
+    <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="Gestión de fondos personales" style="@style/SfText" ns0:textColor="@color/sf_warm_background" ns0:gravity="center" />
+    <ProgressBar ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:layout_marginTop="64dp" ns0:indeterminateTint="@color/sf_warm_background" />
+    <TextView ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:text="Cargando…" style="@style/SfLabel" ns0:textColor="@color/sf_warm_background" ns0:gravity="center" />
+</LinearLayout>
