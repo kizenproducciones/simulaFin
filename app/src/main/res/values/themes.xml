@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <style name="Base.Theme.SimulaFin" parent="Theme.Material3.Light.NoActionBar">
     <item name="android:windowBackground">@color/sf_warm_background</item>
     <item name="colorPrimary">@color/sf_olive</item>
@@ -11,7 +11,7 @@
     <item name="android:statusBarColor">@color/sf_warm_background</item>
     <item name="android:navigationBarColor">@color/sf_warm_background</item>
     <item name="android:windowLightStatusBar">true</item>
-    <item name="android:windowLightNavigationBar">true</item>
+    <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
   </style>
   <style name="Theme.SimulaFin" parent="Base.Theme.SimulaFin" />
 </resources>
