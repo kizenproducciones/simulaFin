@@ -7,6 +7,17 @@
     android:padding="24dp"
     tools:context=".CuentasActivity">
 
+    <ImageView
+        android:id="@+id/btnHome"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="Inicio / Home"
+        android:src="@drawable/ic_home"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <TextView
         android:id="@+id/txvUsuarioActivo"
         android:layout_width="wrap_content"
@@ -23,9 +34,21 @@
         android:layout_height="wrap_content"
         android:text="Gestión de Cuentas"
         android:textSize="24sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txvPiePagina"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:layout_marginBottom="8dp"
+        android:text="Gestión de Cuentas: Permite consultar y administrar las fuentes de fondos y saldos reales disponibles."
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

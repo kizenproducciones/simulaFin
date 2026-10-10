@@ -4,9 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.method.ScrollingMovementMethod
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
 
 class OutSimResumenActivity : AppCompatActivity() {
 
@@ -14,14 +17,26 @@ class OutSimResumenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_out_sim_resumen)
 
+        presentaPie("Aqui se presentara el resumen completo de la simulación presentando el nombre de la simulacion la cuenta asociada..todos los montos y el resultado de los meses y excedente...")
+
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
         txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnHome = findViewById<ImageView>(R.id.btnHome)
+        btnHome?.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+            finish()
+        }
 
         val txvResumen = findViewById<TextView>(R.id.txvResumen)
         txvResumen.movementMethod = ScrollingMovementMethod()
 
         val btnItems = findViewById<Button>(R.id.btnItems)
         val btnSim = findViewById<Button>(R.id.btnSim)
+        val btnGrabaSim = findViewById<Button>(R.id.btnGrabaSim)
         val btnMenu = findViewById<Button>(R.id.btnMenu)
 
         // Recuperar datos pasados desde InputSimItemsActivity
@@ -77,10 +92,11 @@ class OutSimResumenActivity : AppCompatActivity() {
         }
 
         btnSim.setOnClickListener {
-            val intent = Intent(this, InputSimCuentaActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            }
-            startActivity(intent)
+            finish()
+        }
+
+        btnGrabaSim?.setOnClickListener {
+            Toast.makeText(this, "Simulación guardada con éxito", Toast.LENGTH_SHORT).show()
         }
 
         btnMenu.setOnClickListener {

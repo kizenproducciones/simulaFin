@@ -8,6 +8,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.Spinner
@@ -17,6 +18,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
 
 class InputSimItemsActivity : AppCompatActivity() {
 
@@ -43,8 +45,19 @@ class InputSimItemsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_input_sim_items)
 
+        presentaPie("Aqui ingresamos los items de gastos mensuales y formamos la lista de items de la simulación teniendo con esto el monto total de egreso mensual.")
+
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
         txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnHome = findViewById<ImageView>(R.id.btnHome)
+        btnHome?.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+            finish()
+        }
 
         // Recuperar datos pasados desde InputSimCuentaActivity
         val simulacion = intent.getStringExtra("EXTRA_SIMULACION") ?: ""

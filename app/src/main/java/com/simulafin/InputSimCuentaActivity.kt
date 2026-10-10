@@ -8,6 +8,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
@@ -16,6 +17,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
 
 class InputSimCuentaActivity : AppCompatActivity() {
 
@@ -40,8 +42,19 @@ class InputSimCuentaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_input_sim_cuenta)
 
+        presentaPie("Aqui seleccionaremos la simulacion o crearemos una nueva simulacion, seleccionando la cuenta en la que simularemos que presentara el monto disponible de esa cuenta...")
+
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
         txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnHome = findViewById<ImageView>(R.id.btnHome)
+        btnHome?.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+            finish()
+        }
 
         val btnOkCuenta = findViewById<Button>(R.id.btnOkCuenta)
         val btnNuevaSim = findViewById<Button>(R.id.btnNuevaSim)

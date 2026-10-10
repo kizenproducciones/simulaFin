@@ -8,12 +8,15 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.BaseDatosHelper
 import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
 
 class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
+        presentaPie("Ingrese sus credenciales para acceder al sistema de simulaciones financieras SimulaFin.")
 
         // Verificar e inicializar la base de datos al arrancar la app
         val dbHelper = BaseDatosHelper(this)
