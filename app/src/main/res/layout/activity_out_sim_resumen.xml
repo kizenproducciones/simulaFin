@@ -47,6 +47,8 @@
         android:layout_marginStart="5dp"
         android:layout_marginBottom="5dp"
         android:text="Volver a Ítems"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/btnSim"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -57,6 +59,20 @@
         android:layout_marginStart="5dp"
         android:layout_marginBottom="6dp"
         android:text="Volver a Simulación Cuenta"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnGrabaSim"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnGrabaSim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="6dp"
+        android:text="Guardar Simulación"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/btnMenu"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -67,13 +83,15 @@
         android:layout_marginStart="5dp"
         android:layout_marginBottom="6dp"
         android:text="Volver a Menú"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/tvExplicacionResumen"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/txvResumen"
-        android:layout_width="324dp"
-        android:layout_height="375dp"
+        android:layout_width="353dp"
+        android:layout_height="316dp"
         android:layout_marginStart="4dp"
         android:layout_marginTop="20dp"
         android:scrollbars="vertical"

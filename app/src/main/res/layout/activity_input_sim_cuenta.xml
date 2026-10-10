@@ -25,6 +25,8 @@
         android:layout_marginTop="10dp"
         android:text="+"
         android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/spnSeleccionCuenta"
         app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
 
@@ -46,6 +48,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:text="OK"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/textView2"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -65,15 +69,19 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginTop="30dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
 
     <Spinner
         android:id="@+id/spnSeleccionCuenta"
         android:layout_width="250dp"
-        android:layout_height="31dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginTop="30dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
 
@@ -97,6 +105,8 @@
         android:layout_marginTop="4dp"
         android:text="+"
         android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/spnSeleccioSim"
         app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
 
@@ -129,5 +139,17 @@
         android:text="Total en la Cuenta"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/spnSeleccionCuenta" />
+
+    <Button
+        android:id="@+id/btnGrabaSim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="43dp"
+        android:text="Grabar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/txtValorCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/btnNuevaCuenta" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="dark_background">#003399</color>
+    <color name="dark_surface">#1E3A8A</color>
+    <color name="button_green">#16A34A</color>
+    <color name="button_red">#DC2626</color>
+    <color name="button_celeste">#0284C7</color>
 </resources>

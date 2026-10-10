@@ -14,6 +14,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
 
 class InputSimCuentaActivity : AppCompatActivity() {
@@ -45,6 +46,7 @@ class InputSimCuentaActivity : AppCompatActivity() {
         val btnOkCuenta = findViewById<Button>(R.id.btnOkCuenta)
         val btnNuevaSim = findViewById<Button>(R.id.btnNuevaSim)
         val btnNuevaCuenta = findViewById<Button>(R.id.btnNuevaCuenta)
+        val btnGrabaSim = findViewById<Button>(R.id.btnGrabaSim)
 
         spnSeleccioSim = findViewById(R.id.spnSeleccioSim)
         spnSeleccionCuenta = findViewById(R.id.spnSeleccionCuenta)
@@ -107,6 +109,24 @@ class InputSimCuentaActivity : AppCompatActivity() {
             mostrarDialogNuevaCuenta()
         }
 
+        btnGrabaSim?.setOnClickListener {
+            val cuentaSeleccionada = spnSeleccionCuenta.selectedItem?.toString() ?: ""
+            val nuevoValor = txtValorCuenta.text.toString().trim()
+
+            if (spnSeleccionCuenta.selectedItemPosition == 0 || cuentaSeleccionada.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione una cuenta para guardar el valor", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (nuevoValor.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese el valor de la cuenta", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            mapaValoresCuentas[cuentaSeleccionada] = nuevoValor
+            Toast.makeText(this, "Valor guardado para $cuentaSeleccionada: $$nuevoValor", Toast.LENGTH_SHORT).show()
+        }
+
         btnOkCuenta.setOnClickListener {
             val simulacionSeleccionada = spnSeleccioSim.selectedItem?.toString() ?: ""
             val cuentaSeleccionada = spnSeleccionCuenta.selectedItem?.toString() ?: ""
@@ -121,6 +141,10 @@ class InputSimCuentaActivity : AppCompatActivity() {
                 Toast.makeText(this, "Por favor ingrese el monto para la cuenta", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+
+            SesionSimulacion.simulacion = simulacionSeleccionada
+            SesionSimulacion.cuenta = cuentaSeleccionada
+            SesionSimulacion.valorCuenta = valorCuenta
 
             val intent = Intent(this, InputSimItemsActivity::class.java).apply {
                 putExtra("EXTRA_SIMULACION", simulacionSeleccionada)

@@ -15,6 +15,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
 
 class InputSimItemsActivity : AppCompatActivity() {
@@ -79,7 +80,12 @@ class InputSimItemsActivity : AppCompatActivity() {
         lvItems.adapter = adapterListado
         lvItems.choiceMode = ListView.CHOICE_MODE_SINGLE
 
-        // Calcular e informar el total inicial (0)
+        // Cargar ítems previos desde SesionSimulacion si existen
+        listaItemsAgregados.clear()
+        listaItemsAgregados.addAll(SesionSimulacion.listaItemsAgregados)
+        adapterListado.notifyDataSetChanged()
+
+        // Calcular e informar el total inicial
         calcularYActualizarTotal()
 
         // Listener para registrar la posición al seleccionar una fila en el ListView
@@ -116,6 +122,25 @@ class InputSimItemsActivity : AppCompatActivity() {
             mostrarDialogNuevoItem()
         }
 
+        val btnGrabarValorItem = findViewById<Button>(R.id.btnGrabarValorItem)
+        btnGrabarValorItem?.setOnClickListener {
+            val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
+            val nuevoValor = txtValorItem.text.toString().trim()
+
+            if (spnSeleccionItem.selectedItemPosition == 0 || itemSeleccionado.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione un ítem para guardar el valor", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (nuevoValor.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese el valor del ítem", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            mapaValoresItems[itemSeleccionado] = nuevoValor
+            Toast.makeText(this, "Valor guardado para $itemSeleccionado: $$nuevoValor", Toast.LENGTH_SHORT).show()
+        }
+
         btnAgregarItem.setOnClickListener {
             val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
             val valorItem = txtValorItem.text.toString().trim()
@@ -132,6 +157,7 @@ class InputSimItemsActivity : AppCompatActivity() {
 
             val registro = "$itemSeleccionado - $$valorItem"
             listaItemsAgregados.add(registro)
+            SesionSimulacion.listaItemsAgregados.add(registro)
             adapterListado.notifyDataSetChanged()
             calcularYActualizarTotal()
 
@@ -147,6 +173,7 @@ class InputSimItemsActivity : AppCompatActivity() {
             val pos = if (itemSeleccionadoListViewPosition != -1) itemSeleccionadoListViewPosition else lvItems.checkedItemPosition
             if (pos != ListView.INVALID_POSITION && pos >= 0 && pos < listaItemsAgregados.size) {
                 val itemEliminado = listaItemsAgregados.removeAt(pos)
+                SesionSimulacion.listaItemsAgregados.remove(itemEliminado)
                 adapterListado.notifyDataSetChanged()
                 calcularYActualizarTotal()
                 itemSeleccionadoListViewPosition = -1

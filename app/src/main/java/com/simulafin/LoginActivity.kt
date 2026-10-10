@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.BaseDatosHelper
@@ -15,9 +14,6 @@ class LoginActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-
-        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
-        txvUsuarioActivo?.text = "Usuario: Iniciar Sesión"
 
         // Verificar e inicializar la base de datos al arrancar la app
         val dbHelper = BaseDatosHelper(this)

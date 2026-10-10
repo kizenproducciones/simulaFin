@@ -22,9 +22,11 @@
         android:layout_width="59dp"
         android:layout_height="54dp"
         android:layout_marginStart="5dp"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="80dp"
         android:text="+"
+        android:textColor="@color/white"
         android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
         app:layout_constraintStart_toEndOf="@+id/spnSeleccionItem"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -45,6 +47,8 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
         android:text="OK"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
         app:layout_constraintBottom_toTopOf="@+id/textView"
         tools:layout_editor_absoluteX="2dp" />
 
@@ -64,6 +68,8 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginTop="5dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimItems" />
 
@@ -91,7 +97,7 @@
     <ListView
         android:id="@+id/lvItems"
         android:layout_width="347dp"
-        android:layout_height="268dp"
+        android:layout_height="255dp"
         android:layout_marginStart="5dp"
         android:layout_marginTop="60dp"
         app:layout_constraintStart_toStartOf="parent"
@@ -104,6 +110,8 @@
         android:layout_marginStart="75dp"
         android:layout_marginTop="5dp"
         android:text="Agregar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
 
@@ -114,8 +122,22 @@
         android:layout_marginStart="40dp"
         android:layout_marginTop="4dp"
         android:text="Eliminar"
+        app:backgroundTint="@color/button_red"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/btnAgregarItem"
         app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <Button
+        android:id="@+id/btnGrabarValorItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="20dp"
+        android:text="Grabar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/txtValorItem"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionItem" />
 
     <TextView
         android:id="@+id/txvTotalItems"

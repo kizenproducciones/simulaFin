@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -32,26 +33,34 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="Simulación Paso a Paso" />
+        android:text="Simulación Paso a Paso"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnSintesis"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="Síntesis de Simulación" />
+        android:text="Síntesis de Simulación"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnConsultaSim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="Consulta Simulaciones" />
+        android:text="Consulta Simulaciones"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnMenuPrincipal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Volver a Menú Inicio" />
+        android:text="Volver a Menú Inicio"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
 </LinearLayout>

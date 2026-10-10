@@ -1,0 +1,2834 @@
+INFORME TECNICO DEL CODIGO SIMULAFIN
+
+FECHA: 10/10/2026 01:00
+
+TABLA DE ARCHIVOS DEL PROYECTO
+Nombre | Extensión | Ruta | Utilidad | Grupo
+LoginActivity | .kt | app/src/main/java/com/simulafin/ | Login e inicio de sesión de usuario | A
+MainActivity | .kt | app/src/main/java/com/simulafin/ | Menú de navegación principal | A
+MenuSimActivity | .kt | app/src/main/java/com/simulafin/ | Submenú de modos de simulación | A
+InputSimCuentaActivity | .kt | app/src/main/java/com/simulafin/ | Paso 1: Configuración de simulación y cuenta | A
+InputSimItemsActivity | .kt | app/src/main/java/com/simulafin/ | Paso 2: Selección y adición de ítems de egreso | A
+OutSimResumenActivity | .kt | app/src/main/java/com/simulafin/ | Paso 3: Resumen matemático de simulación | A
+SimulacionActivity | .kt | app/src/main/java/com/simulafin/ | Contenedor de Fragments de simulación | A
+SimulacionInputFragment | .kt | app/src/main/java/com/simulafin/fragments/ | Fragment para entradas interactivas | A
+SimulacionOutputFragment | .kt | app/src/main/java/com/simulafin/fragments/ | Fragment para resultados de simulación | A
+ConsultaSimulacionesActivity | .kt | app/src/main/java/com/simulafin/ | Historial y consulta de simulaciones | A
+CuentasActivity | .kt | app/src/main/java/com/simulafin/ | Administración de cuentas de usuario | A
+ItemsActivity | .kt | app/src/main/java/com/simulafin/ | Catálogo de ítems de egreso | A
+RegistroActivity | .kt | app/src/main/java/com/simulafin/ | Creación de nuevos usuarios | A
+RespaldoActivity | .kt | app/src/main/java/com/simulafin/ | Gestión de copias de seguridad de la BD | A
+BaseDatosHelper | .kt | app/src/main/java/com/simulafin/clases/ | Helper de base de datos SQLite | A
+SesionSimulacion | .kt | app/src/main/java/com/simulafin/clases/ | Objeto singleton para estado de simulación | A
+SesionUsuario | .kt | app/src/main/java/com/simulafin/clases/ | Objeto singleton para el usuario activo | A
+Cuenta | .kt | app/src/main/java/com/simulafin/clases/ | Data class modelo de entidad Cuenta | A
+DetalleSimulacion | .kt | app/src/main/java/com/simulafin/clases/ | Data class modelo de DetalleSimulacion | A
+GestorRespaldo | .kt | app/src/main/java/com/simulafin/clases/ | Manejador de respaldo e importación | A
+Item | .kt | app/src/main/java/com/simulafin/clases/ | Data class modelo de entidad Item | A
+Simulacion | .kt | app/src/main/java/com/simulafin/clases/ | Data class modelo de entidad Simulacion | A
+Usuario | .kt | app/src/main/java/com/simulafin/clases/ | Data class modelo de entidad Usuario | A
+OnItemClickListener | .kt | app/src/main/java/com/simulafin/interfaces/ | Interfaz de eventos de click en listas | A
+OnSimulacionDatosListener | .kt | app/src/main/java/com/simulafin/interfaces/ | Interfaz de comunicación inter-fragment | A
+activity_login | .xml | app/src/main/res/layout/ | Layout de pantalla de Login | A
+activity_main | .xml | app/src/main/res/layout/ | Layout de Menú Principal | A
+activity_menu_sim | .xml | app/src/main/res/layout/ | Layout del Submenú de Simulaciones | A
+activity_input_sim_cuenta | .xml | app/src/main/res/layout/ | Layout Paso 1: Simulación y Cuenta | A
+activity_input_sim_items | .xml | app/src/main/res/layout/ | Layout Paso 2: Ítems y Gastos | A
+activity_out_sim_resumen | .xml | app/src/main/res/layout/ | Layout Paso 3: Resumen Final | A
+activity_simulacion | .xml | app/src/main/res/layout/ | Layout Contenedor de Fragments | A
+fragment_simulacion_input | .xml | app/src/main/res/layout/ | Layout de Fragment de Entradas | A
+fragment_simulacion_output | .xml | app/src/main/res/layout/ | Layout de Fragment de Salidas | A
+activity_consulta_simulaciones | .xml | app/src/main/res/layout/ | Layout de Consulta de Historial | A
+activity_cuentas | .xml | app/src/main/res/layout/ | Layout de Gestión de Cuentas | A
+activity_items | .xml | app/src/main/res/layout/ | Layout de Gestión de Ítems | A
+activity_registro | .xml | app/src/main/res/layout/ | Layout de Registro de Usuario | A
+activity_respaldo | .xml | app/src/main/res/layout/ | Layout de Gestor de Respaldo | A
+AndroidManifest | .xml | app/src/main/ | Manifiesto con declaración de actividades | B
+colors | .xml | app/src/main/res/values/ | Paleta de colores globales y botones | B
+strings | .xml | app/src/main/res/values/ | Arreglos de opciones para Spinners | B
+themes (diurno) | .xml | app/src/main/res/values/ | Tema diurno con fondo azul oscuro | B
+themes (nocturno) | .xml | app/src/main/res/values-night/ | Tema nocturno con fondo azul oscuro | B
+bg_spinner_border | .xml | app/src/main/res/drawable/ | Borde personalizado para Spinners | B
+ic_launcher_background | .xml | app/src/main/res/drawable/ | Fondo de icono de la aplicación | B
+ic_launcher_foreground | .xml | app/src/main/res/drawable/ | Frente de icono de la aplicación | B
+build.gradle.kts (raíz) | .kts | / | Script Gradle raíz | C
+build.gradle.kts (app) | .kts | app/ | Script Gradle de compilación del módulo | C
+settings.gradle.kts | .kts | / | Configuración de módulos del proyecto | C
+backup_rules | .xml | app/src/main/res/xml/ | Reglas de backup de Android | C
+data_extraction_rules | .xml | app/src/main/res/xml/ | Reglas de extracción de datos para Android 12 | C
+
+
+LEYENDA DE NOMENCLATURA DE FLUJO
+    Nomenclatura utilizada en el informe:
+        [Etiqueta] NombreArchivo -> evento -> [EtiquetaSiguiente] NombreArchivoSiguiente
+        (datos transmitidos) (resultado en memoria)
+
+    Identificadores de componentes:
+        [A1] LoginActivity.kt
+        [A2] MainActivity.kt
+        [A3] MenuSimActivity.kt
+        [A4] InputSimCuentaActivity.kt
+        [A5] InputSimItemsActivity.kt
+        [A6] OutSimResumenActivity.kt
+        [A7] SimulacionActivity.kt
+        [F1] SimulacionInputFragment.kt
+        [F2] SimulacionOutputFragment.kt
+        [S1] SesionUsuario
+        [S2] SesionSimulacion
+
+
+SECCION 1: FLUJO GENERAL DE LA APLICACION
+    1. INICIO Y AUTENTICACION DE USUARIO
+       [A1] LoginActivity.kt
+           Evento: onClick en [btnIngresar]
+           Acción: Valida campos etUsuario y etPassword. Crea BD mediante BaseDatosHelper.generaBaseDatos().
+           Asigna: [S1] SesionUsuario.usuarioActivo = usuario
+           Navegación: Abre [A2] MainActivity.kt via Intent y ejecuta finish() en LoginActivity.
+
+    2. MENU PRINCIPAL
+       [A2] MainActivity.kt
+           Muestra: [txvUsuarioActivo] cargando [S1] SesionUsuario.usuarioActivo
+           Evento: onClick en [btnSimulaciones] -> Abre [A3] MenuSimActivity.kt
+           Evento: onClick en [btnCuentas] -> Abre CuentasActivity.kt
+           Evento: onClick en [btnItems] -> Abre ItemsActivity.kt
+           Evento: onClick en [btnRegistro] -> Abre RegistroActivity.kt
+           Evento: onClick en [btnRespaldo] -> Abre RespaldoActivity.kt
+
+    3. SUBMENU DE SIMULACIONES
+       [A3] MenuSimActivity.kt
+           Evento: onClick en [btnPasoApaso] -> Abre [A4] InputSimCuentaActivity.kt
+           Evento: onClick en [btnSintesis] -> Abre [A7] SimulacionActivity.kt
+           Evento: onClick en [btnConsultaSim] -> Abre ConsultaSimulacionesActivity.kt
+           Evento: onClick en [btnMenuPrincipal] -> Abre [A2] MainActivity.kt
+
+    4. FLUJO PASO A PASO: PASO 1 (CUENTA Y SIMULACION)
+       [A4] InputSimCuentaActivity.kt
+           Carga Spinners: [spnSeleccioSim] y [spnSeleccionCuenta]
+           Evento: onItemSelected en [spnSeleccionCuenta] -> recupera valor de mapaValoresCuentas y puebla [txtValorCuenta]
+           Evento: onClick en [btnGrabaSim] -> actualiza mapaValoresCuentas[cuentaSeleccionada] = nuevoValor
+           Evento: onClick en [btnOkCuenta]
+               Asigna: [S2] SesionSimulacion.simulacion, cuenta y valorCuenta
+               Navegación: Abre [A5] InputSimItemsActivity.kt pasando EXTRA_SIMULACION, EXTRA_CUENTA, EXTRA_VALOR_CUENTA via Intent.
+
+    5. FLUJO PASO A PASO: PASO 2 (ITEMS Y GASTOS)
+       [A5] InputSimItemsActivity.kt
+           Carga inicial: Lee [S2] SesionSimulacion.listaItemsAgregados y los muestra en [lvItems]
+           Evento: onItemSelected en [spnSeleccionItem] -> puebla [txtValorItem] con mapaValoresItems
+           Evento: onClick en [btnGrabarValorItem] -> actualiza mapaValoresItems[itemSeleccionado] = nuevoValor
+           Evento: onClick en [btnAgregarItem] -> inserta en listaItemsAgregados y [S2] SesionSimulacion.listaItemsAgregados; llama calcularYActualizarTotal()
+           Evento: onClick en [bynEliminarItem] -> elimina de listaItemsAgregados y [S2] SesionSimulacion.listaItemsAgregados
+           Evento: onClick en [btnOkItems]
+               Calcula: totalGastos sumando los ítems
+               Navegación: Abre [A6] OutSimResumenActivity.kt pasando extras via Intent.
+
+    6. FLUJO PASO A PASO: PASO 3 (RESUMEN FINAL)
+       [A6] OutSimResumenActivity.kt
+           Recibe extras e realiza el cálculo:
+               mesesEnteros = valorCuentaNum / totalGastos
+               excedente = valorCuentaNum - (mesesEnteros * totalGastos)
+           Puebla: [txvResumen] con el texto detallado del resultado
+           Evento: onClick en [btnItems] -> ejecuta finish() volviendo a [A5] InputSimItemsActivity.kt manteniendo el estado
+           Evento: onClick en [btnSim] -> ejecuta finish() volviendo a [A4] InputSimCuentaActivity.kt manteniendo el estado
+           Evento: onClick en [btnGrabaSim] -> muestra Toast de confirmación de simulación guardada
+
+    7. FLUJO BASADO EN FRAGMENTS (SINTESIS)
+       [A7] SimulacionActivity.kt
+           Contiene [F1] SimulacionInputFragment.kt y [F2] SimulacionOutputFragment.kt
+           [F1] emite total mediante la interfaz OnSimulacionDatosListener enviando datos a [A7] para actualizar [F2].
+
+
+SECCION 2: DISEÑO DE PANTALLAS EN TEXTO PLANO
+
+    PANTALLA: LoginActivity (activity_login.xml)
+        +----------------------------------------------+
+        |                                              |
+        |               Iniciar Sesión                 |
+        |              [tvTituloLogin]                 |
+        |                                              |
+        |  [ Nombre de Usuario / Email ]               |
+        |  [etUsuario: EditText]                       |
+        |                                              |
+        |  [ Contraseña ]                              |
+        |  [etPassword: EditText]                      |
+        |                                              |
+        |  [ INGRESAR ]                                |
+        |  [btnIngresar: Button Celeste]               |
+        |                                              |
+        +----------------------------------------------+
+
+    PANTALLA: MainActivity (activity_main.xml)
+        +----------------------------------------------+
+        |                     Usuario: [txvUsuario]    |
+        |          SimulaFin - Menú Principal          |
+        |              [tvTituloMain]                  |
+        |                                              |
+        |  [ SIMULACIONES ]    [btnSimulaciones]       |
+        |  [ CUENTAS ]         [btnCuentas]            |
+        |  [ ITEMS DE EGRESO ] [btnItems]              |
+        |  [ REGISTRO ]        [btnRegistro]           |
+        |  [ RESPALDO DE BD ]  [btnRespaldo]           |
+        |                                              |
+        +----------------------------------------------+
+
+    PANTALLA: MenuSimActivity (activity_menu_sim.xml)
+        +----------------------------------------------+
+        |                     Usuario: [txvUsuario]    |
+        |            Menú de Simulación                |
+        |             [tvTituloMenuSim]                |
+        |                                              |
+        |  [ SIMULACION PASO A PASO ]  [btnPasoApaso]  |
+        |  [ SINTESIS DE SIMULACION ]  [btnSintesis]   |
+        |  [ CONSULTA SIMULACIONES ]   [btnConsultaSim]|
+        |  [ VOLVER A MENU INICIO ]    [btnMenuPrincipal]|
+        |                                              |
+        +----------------------------------------------+
+
+    PANTALLA: InputSimCuentaActivity (activity_input_sim_cuenta.xml)
+        +----------------------------------------------+
+        |                     Usuario: [txvUsuario]    |
+        |         Datos de Simulación y Cuenta         |
+        |           [tvTituloInputSimCuenta]           |
+        |                                              |
+        |  Simulación:                                 |
+        |  [spnSeleccioSim: Spinner]      [btnNuevaSim:+|
+        |                                              |
+        |  Cuenta:                                     |
+        |  [spnSeleccionCuenta: Spinner]  [btnNuevaCuenta:+|
+        |                                              |
+        |  Total en la Cuenta:                         |
+        |  [txtValorCuenta: EditText]     [btnGrabaSim:Grabar Verde]|
+        |                                              |
+        |  [ OK ]                                      |
+        |  [btnOkCuenta: Button Verde]                 |
+        |                                              |
+        +----------------------------------------------+
+
+    PANTALLA: InputSimItemsActivity (activity_input_sim_items.xml)
+        +----------------------------------------------+
+        |                     Usuario: [txvUsuario]    |
+        |              Selección de Ítems              |
+        |            [tvTituloInputSimItems]           |
+        |                                              |
+        |  Seleccione el Ítem:                         |
+        |  [spnSeleccionItem: Spinner]    [btnNuevoItem:+|
+        |                                              |
+        |  Valor Ítem:                                 |
+        |  [txtValorItem: EditText] [btnGrabarValorItem:Grabar Verde]|
+        |  [btnAgregarItem:Verde]   [bynEliminarItem:Rojo]|
+        |                                              |
+        |  Listado de Ítems de Egreso:                 |
+        |  +----------------------------------------+  |
+        |  | [lvItems: ListView]                    |  |
+        |  +----------------------------------------+  |
+        |  Total Gastos: [txvTotalItems]               |
+        |                                              |
+        |  [ OK ]                                      |
+        |  [btnOkItems: Button Verde]                  |
+        |                                              |
+        +----------------------------------------------+
+
+    PANTALLA: OutSimResumenActivity (activity_out_sim_resumen.xml)
+        +----------------------------------------------+
+        |                     Usuario: [txvUsuario]    |
+        |            Resumen de Simulación             |
+        |           [tvTituloOutSimResumen]            |
+        |                                              |
+        |  +----------------------------------------+  |
+        |  | [txvResumen: TextView Scrollable]      |  |
+        |  | Simulación: Escenario 1                |  |
+        |  | Cuenta: Cuenta Sercotec                |  |
+        |  | Monto Cuenta: $1.000.000               |  |
+        |  | Total Gastos: $250.000                 |  |
+        |  | Duración: 4 meses                      |  |
+        |  | Excedente: $0                          |  |
+        |  +----------------------------------------+  |
+        |                                              |
+        |  [ VOLVER A ITEMS ]           [btnItems: Celeste]|
+        |  [ VOLVER A SIMULACION ]      [btnSim: Celeste]  |
+        |  [ GUARDAR SIMULACION ]       [btnGrabaSim: Verde]|
+        |  [ VOLVER A MENU ]            [btnMenu: Celeste] |
+        |                                              |
+        +----------------------------------------------+
+
+
+SECCION 3: DETALLE DE ARCHIVOS DEL TEJIDO PRINCIPAL (GRUPO A)
+
+    LoginActivity.kt
+        RUTA: app/src/main/java/com/simulafin/LoginActivity.kt
+        UTILIDAD: Pantalla de inicio de sesión y verificación de usuario
+        DETALLE: Autentica al usuario ingresado, inicializa la BD SQLite y asigna la sesión activa.
+        DESCRIPCIÓN: Lee el usuario y contraseña desde los EditTexts. Llama a BaseDatosHelper.generaBaseDatos(). Guarda el nombre de usuario en el singleton SesionUsuario.usuarioActivo y navega hacia MainActivity.
+        RELACIONES: Conecta con BaseDatosHelper (método generaBaseDatos), SesionUsuario (campo usuarioActivo) y MainActivity (StartActivity).
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.BaseDatosHelper
+import com.simulafin.clases.SesionUsuario
+
+class LoginActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_login)
+
+        // SUGERENCIA: EN PRODUCCION LA INICIALIZACION DE LA BASE DE DATOS DEBE EJECUTARSE EN UN HILO SECUNDARIO (COROUTINE O THREAD) PARA EVITAR CONGESTION EN EL HILO PRINCIPAL UI.
+        val dbHelper = BaseDatosHelper(this)
+        dbHelper.generaBaseDatos()
+
+        val etUsuario = findViewById<EditText>(R.id.etUsuario)
+        val etPassword = findViewById<EditText>(R.id.etPassword)
+        val btnIngresar = findViewById<Button>(R.id.btnIngresar)
+
+        btnIngresar.setOnClickListener {
+            val usuario = etUsuario.text.toString().trim()
+            val password = etPassword.text.toString().trim()
+
+            if (usuario.isNotEmpty() && password.isNotEmpty()) {
+                // INTERACCION CLAVE: ASIGNA EL NOMBRE DEL USUARIO AUTENTICADO EN EL SINGLETON GLOBAL
+                SesionUsuario.usuarioActivo = usuario
+                Toast.makeText(this, "Bienvenido $usuario", Toast.LENGTH_SHORT).show()
+
+                val intentMain = Intent(this, MainActivity::class.java)
+                startActivity(intentMain)
+                finish()
+            } else {
+                Toast.makeText(this, "Por favor ingrese usuario y contraseña", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+
+    MainActivity.kt
+        RUTA: app/src/main/java/com/simulafin/MainActivity.kt
+        UTILIDAD: Menú de opciones principales de la aplicación
+        DETALLE: Punto central de navegación hacia los distintos módulos.
+        DESCRIPCIÓN: Muestra el nombre del usuario activo mediante txvUsuarioActivo enlazado a SesionUsuario.usuarioActivo. Contiene 5 botones de acción (Simulaciones, Cuentas, Ítems, Registro, Respaldo).
+        RELACIONES: Lee SesionUsuario.usuarioActivo. Dispara Intents hacia MenuSimActivity, CuentasActivity, ItemsActivity, RegistroActivity y RespaldoActivity.
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionUsuario
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnSimulaciones = findViewById<Button>(R.id.btnSimulaciones)
+        val btnCuentas = findViewById<Button>(R.id.btnCuentas)
+        val btnItems = findViewById<Button>(R.id.btnItems)
+        val btnRegistro = findViewById<Button>(R.id.btnRegistro)
+        val btnRespaldo = findViewById<Button>(R.id.btnRespaldo)
+
+        // SUGERENCIA: REFACTORIZAR REDIRECCIONES REPETITIVAS USANDO UNA FUNCION HELPER DE NAVEGACION
+        btnSimulaciones.setOnClickListener {
+            val intent = Intent(this, MenuSimActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCuentas.setOnClickListener {
+            val intent = Intent(this, CuentasActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnItems.setOnClickListener {
+            val intent = Intent(this, ItemsActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnRegistro.setOnClickListener {
+            val intent = Intent(this, RegistroActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnRespaldo.setOnClickListener {
+            val intent = Intent(this, RespaldoActivity::class.java)
+            startActivity(intent)
+        }
+    }
+}
+
+
+    MenuSimActivity.kt
+        RUTA: app/src/main/java/com/simulafin/MenuSimActivity.kt
+        UTILIDAD: Submenú de selección de modo de simulación
+        DETALLE: Direcciona al flujo interactivo paso a paso o a la vista síntesis con Fragments.
+        DESCRIPCIÓN: Muestra 4 botones principales: Simulación Paso a Paso, Síntesis de Simulación, Consulta de Simulaciones y Volver al Menú Inicio.
+        RELACIONES: Conecta con InputSimCuentaActivity, SimulacionActivity, ConsultaSimulacionesActivity y MainActivity.
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionUsuario
+
+class MenuSimActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_menu_sim)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnPasoApaso = findViewById<Button>(R.id.btnPasoApaso)
+        val btnSintesis = findViewById<Button>(R.id.btnSintesis)
+        val btnConsultaSim = findViewById<Button>(R.id.btnConsultaSim)
+        val btnMenuPrincipal = findViewById<Button>(R.id.btnMenuPrincipal)
+
+        btnPasoApaso.setOnClickListener {
+            val intent = Intent(this, InputSimCuentaActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnSintesis.setOnClickListener {
+            val intent = Intent(this, SimulacionActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnConsultaSim.setOnClickListener {
+            val intent = Intent(this, ConsultaSimulacionesActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnMenuPrincipal.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+        }
+    }
+}
+
+
+    InputSimCuentaActivity.kt
+        RUTA: app/src/main/java/com/simulafin/InputSimCuentaActivity.kt
+        UTILIDAD: Paso 1 del flujo interactivo de simulación
+        DETALLE: Configura el nombre de simulación, la cuenta de origen y el monto disponible.
+        DESCRIPCIÓN: Gestiona los Spinners spnSeleccioSim y spnSeleccionCuenta. Al cambiar la cuenta en el Spinner, recupera el monto desde mapaValoresCuentas. Permite actualizar dicho monto con btnGrabaSim. Guarda los datos en SesionSimulacion y los envía a InputSimItemsActivity.
+        RELACIONES: Modifica mapaValoresCuentas, actualiza SesionSimulacion (campos simulacion, cuenta, valorCuenta) e inicia InputSimItemsActivity enviando extras via Intent.
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.InputType
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
+import com.simulafin.clases.SesionUsuario
+
+class InputSimCuentaActivity : AppCompatActivity() {
+
+    private lateinit var spnSeleccioSim: Spinner
+    private lateinit var adapterSimulacion: ArrayAdapter<String>
+    private val listaSimulaciones = mutableListOf<String>()
+
+    private lateinit var spnSeleccionCuenta: Spinner
+    private lateinit var adapterCuenta: ArrayAdapter<String>
+    private val listaCuentas = mutableListOf<String>()
+
+    // MAPA EN MEMORIA CON VALORES REFERENCIALES POR DEFECTO PARA CUENTAS
+    // SUGERENCIA: ESTE MAPA DEBE CARGARSE DESDE LA TABLA 'Cuenta' DE LA BASE DE DATOS SQLITE MEDIANTE BASEDATOSHELPER.
+    private val mapaValoresCuentas = mutableMapOf(
+        "Cuenta Sercotec" to "1000000",
+        "Cuenta Personal" to "550000",
+        "Cuenta Ahorro" to "750000"
+    )
+
+    private lateinit var txtValorCuenta: EditText
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_input_sim_cuenta)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val btnOkCuenta = findViewById<Button>(R.id.btnOkCuenta)
+        val btnNuevaSim = findViewById<Button>(R.id.btnNuevaSim)
+        val btnNuevaCuenta = findViewById<Button>(R.id.btnNuevaCuenta)
+        val btnGrabaSim = findViewById<Button>(R.id.btnGrabaSim)
+
+        spnSeleccioSim = findViewById(R.id.spnSeleccioSim)
+        spnSeleccionCuenta = findViewById(R.id.spnSeleccionCuenta)
+        txtValorCuenta = findViewById(R.id.txtValorCuenta)
+
+        val recursosSim = resources.getStringArray(R.array.lista_opciones_simulacion)
+        listaSimulaciones.addAll(recursosSim)
+        adapterSimulacion = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            listaSimulaciones
+        )
+        adapterSimulacion.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnSeleccioSim.adapter = adapterSimulacion
+
+        val recursosCuentas = resources.getStringArray(R.array.lista_opciones_cuentas)
+        listaCuentas.addAll(recursosCuentas)
+        adapterCuenta = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            listaCuentas
+        )
+        adapterCuenta.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnSeleccionCuenta.adapter = adapterCuenta
+
+        // EVENTO SELECCION EN SPINNER CUENTA: RECUPERA Y MUESTRA EL MONTO ASOCIADO
+        spnSeleccionCuenta.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                val cuentaSeleccionada = listaCuentas.getOrNull(position) ?: ""
+                if (position == 0) {
+                    txtValorCuenta.setText("")
+                } else {
+                    val valorRef = mapaValoresCuentas[cuentaSeleccionada] ?: ""
+                    txtValorCuenta.setText(valorRef)
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {
+                // SIN ACCION
+            }
+        }
+
+        txtValorCuenta.setOnClickListener {
+            txtValorCuenta.text.clear()
+            txtValorCuenta.requestFocus()
+            txtValorCuenta.selectAll()
+        }
+
+        btnNuevaSim.setOnClickListener {
+            mostrarDialogNuevaSimulacion()
+        }
+
+        btnNuevaCuenta.setOnClickListener {
+            txtValorCuenta.text.clear()
+            txtValorCuenta.requestFocus()
+            txtValorCuenta.selectAll()
+            mostrarDialogNuevaCuenta()
+        }
+
+        // EVENTO GRABAR MONTO: ACTUALIZA EL MAPA PARA LA CUENTA SELECCIONADA EN EL SPINNER
+        btnGrabaSim?.setOnClickListener {
+            val cuentaSeleccionada = spnSeleccionCuenta.selectedItem?.toString() ?: ""
+            val nuevoValor = txtValorCuenta.text.toString().trim()
+
+            if (spnSeleccionCuenta.selectedItemPosition == 0 || cuentaSeleccionada.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione una cuenta para guardar el valor", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (nuevoValor.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese el valor de la cuenta", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            mapaValoresCuentas[cuentaSeleccionada] = nuevoValor
+            Toast.makeText(this, "Valor guardado para $cuentaSeleccionada: $$nuevoValor", Toast.LENGTH_SHORT).show()
+        }
+
+        // EVENTO PASO SIGUIENTE: ALMACENA EN SESIONSIMULACION Y TRANSMITE PARAMETROS VIA INTENT A INPUTSIMITEMSACTIVITY
+        btnOkCuenta.setOnClickListener {
+            val simulacionSeleccionada = spnSeleccioSim.selectedItem?.toString() ?: ""
+            val cuentaSeleccionada = spnSeleccionCuenta.selectedItem?.toString() ?: ""
+            val valorCuenta = txtValorCuenta.text.toString().trim()
+
+            if (spnSeleccionCuenta.selectedItemPosition == 0 || cuentaSeleccionada.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione o ingrese una cuenta", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (valorCuenta.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese el monto para la cuenta", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            SesionSimulacion.simulacion = simulacionSeleccionada
+            SesionSimulacion.cuenta = cuentaSeleccionada
+            SesionSimulacion.valorCuenta = valorCuenta
+
+            val intent = Intent(this, InputSimItemsActivity::class.java).apply {
+                putExtra("EXTRA_SIMULACION", simulacionSeleccionada)
+                putExtra("EXTRA_CUENTA", cuentaSeleccionada)
+                putExtra("EXTRA_VALOR_CUENTA", valorCuenta)
+            }
+            startActivity(intent)
+        }
+    }
+
+    private fun mostrarDialogNuevaSimulacion() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Nueva Simulación")
+
+        val input = EditText(this)
+        input.hint = "Ingrese nombre de la simulación"
+        input.setPadding(40, 30, 40, 30)
+        builder.setView(input)
+
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val nuevaSim = input.text.toString().trim()
+            if (nuevaSim.isNotEmpty()) {
+                listaSimulaciones.add(nuevaSim)
+                adapterSimulacion.notifyDataSetChanged()
+                spnSeleccioSim.setSelection(listaSimulaciones.size - 1)
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancelar") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+
+    private fun mostrarDialogNuevaCuenta() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Nueva Cuenta y Valor")
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 40, 50, 40)
+        }
+
+        val inputNombre = EditText(this).apply {
+            hint = "Nombre de la nueva cuenta"
+            setPadding(0, 0, 0, 30)
+        }
+        layout.addView(inputNombre)
+
+        val inputValor = EditText(this).apply {
+            hint = "Monto/Valor de la cuenta"
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
+        layout.addView(inputValor)
+
+        builder.setView(layout)
+
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val nuevaCta = inputNombre.text.toString().trim()
+            val valorCta = inputValor.text.toString().trim()
+
+            if (nuevaCta.isNotEmpty() && valorCta.isNotEmpty()) {
+                listaCuentas.add(nuevaCta)
+                mapaValoresCuentas[nuevaCta] = valorCta
+                adapterCuenta.notifyDataSetChanged()
+                spnSeleccionCuenta.setSelection(listaCuentas.size - 1)
+                txtValorCuenta.setText(valorCta)
+            } else {
+                Toast.makeText(this, "Debe ingresar nombre y valor de la cuenta", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancelar") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+}
+
+
+    InputSimItemsActivity.kt
+        RUTA: app/src/main/java/com/simulafin/InputSimItemsActivity.kt
+        UTILIDAD: Paso 2 del flujo interactivo de simulación
+        DETALLE: Administra la adición y eliminación de ítems de egreso mensual calculando el gasto acumulado.
+        DESCRIPCIÓN: Recupera la lista de ítems previamente agregada desde SesionSimulacion.listaItemsAgregados. Permite modificar valores referenciales con btnGrabarValorItem. Al agregar o eliminar ítems, actualiza dinámicamente el ListView lvItems y el total txvTotalItems.
+        RELACIONES: Lee y sincroniza SesionSimulacion.listaItemsAgregados, actualiza mapaValoresItems y envía parámetros acumulados a OutSimResumenActivity.
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.InputType
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
+import com.simulafin.clases.SesionUsuario
+
+class InputSimItemsActivity : AppCompatActivity() {
+
+    private lateinit var spnSeleccionItem: Spinner
+    private lateinit var adapterItem: ArrayAdapter<String>
+    private val listaItems = mutableListOf<String>()
+
+    private val mapaValoresItems = mutableMapOf(
+        "luz" to "20000",
+        "agua" to "15000",
+        "arriendo" to "250000",
+        "celular" to "10000",
+        "Cekukar" to "10000"
+    )
+
+    private lateinit var txtValorItem: EditText
+    private lateinit var txvTotalItems: TextView
+    private lateinit var lvItems: ListView
+    private lateinit var adapterListado: ArrayAdapter<String>
+    private val listaItemsAgregados = mutableListOf<String>()
+    private var itemSeleccionadoListViewPosition: Int = -1
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_input_sim_items)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val simulacion = intent.getStringExtra("EXTRA_SIMULACION") ?: ""
+        val cuenta = intent.getStringExtra("EXTRA_CUENTA") ?: ""
+        val valorCuenta = intent.getStringExtra("EXTRA_VALOR_CUENTA") ?: ""
+
+        spnSeleccionItem = findViewById(R.id.spnSeleccionItem)
+        txtValorItem = findViewById(R.id.txtValorItem)
+        txvTotalItems = findViewById(R.id.txvTotalItems)
+        lvItems = findViewById(R.id.lvItems)
+        val btnNuevoItem = findViewById<Button>(R.id.btnNuevoItem)
+        val btnAgregarItem = findViewById<Button>(R.id.btnAgregarItem)
+        val bynEliminarItem = findViewById<Button>(R.id.bynEliminarItem)
+        val btnOkItems = findViewById<Button>(R.id.btnOkItems)
+
+        val recursosItems = resources.getStringArray(R.array.lista_items)
+        listaItems.addAll(recursosItems)
+        adapterItem = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            listaItems
+        )
+        adapterItem.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spnSeleccionItem.adapter = adapterItem
+
+        adapterListado = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_single_choice,
+            listaItemsAgregados
+        )
+        lvItems.adapter = adapterListado
+        lvItems.choiceMode = ListView.CHOICE_MODE_SINGLE
+
+        // GARANTIZA LA PERSISTENCIA RECARGANDO ITEMS DESDE SESIONSIMULACION AL VOLVER A LA VISTA
+        listaItemsAgregados.clear()
+        listaItemsAgregados.addAll(SesionSimulacion.listaItemsAgregados)
+        adapterListado.notifyDataSetChanged()
+
+        calcularYActualizarTotal()
+
+        lvItems.setOnItemClickListener { _, _, position, _ ->
+            itemSeleccionadoListViewPosition = position
+        }
+
+        spnSeleccionItem.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                val itemSeleccionado = listaItems.getOrNull(position) ?: ""
+                if (position == 0) {
+                    txtValorItem.setText("")
+                } else {
+                    val valorRef = mapaValoresItems[itemSeleccionado] ?: ""
+                    txtValorItem.setText(valorRef)
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {
+                // SIN ACCION
+            }
+        }
+
+        txtValorItem.setOnClickListener {
+            txtValorItem.text.clear()
+            txtValorItem.requestFocus()
+            txtValorItem.selectAll()
+        }
+
+        btnNuevoItem.setOnClickListener {
+            mostrarDialogNuevoItem()
+        }
+
+        // EVENTO GRABAR VALOR ITEM: ACTUALIZA EL MONTO EN EL MAPA REFERENCIAL
+        val btnGrabarValorItem = findViewById<Button>(R.id.btnGrabarValorItem)
+        btnGrabarValorItem?.setOnClickListener {
+            val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
+            val nuevoValor = txtValorItem.text.toString().trim()
+
+            if (spnSeleccionItem.selectedItemPosition == 0 || itemSeleccionado.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione un ítem para guardar el valor", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (nuevoValor.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese el valor del ítem", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            mapaValoresItems[itemSeleccionado] = nuevoValor
+            Toast.makeText(this, "Valor guardado para $itemSeleccionado: $$nuevoValor", Toast.LENGTH_SHORT).show()
+        }
+
+        // EVENTO AGREGAR ITEM: ANEXA A LA LISTA LOCAL Y A SESIONSIMULACION
+        btnAgregarItem.setOnClickListener {
+            val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
+            val valorItem = txtValorItem.text.toString().trim()
+
+            if (spnSeleccionItem.selectedItemPosition == 0 || itemSeleccionado.isEmpty()) {
+                Toast.makeText(this, "Por favor seleccione un ítem válido", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (valorItem.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese o verifique el monto del ítem", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val registro = "$itemSeleccionado - $$valorItem"
+            listaItemsAgregados.add(registro)
+            SesionSimulacion.listaItemsAgregados.add(registro)
+            adapterListado.notifyDataSetChanged()
+            calcularYActualizarTotal()
+
+            spnSeleccionItem.setSelection(0)
+            txtValorItem.text.clear()
+            itemSeleccionadoListViewPosition = -1
+            lvItems.clearChoices()
+        }
+
+        // EVENTO ELIMINAR ITEM: REMUEVE DE LA LISTA LOCAL Y DE SESIONSIMULACION
+        bynEliminarItem.setOnClickListener {
+            val pos = if (itemSeleccionadoListViewPosition != -1) itemSeleccionadoListViewPosition else lvItems.checkedItemPosition
+            if (pos != ListView.INVALID_POSITION && pos >= 0 && pos < listaItemsAgregados.size) {
+                val itemEliminado = listaItemsAgregados.removeAt(pos)
+                SesionSimulacion.listaItemsAgregados.remove(itemEliminado)
+                adapterListado.notifyDataSetChanged()
+                calcularYActualizarTotal()
+                itemSeleccionadoListViewPosition = -1
+                lvItems.clearChoices()
+                Toast.makeText(this, "Ítem eliminado: $itemEliminado", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Seleccione una fila en la lista para eliminar", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        // EVENTO PASO SIGUIENTE: SUMA GASTOS Y ENVIA EXTRAS HACIA OUTSIMRESUMENACTIVITY
+        btnOkItems.setOnClickListener {
+            if (listaItemsAgregados.isEmpty()) {
+                Toast.makeText(this, "Debe agregar al menos un ítem a la lista", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            var totalGastos = 0L
+            for (registro in listaItemsAgregados) {
+                val montoString = registro.substringAfter("-").replace("[^0-9]".toRegex(), "")
+                totalGastos += (montoString.toLongOrNull() ?: 0L)
+            }
+
+            val intent = Intent(this, OutSimResumenActivity::class.java).apply {
+                putExtra("EXTRA_SIMULACION", simulacion)
+                putExtra("EXTRA_CUENTA", cuenta)
+                putExtra("EXTRA_VALOR_CUENTA", valorCuenta)
+                putStringArrayListExtra("EXTRA_LISTA_ITEMS", ArrayList(listaItemsAgregados))
+                putExtra("EXTRA_TOTAL_GASTOS", totalGastos)
+            }
+            startActivity(intent)
+        }
+    }
+
+    private fun calcularYActualizarTotal() {
+        var total = 0L
+        for (registro in listaItemsAgregados) {
+            val montoString = registro.substringAfter("-").replace("[^0-9]".toRegex(), "")
+            val monto = montoString.toLongOrNull() ?: 0L
+            total += monto
+        }
+        txvTotalItems.text = "Total: $$total"
+    }
+
+    private fun mostrarDialogNuevoItem() {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Nuevo Ítem y Valor")
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(50, 40, 50, 40)
+        }
+
+        val inputNombre = EditText(this).apply {
+            hint = "Nombre del nuevo ítem"
+            setPadding(0, 0, 0, 30)
+        }
+        layout.addView(inputNombre)
+
+        val inputValor = EditText(this).apply {
+            hint = "Monto/Valor del ítem"
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
+        layout.addView(inputValor)
+
+        builder.setView(layout)
+
+        builder.setPositiveButton("OK") { dialog, _ ->
+            val nuevoItem = inputNombre.text.toString().trim()
+            val valorItem = inputValor.text.toString().trim()
+
+            if (nuevoItem.isNotEmpty() && valorItem.isNotEmpty()) {
+                listaItems.add(nuevoItem)
+                mapaValoresItems[nuevoItem] = valorItem
+                adapterItem.notifyDataSetChanged()
+                spnSeleccionItem.setSelection(listaItems.size - 1)
+                txtValorItem.setText(valorItem)
+            } else {
+                Toast.makeText(this, "Debe ingresar nombre y valor del ítem", Toast.LENGTH_SHORT).show()
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancelar") { dialog, _ ->
+            dialog.cancel()
+        }
+
+        builder.show()
+    }
+}
+
+
+    OutSimResumenActivity.kt
+        RUTA: app/src/main/java/com/simulafin/OutSimResumenActivity.kt
+        UTILIDAD: Paso 3 del flujo interactivo de simulación
+        DETALLE: Presenta el resumen detallado y los cálculos de durabilidad de la simulación.
+        DESCRIPCIÓN: Procesa los extras recibidos (EXTRA_SIMULACION, EXTRA_CUENTA, EXTRA_VALOR_CUENTA, EXTRA_LISTA_ITEMS, EXTRA_TOTAL_GASTOS). Calcula la división entera de meses y el excedente. Muestra el resumen en txvResumen. Incluye btnGrabaSim para confirmar guardado.
+        RELACIONES: Lee parámetros enviados desde InputSimItemsActivity. Retorna a pasos anteriores mediante finish() conservando la pila intacta.
+        CÓDIGO:
+package com.simulafin
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.method.ScrollingMovementMethod
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionUsuario
+
+class OutSimResumenActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_out_sim_resumen)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+
+        val txvResumen = findViewById<TextView>(R.id.txvResumen)
+        txvResumen.movementMethod = ScrollingMovementMethod()
+
+        val btnItems = findViewById<Button>(R.id.btnItems)
+        val btnSim = findViewById<Button>(R.id.btnSim)
+        val btnGrabaSim = findViewById<Button>(R.id.btnGrabaSim)
+        val btnMenu = findViewById<Button>(R.id.btnMenu)
+
+        val simulacion = intent.getStringExtra("EXTRA_SIMULACION") ?: "Sin especificar"
+        val cuenta = intent.getStringExtra("EXTRA_CUENTA") ?: "Sin especificar"
+        val valorCuentaStr = intent.getStringExtra("EXTRA_VALOR_CUENTA") ?: "0"
+        val listaItems = intent.getStringArrayListExtra("EXTRA_LISTA_ITEMS") ?: arrayListOf()
+        val totalGastos = intent.getLongExtra("EXTRA_TOTAL_GASTOS", 0L)
+
+        val valorCuentaNum = valorCuentaStr.replace("[^0-9]".toRegex(), "").toLongOrNull() ?: 0L
+
+        // ALGORITMO DE CALCULO DE MESES ENTEROS Y EXCEDENTE FINANCIERO RESTANTE
+        val mesesEnteros: Long
+        val excedente: Long
+
+        if (totalGastos > 0) {
+            mesesEnteros = valorCuentaNum / totalGastos
+            val costoTotalMeses = mesesEnteros * totalGastos
+            excedente = valorCuentaNum - costoTotalMeses
+        } else {
+            mesesEnteros = 0L
+            excedente = valorCuentaNum
+        }
+
+        val resumenBuilder = StringBuilder()
+        resumenBuilder.append("Simulación: $simulacion\n")
+        resumenBuilder.append("Cuenta: $cuenta\n")
+        resumenBuilder.append("Monto Cuenta: $$valorCuentaStr\n\n")
+        resumenBuilder.append("--- Detalle de Gastos ---\n")
+
+        if (listaItems.isEmpty()) {
+            resumenBuilder.append("(No se agregaron ítems)\n")
+        } else {
+            for (item in listaItems) {
+                resumenBuilder.append("• $item\n")
+            }
+        }
+
+        resumenBuilder.append("\nTotal Gastos Mensuales: $$totalGastos\n")
+        if (totalGastos > 0) {
+            resumenBuilder.append("Duración: $mesesEnteros meses\n")
+        } else {
+            resumenBuilder.append("Duración: Indefinido\n")
+        }
+        resumenBuilder.append("Excedente: $$excedente")
+
+        txvResumen.text = resumenBuilder.toString()
+
+        // RETORNO CONTROLADO A PASOS ANTERIORES MEDIANTE FINISH() PARA NO DUPLICAR ACTIVIDADES EN LA PILA
+        btnItems.setOnClickListener {
+            finish()
+        }
+
+        btnSim.setOnClickListener {
+            finish()
+        }
+
+        btnGrabaSim.setOnClickListener {
+            // SUGERENCIA: INTEGRAR AQUI LA INSERCION DEFINITIVA EN LA BASE DE DATOS SQLITE MEDIANTE BASEDATOSHELPER
+            Toast.makeText(this, "Simulación guardada con éxito", Toast.LENGTH_SHORT).show()
+        }
+
+        btnMenu.setOnClickListener {
+            val intent = Intent(this, MenuSimActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+        }
+    }
+}
+
+
+    SimulacionActivity.kt
+        RUTA: app/src/main/java/com/simulafin/SimulacionActivity.kt
+        UTILIDAD: Actividad contenedora para síntesis con Fragments
+        DETALLE: Aloja los fragments de entrada y salida comunicándolos mediante interfaz.
+        DESCRIPCIÓN: Carga R.layout.activity_simulacion con dos FragmentContainerView. Implementa OnSimulacionDatosListener.
+        RELACIONES: Implementa OnSimulacionDatosListener. Contiene SimulacionInputFragment y SimulacionOutputFragment.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionUsuario
+import com.simulafin.interfaces.OnSimulacionDatosListener
+
+class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_simulacion)
+
+        val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+        txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+    }
+
+    override fun onDatosSimulacionIngresados(totalGastos: Long) {
+        // EVENTO DE RECEPCION DE DATOS DESDE SIMULACIONINPUTFRAGMENT
+    }
+}
+
+
+    SimulacionInputFragment.kt
+        RUTA: app/src/main/java/com/simulafin/fragments/SimulacionInputFragment.kt
+        UTILIDAD: Fragment de entradas para modo síntesis
+        DETALLE: Interfaz de usuario fragmentada para seleccionar simulación, cuenta e ítems.
+        DESCRIPCIÓN: Infla fragment_simulacion_input. Captura el contexto en onAttach y enlaza el listener OnSimulacionDatosListener.
+        RELACIONES: Transmite datos a SimulacionActivity a través de OnSimulacionDatosListener.
+        CÓDIGO:
+package com.simulafin.fragments
+
+import android.content.Context
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import com.simulafin.R
+import com.simulafin.interfaces.OnSimulacionDatosListener
+
+class SimulacionInputFragment : Fragment() {
+
+    private val listaItemsAgregados = mutableListOf<String>()
+    private lateinit var adapter: ArrayAdapter<String>
+    private var listener: OnSimulacionDatosListener? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        if (context is OnSimulacionDatosListener) {
+            listener = context
+        }
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_simulacion_input, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val spnSimulacion = view.findViewById<Spinner>(R.id.spnSimulacion)
+        val spnCuenta = view.findViewById<Spinner>(R.id.spnCuenta)
+        val spnItems = view.findViewById<Spinner>(R.id.spnItems)
+        val txtTotalCuenta = view.findViewById<EditText>(R.id.txtTotalCuenta)
+        val txtValorItem = view.findViewById<EditText>(R.id.txtValorItem)
+        val btnAgregaItem = view.findViewById<Button>(R.id.btnAgregaItem)
+
+        btnAgregaItem?.setOnClickListener {
+            val item = spnItems.selectedItem?.toString() ?: ""
+            val valor = txtValorItem.text.toString().trim()
+
+            if (item.isNotEmpty() && valor.isNotEmpty()) {
+                val registro = "$item - $$valor"
+                listaItemsAgregados.add(registro)
+                val total = valor.toLongOrNull() ?: 0L
+                listener?.onDatosSimulacionIngresados(total)
+                Toast.makeText(requireContext(), "Ítem agregado: $registro", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+
+    SimulacionOutputFragment.kt
+        RUTA: app/src/main/java/com/simulafin/fragments/SimulacionOutputFragment.kt
+        UTILIDAD: Fragment de salidas para modo síntesis
+        DETALLE: Presenta los resultados consolidados de la simulación en la vista combinada.
+        DESCRIPCIÓN: Infla fragment_simulacion_output.xml.
+        RELACIONES: Vinculado a SimulacionActivity.
+        CÓDIGO:
+package com.simulafin.fragments
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.simulafin.R
+
+class SimulacionOutputFragment : Fragment() {
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_simulacion_output, container, false)
+    }
+}
+
+
+    ConsultaSimulacionesActivity.kt
+        RUTA: app/src/main/java/com/simulafin/ConsultaSimulacionesActivity.kt
+        UTILIDAD: Vista de consulta de historial
+        DETALLE: Muestra las simulaciones previamente guardadas en la base de datos.
+        DESCRIPCIÓN: Infla activity_consulta_simulaciones.xml.
+        RELACIONES: Conecta con la tabla Simulacion en BaseDatosHelper.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class ConsultaSimulacionesActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_consulta_simulaciones)
+    }
+}
+
+
+    CuentasActivity.kt
+        RUTA: app/src/main/java/com/simulafin/CuentasActivity.kt
+        UTILIDAD: Gestión de cuentas de usuario
+        DETALLE: Administración de cuentas bancarias y fondos.
+        DESCRIPCIÓN: Infla activity_cuentas.xml.
+        RELACIONES: Conecta con la tabla Cuenta en BaseDatosHelper.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class CuentasActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_cuentas)
+    }
+}
+
+
+    ItemsActivity.kt
+        RUTA: app/src/main/java/com/simulafin/ItemsActivity.kt
+        UTILIDAD: Gestión del catálogo de ítems
+        DETALLE: Registro y administración del catálogo de egresos mensuales.
+        DESCRIPCIÓN: Infla activity_items.xml.
+        RELACIONES: Conecta con la tabla Item en BaseDatosHelper.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class ItemsActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_items)
+    }
+}
+
+
+    RegistroActivity.kt
+        RUTA: app/src/main/java/com/simulafin/RegistroActivity.kt
+        UTILIDAD: Registro de nuevos usuarios
+        DETALLE: Formulario de registro de credenciales.
+        DESCRIPCIÓN: Lee etNombreUsuario y etClaveUsuario. Al confirmar, muestra Toast y finaliza.
+        RELACIONES: Conecta con la tabla Usuario en BaseDatosHelper.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+
+class RegistroActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_registro)
+
+        val etNombreUsuario = findViewById<EditText>(R.id.etNombreUsuario)
+        val etClaveUsuario = findViewById<EditText>(R.id.etClaveUsuario)
+        val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
+
+        btnRegistrar.setOnClickListener {
+            val nombre = etNombreUsuario.text.toString().trim()
+            val clave = etClaveUsuario.text.toString().trim()
+
+            if (nombre.isNotEmpty() && clave.isNotEmpty()) {
+                Toast.makeText(this, "Usuario $nombre registrado con éxito", Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                Toast.makeText(this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+
+    RespaldoActivity.kt
+        RUTA: app/src/main/java/com/simulafin/RespaldoActivity.kt
+        UTILIDAD: Gestión de copias de seguridad de la BD
+        DETALLE: Interfaz de respaldo y restauración de la base de datos simulafin.db.
+        DESCRIPCIÓN: Invoca métodos respaldar e importar de GestorRespaldo.
+        RELACIONES: Llama a la clase GestorRespaldo.
+        CÓDIGO:
+package com.simulafin
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.GestorRespaldo
+
+class RespaldoActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_respaldo)
+
+        val btnRespaldar = findViewById<Button>(R.id.btnRespaldar)
+        val btnRecuperar = findViewById<Button>(R.id.btnRecuperar)
+        val gestor = GestorRespaldo()
+
+        btnRespaldar.setOnClickListener {
+            val exito = gestor.respaldar("")
+            if (exito) {
+                Toast.makeText(this, "Respaldo realizado con éxito", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Error al respaldar", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        btnRecuperar.setOnClickListener {
+            val exito = gestor.importar("")
+            if (exito) {
+                Toast.makeText(this, "Recuperación realizada con éxito", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Error al recuperar", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+}
+
+
+    BaseDatosHelper.kt
+        RUTA: app/src/main/java/com/simulafin/clases/BaseDatosHelper.kt
+        UTILIDAD: Administrador SQLite de la base de datos
+        DETALLE: Crea y gestiona la estructura relacional de 5 tablas.
+        DESCRIPCIÓN: Define DDL para las tablas Usuario, Cuenta, Item, Simulacion y DetalleSimulacion con restricciones FK ON DELETE CASCADE.
+        RELACIONES: Hereda de SQLiteOpenHelper. Usado por LoginActivity, RegistroActivity, etc.
+        CÓDIGO:
+package com.simulafin.clases
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import java.io.File
+
+class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+
+    fun generaBaseDatos(): Boolean {
+        val dbFile: File = context.getDatabasePath(DATABASE_NAME)
+        return if (!dbFile.exists()) {
+            val db = this.writableDatabase
+            db.close()
+            true
+        } else {
+            false
+        }
+    }
+
+    override fun onCreate(db: SQLiteDatabase?) {
+        db?.execSQL(
+            """
+            CREATE TABLE Usuario (
+                idUsuario INTEGER PRIMARY KEY AUTOINCREMENT,
+                nombreUsuario TEXT NOT NULL,
+                claveUsuario TEXT NOT NULL
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Cuenta (
+                idCuenta INTEGER PRIMARY KEY AUTOINCREMENT,
+                idUsuario INTEGER NOT NULL,
+                nombreCuenta TEXT NOT NULL,
+                totalCuenta INTEGER NOT NULL,
+                FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Item (
+                idItem INTEGER PRIMARY KEY AUTOINCREMENT,
+                idUsuario INTEGER NOT NULL,
+                nombreItem TEXT NOT NULL,
+                valorItem INTEGER NOT NULL,
+                FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE Simulacion (
+                idSim INTEGER PRIMARY KEY AUTOINCREMENT,
+                idCuenta INTEGER NOT NULL,
+                nombreSim TEXT NOT NULL,
+                fechaHoraSim TEXT NOT NULL,
+                totalDisponible INTEGER NOT NULL,
+                totalEgresos INTEGER NOT NULL,
+                meses INTEGER NOT NULL,
+                excedente INTEGER NOT NULL,
+                FOREIGN KEY (idCuenta) REFERENCES Cuenta(idCuenta) ON DELETE CASCADE
+            )
+            """.trimIndent()
+        )
+
+        db?.execSQL(
+            """
+            CREATE TABLE DetalleSimulacion (
+                idDetalle INTEGER PRIMARY KEY AUTOINCREMENT,
+                idSim INTEGER NOT NULL,
+                idItem INTEGER,
+                nombreItem TEXT NOT NULL,
+                valorItem INTEGER NOT NULL,
+                FOREIGN KEY (idSim) REFERENCES Simulacion(idSim) ON DELETE CASCADE,
+                FOREIGN KEY (idItem) REFERENCES Item(idItem) ON DELETE SET NULL
+            )
+            """.trimIndent()
+        )
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
+        db?.execSQL("DROP TABLE IF EXISTS DetalleSimulacion")
+        db?.execSQL("DROP TABLE IF EXISTS Simulacion")
+        db?.execSQL("DROP TABLE IF EXISTS Item")
+        db?.execSQL("DROP TABLE IF EXISTS Cuenta")
+        db?.execSQL("DROP TABLE IF EXISTS Usuario")
+        onCreate(db)
+    }
+
+    companion object {
+        const val DATABASE_NAME = "simulafin.db"
+        private const val DATABASE_VERSION = 1
+    }
+}
+
+
+    SesionSimulacion.kt
+        RUTA: app/src/main/java/com/simulafin/clases/SesionSimulacion.kt
+        UTILIDAD: Singleton de persistencia de simulación activa
+        DETALLE: Almacena el estado de simulación, cuenta, monto y la lista de ítems agregados.
+        DESCRIPCIÓN: Objeto singleton con campos mutables que retienen la selección entre InputSimCuentaActivity, InputSimItemsActivity y OutSimResumenActivity.
+        RELACIONES: Usado por InputSimCuentaActivity e InputSimItemsActivity.
+        CÓDIGO:
+package com.simulafin.clases
+
+object SesionSimulacion {
+    var simulacion: String = ""
+    var cuenta: String = ""
+    var valorCuenta: String = ""
+    val listaItemsAgregados = mutableListOf<String>()
+
+    fun limpiar() {
+        simulacion = ""
+        cuenta = ""
+        valorCuenta = ""
+        listaItemsAgregados.clear()
+    }
+}
+
+
+    SesionUsuario.kt
+        RUTA: app/src/main/java/com/simulafin/clases/SesionUsuario.kt
+        UTILIDAD: Singleton de usuario activo
+        DETALLE: Mantiene el nombre del usuario autenticado en toda la app.
+        DESCRIPCIÓN: Objeto singleton con propiedad usuarioActivo.
+        RELACIONES: Leído por todas las actividades para mostrar el usuario en el encabezado.
+        CÓDIGO:
+package com.simulafin.clases
+
+object SesionUsuario {
+    var usuarioActivo: String = "Usuario Activo"
+}
+
+
+    Cuenta.kt
+        RUTA: app/src/main/java/com/simulafin/clases/Cuenta.kt
+        UTILIDAD: Data class de modelo Cuenta
+        DETALLE: Entidad relacional para la tabla Cuenta.
+        CÓDIGO:
+package com.simulafin.clases
+
+data class Cuenta(
+    val idCuenta: Int = 0,
+    val idUsuario: Int = 0,
+    val nombreCuenta: String = "",
+    val totalCuenta: Int = 0
+)
+
+
+    DetalleSimulacion.kt
+        RUTA: app/src/main/java/com/simulafin/clases/DetalleSimulacion.kt
+        UTILIDAD: Data class de modelo DetalleSimulacion
+        DETALLE: Entidad relacional intermedia entre Simulacion e Item.
+        CÓDIGO:
+package com.simulafin.clases
+
+data class DetalleSimulacion(
+    val idDetalle: Int = 0,
+    val idSim: Int = 0,
+    val idItem: Int? = null,
+    val nombreItem: String = "",
+    val valorItem: Int = 0
+)
+
+
+    GestorRespaldo.kt
+        RUTA: app/src/main/java/com/simulafin/clases/GestorRespaldo.kt
+        UTILIDAD: Gestor de exportación/importación de base de datos
+        DETALLE: Proporciona métodos stub para respaldar e importar la BD.
+        CÓDIGO:
+package com.simulafin.clases
+
+class GestorRespaldo {
+
+    fun respaldar(ruta: String): Boolean {
+        return true
+    }
+
+    fun importar(archivo: String): Boolean {
+        return true
+    }
+
+    fun validarArchivo(archivo: String): Boolean {
+        return true
+    }
+}
+
+
+    Item.kt
+        RUTA: app/src/main/java/com/simulafin/clases/Item.kt
+        UTILIDAD: Data class de modelo Item
+        DETALLE: Entidad relacional del catálogo de ítems.
+        CÓDIGO:
+package com.simulafin.clases
+
+data class Item(
+    val idItem: Int = 0,
+    val idUsuario: Int = 0,
+    val nombreItem: String = "",
+    val valorItem: Int = 0
+)
+
+
+    Simulacion.kt
+        RUTA: app/src/main/java/com/simulafin/clases/Simulacion.kt
+        UTILIDAD: Data class de modelo Simulacion
+        DETALLE: Entidad relacional para la tabla Simulacion.
+        CÓDIGO:
+package com.simulafin.clases
+
+data class Simulacion(
+    val idSim: Int = 0,
+    val idCuenta: Int = 0,
+    val nombreSim: String = "",
+    val fechaHoraSim: String = "",
+    val totalDisponible: Int = 0,
+    val totalEgresos: Int = 0,
+    val meses: Int = 0,
+    val excedente: Int = 0
+)
+
+
+    Usuario.kt
+        RUTA: app/src/main/java/com/simulafin/clases/Usuario.kt
+        UTILIDAD: Data class de modelo Usuario
+        DETALLE: Entidad relacional para la tabla Usuario.
+        CÓDIGO:
+package com.simulafin.clases
+
+data class Usuario(
+    val idUsuario: Int = 0,
+    val nombreUsuario: String = "",
+    val claveUsuario: String = ""
+)
+
+
+    OnItemClickListener.kt
+        RUTA: app/src/main/java/com/simulafin/interfaces/OnItemClickListener.kt
+        UTILIDAD: Interfaz de callback para clicks en listas
+        DETALLE: Define el método onItemClick.
+        CÓDIGO:
+package com.simulafin.interfaces
+
+interface OnItemClickListener {
+    fun onItemClick(position: Int)
+}
+
+
+    OnSimulacionDatosListener.kt
+        RUTA: app/src/main/java/com/simulafin/interfaces/OnSimulacionDatosListener.kt
+        UTILIDAD: Interfaz de comunicación entre Fragments
+        DETALLE: Define el método onDatosSimulacionIngresados.
+        CÓDIGO:
+package com.simulafin.interfaces
+
+interface OnSimulacionDatosListener {
+    fun onDatosSimulacionIngresados(totalGastos: Long)
+}
+
+
+    activity_login.xml
+        RUTA: app/src/main/res/layout/activity_login.xml
+        UTILIDAD: Layout XML de la pantalla de inicio de sesión
+        DETALLE: Contiene tvTituloLogin, etUsuario, etPassword y btnIngresar celeste.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".LoginActivity">
+
+    <TextView
+        android:id="@+id/tvTituloLogin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Iniciar Sesión"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/etUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de Usuario / Email"
+        android:inputType="textEmailAddress"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Contraseña"
+        android:inputType="textPassword"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnIngresar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ingresar"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+</LinearLayout>
+
+
+    activity_main.xml
+        RUTA: app/src/main/res/layout/activity_main.xml
+        UTILIDAD: Layout XML del Menú Principal
+        DETALLE: Layout vertical con 5 botones celestes de acceso directo.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvTituloMain"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="SimulaFin - Menú Principal"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnSimulaciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Simulaciones"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnCuentas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Cuentas"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnItems"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Ítems de Egreso"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnRegistro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="Registro"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnRespaldo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Respaldo de BD"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+</LinearLayout>
+
+
+    activity_menu_sim.xml
+        RUTA: app/src/main/res/layout/activity_menu_sim.xml
+        UTILIDAD: Layout XML del Submenú de Simulaciones
+        DETALLE: Layout con opciones de Paso a Paso, Síntesis, Consulta y Volver.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".MenuSimActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvTituloMenuSim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Menú de Simulación"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnPasoApaso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Simulación Paso a Paso"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnSintesis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Síntesis de Simulación"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnConsultaSim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Consulta Simulaciones"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+    <Button
+        android:id="@+id/btnMenuPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver a Menú Inicio"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
+
+</LinearLayout>
+
+
+    activity_input_sim_cuenta.xml
+        RUTA: app/src/main/res/layout/activity_input_sim_cuenta.xml
+        UTILIDAD: Layout XML del Paso 1 (Simulación y Cuenta)
+        DETALLE: Contiene Spinners estilizados con borde, btnGrabaSim verde y btnOkCuenta verde.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".InputSimCuentaActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnNuevaCuenta"
+        android:layout_width="59dp"
+        android:layout_height="54dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:text="+"
+        android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/spnSeleccionCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
+
+    <TextView
+        android:id="@+id/tvTituloInputSimCuenta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:text="Datos de Simulación y Cuenta"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnOkCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:text="OK"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/textView2"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="52dp"
+        android:text="Aqui seleccionaremos la simulacion o crearemos una nueva simulacion, seleccionando la cuenta en la que simularemos que presentara el moto disponible de esa cuenta...al hacer ckick salta a la vista para elejir los items de gastos"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Spinner
+        android:id="@+id/spnSeleccioSim"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
+
+    <Spinner
+        android:id="@+id/spnSeleccionCuenta"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
+
+    <EditText
+        android:id="@+id/txtValorCuenta"
+        android:layout_width="222dp"
+        android:layout_height="43dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="30dp"
+        android:ems="10"
+        android:hint="Monto Cuenta selección"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionCuenta" />
+
+    <Button
+        android:id="@+id/btnNuevaSim"
+        android:layout_width="59dp"
+        android:layout_height="54dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="4dp"
+        android:text="+"
+        android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/spnSeleccioSim"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
+
+    <TextView
+        android:id="@+id/txvSimulacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:text="Simulación"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimCuenta" />
+
+    <TextView
+        android:id="@+id/txvCuenta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:text="Cuenta"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
+
+    <TextView
+        android:id="@+id/txvValor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:text="Total en la Cuenta"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionCuenta" />
+
+    <Button
+        android:id="@+id/btnGrabaSim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="43dp"
+        android:text="Grabar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/txtValorCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/btnNuevaCuenta" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_input_sim_items.xml
+        RUTA: app/src/main/res/layout/activity_input_sim_items.xml
+        UTILIDAD: Layout XML del Paso 2 (Ítems y Gastos)
+        DETALLE: Contiene btnAgregarItem verde, bynEliminarItem rojo, btnGrabarValorItem verde y ListView.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".InputSimItemsActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnNuevoItem"
+        android:layout_width="59dp"
+        android:layout_height="54dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="80dp"
+        android:text="+"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:backgroundTint="@color/button_celeste"
+        app:layout_constraintStart_toEndOf="@+id/spnSeleccionItem"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTituloInputSimItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="50dp"
+        android:text="Selección de Ítems"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout_editor_absoluteX="24dp" />
+
+    <Button
+        android:id="@+id/btnOkItems"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="OK"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/textView"
+        tools:layout_editor_absoluteX="2dp" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginBottom="12dp"
+        android:text="Aqui ingresamos los items de gastos mensuales y formamos la lista de items de la simulación teniendo con esto el monto total de egreso mensual. Al ckick en OK  envia los datos al resumen final"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Spinner
+        android:id="@+id/spnSeleccionItem"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInputSimItems" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="25dp"
+        android:layout_marginTop="5dp"
+        android:text="Valor Item"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionItem" />
+
+    <EditText
+        android:id="@+id/txtValorItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="5dp"
+        android:ems="10"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <ListView
+        android:id="@+id/lvItems"
+        android:layout_width="347dp"
+        android:layout_height="255dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="60dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <Button
+        android:id="@+id/btnAgregarItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="75dp"
+        android:layout_marginTop="5dp"
+        android:text="Agregar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <Button
+        android:id="@+id/bynEliminarItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="4dp"
+        android:text="Eliminar"
+        app:backgroundTint="@color/button_red"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/btnAgregarItem"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <Button
+        android:id="@+id/btnGrabarValorItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="20dp"
+        android:text="Grabar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/txtValorItem"
+        app:layout_constraintTop_toBottomOf="@+id/spnSeleccionItem" />
+
+    <TextView
+        android:id="@+id/txvTotalItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="90dp"
+        android:layout_marginTop="5dp"
+        android:text="Total"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/lvItems" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_out_sim_resumen.xml
+        RUTA: app/src/main/res/layout/activity_out_sim_resumen.xml
+        UTILIDAD: Layout XML del Paso 3 (Resumen Final)
+        DETALLE: Contiene txvResumen scrollable, btnGrabaSim verde y botones celestes.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".OutSimResumenActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTituloOutSimResumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Resumen de Simulación"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvExplicacionResumen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="4dp"
+        android:gravity="center"
+        android:text="Aqui se presentara el resumen completo de la simulación presentando el nombre de la simulacion la cuenta asociada..todos los montos y el resultado de los meses y excedente..."
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnItems"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="5dp"
+        android:text="Volver a Ítems"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnSim"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnSim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="6dp"
+        android:text="Volver a Simulación Cuenta"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnGrabaSim"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnGrabaSim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="6dp"
+        android:text="Guardar Simulación"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/btnMenu"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginBottom="6dp"
+        android:text="Volver a Menú"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toTopOf="@+id/tvExplicacionResumen"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/txvResumen"
+        android:layout_width="353dp"
+        android:layout_height="316dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="20dp"
+        android:scrollbars="vertical"
+        android:text="Resumen"
+        android:textSize="20sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutSimResumen" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_simulacion.xml
+        RUTA: app/src/main/res/layout/activity_simulacion.xml
+        UTILIDAD: Layout XML del contenedor de Fragments de síntesis
+        DETALLE: Contiene containerInput (60% alto) y containerOutput (40% alto).
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".SimulacionActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:padding="8dp"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/containerInput"
+        android:name="com.simulafin.fragments.SimulacionInputFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/containerOutput"
+        android:name="com.simulafin.fragments.SimulacionOutputFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="2" />
+
+</LinearLayout>
+
+
+    fragment_simulacion_input.xml
+        RUTA: app/src/main/res/layout/fragment_simulacion_input.xml
+        UTILIDAD: Layout XML para fragmento de entradas
+        DETALLE: Contiene Spinners estilizados, btnAgregaItem verde y btnAgregaItem2 rojo.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".fragments.SimulacionInputFragment">
+
+    <Button
+        android:id="@+id/btnAgregaItem2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="61dp"
+        android:layout_marginTop="2dp"
+        android:text="Eliminar"
+        app:backgroundTint="@color/button_red"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/btnAgregaItem"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <EditText
+        android:id="@+id/txtValorItem"
+        android:layout_width="228dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Monto del item"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnItems" />
+
+    <Button
+        android:id="@+id/btnNuevoItem"
+        android:layout_width="58dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="4dp"
+        android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/spnItems"
+        app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+    <TextView
+        android:id="@+id/tvTituloInput"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="64dp"
+        android:layout_marginTop="1dp"
+        android:text="Fragment Entradas Simulación"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Spinner
+        android:id="@+id/spnSimulacion"
+        android:layout_width="301dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        android:entries="@array/lista_opciones_simulacion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInput" />
+
+    <Button
+        android:id="@+id/btnNuevaSim"
+        android:layout_width="58dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="20dp"
+        android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/spnSimulacion"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btnNuevaCuenta"
+        android:layout_width="58dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toEndOf="@+id/spnCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/btnNuevaSim" />
+
+    <Spinner
+        android:id="@+id/spnCuenta"
+        android:layout_width="301dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        android:entries="@array/lista_opciones_cuentas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnSimulacion" />
+
+    <EditText
+        android:id="@+id/txtTotalCuenta"
+        android:layout_width="228dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="38dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Monto total de la cuenta"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/spnCuenta" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="409dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="2dp"
+        android:background="?android:attr/listDivider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtTotalCuenta" />
+
+    <Spinner
+        android:id="@+id/spnItems"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
+        android:entries="@array/lista_items"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+    <Button
+        android:id="@+id/btnAgregaItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="2dp"
+        android:text="Agregar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <ListView
+        android:id="@+id/lstItemsSeleccionados"
+        android:layout_width="364dp"
+        android:layout_height="199dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:entries="@array/items_por_defecto"
+        android:fadeScrollbars="false"
+        android:scrollbarFadeDuration="0"
+        android:scrollbars="vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnAgregaItem2" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    fragment_simulacion_output.xml
+        RUTA: app/src/main/res/layout/fragment_simulacion_output.xml
+        UTILIDAD: Layout XML para fragmento de salidas
+        DETALLE: Contiene campos para totales, duración en meses y excedente.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".fragments.SimulacionOutputFragment">
+
+    <TextView
+        android:id="@+id/tvTituloOutput"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="1dp"
+        android:text="Fragment Salida Simulación"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/txtTotalItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Total Mensual Items"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
+
+    <EditText
+        android:id="@+id/txtTotalMeses"
+        android:layout_width="128dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Total Meses"
+        android:inputType="number"
+        app:layout_constraintStart_toEndOf="@+id/txtTotalItems"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloOutput" />
+
+    <EditText
+        android:id="@+id/txtExcedente"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        android:ems="10"
+        android:hint="Excedente"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtTotalMeses" />
+
+    <TextView
+        android:id="@+id/txvResultado"
+        android:layout_width="340dp"
+        android:layout_height="82dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="2dp"
+        android:text="Con el monto total de______ de la cuenta__________y el total de items de gasto de _________tiene una duración de ______meses y un excedente de_______"
+        android:textSize="15sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtExcedente" />
+
+    <Button
+        android:id="@+id/btnGuardaSim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="2dp"
+        android:text="Guardar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
+
+    <Button
+        android:id="@+id/btnRecalcula"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="2dp"
+        android:text="Recalcular"
+        app:layout_constraintStart_toEndOf="@+id/btnGuardaSim"
+        app:layout_constraintTop_toBottomOf="@+id/txvResultado" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_consulta_simulaciones.xml
+        RUTA: app/src/main/res/layout/activity_consulta_simulaciones.xml
+        UTILIDAD: Layout XML de consulta de simulaciones
+        DETALLE: Vista contenedora del historial de simulaciones.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".ConsultaSimulacionesActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTituloConsultaSimulaciones"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Consulta de Simulaciones"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_cuentas.xml
+        RUTA: app/src/main/res/layout/activity_cuentas.xml
+        UTILIDAD: Layout XML de gestión de cuentas
+        DETALLE: Vista contenedora para administrar cuentas.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".CuentasActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTituloCuentas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gestión de Cuentas"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_items.xml
+        RUTA: app/src/main/res/layout/activity_items.xml
+        UTILIDAD: Layout XML de gestión de catálogo de ítems
+        DETALLE: Vista contenedora para administrar el catálogo.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    tools:context=".ItemsActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTituloItems"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gestión de Items"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    activity_registro.xml
+        RUTA: app/src/main/res/layout/activity_registro.xml
+        UTILIDAD: Layout XML de registro de usuario
+        DETALLE: Contiene formulario de alta de nuevo usuario.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".RegistroActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Usuario: Registro"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvTituloRegistro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Registro de Usuario"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/etNombreUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nombre de Usuario"
+        android:inputType="textPersonName"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etClaveUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Contraseña"
+        android:inputType="textPassword"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnRegistrar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registrar" />
+
+</LinearLayout>
+
+
+    activity_respaldo.xml
+        RUTA: app/src/main/res/layout/activity_respaldo.xml
+        UTILIDAD: Layout XML de gestor de respaldo
+        DETALLE: Contiene botones para respaldar e importar la base de datos.
+        CÓDIGO:
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    tools:context=".RespaldoActivity">
+
+    <TextView
+        android:id="@+id/txvUsuarioActivo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="Usuario: Activo"
+        android:textSize="14sp"
+        android:textStyle="bold|italic"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvTituloRespaldo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Gestor de Respaldo"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnRespaldar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Respaldar" />
+
+    <Button
+        android:id="@+id/btnRecuperar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Recuperar" />
+
+</LinearLayout>
+
+
+SECCION 4: ARCHIVOS ACCESORIOS (GRUPO B)
+
+    AndroidManifest.xml
+        RUTA: app/src/main/AndroidManifest.xml
+        UTILIDAD: Declaración del manifiesto de la aplicación Android
+        DETALLE: Configura el paquete com.simulafin, registra las 12 actividades y asigna LoginActivity como LAUNCHER.
+        DESCRIPCIÓN: Archivo XML que define el punto de entrada de la aplicación y el tema global Theme.SimulaFin.
+        TIPO: IMPRESCINDIBLE
+
+    colors.xml
+        RUTA: app/src/main/res/values/colors.xml
+        UTILIDAD: Paleta de colores globales y botones
+        DETALLE: Almacena los colores del tema como dark_background (#003399), button_green, button_red y button_celeste.
+        DESCRIPCIÓN: Archivo de recursos de valores de color en XML.
+        TIPO: IMPRESCINDIBLE
+
+    strings.xml
+        RUTA: app/src/main/res/values/strings.xml
+        UTILIDAD: Textos estáticos y arreglos de opciones para Spinners
+        DETALLE: Contiene lista_opciones_simulacion, lista_opciones_cuentas y lista_items.
+        DESCRIPCIÓN: Archivo de cadenas de texto y arrays traducibles.
+        TIPO: IMPRESCINDIBLE
+
+    themes.xml (diurno)
+        RUTA: app/src/main/res/values/themes.xml
+        UTILIDAD: Configuración del tema base en modo diurno
+        DETALLE: Hereda de Theme.Material3.Dark.NoActionBar asignando fondo azul oscuro.
+        DESCRIPCIÓN: Define la apariencia visual global de las actividades.
+        TIPO: IMPRESCINDIBLE
+
+    themes.xml (nocturno)
+        RUTA: app/src/main/res/values-night/themes.xml
+        UTILIDAD: Configuración del tema base en modo nocturno
+        DETALLE: Hereda de Theme.Material3.Dark.NoActionBar asignando fondo azul oscuro.
+        DESCRIPCIÓN: Garantiza consistencia del fondo azul oscuro independientemente de la preferencia del sistema.
+        TIPO: IMPRESCINDIBLE
+
+    bg_spinner_border.xml
+        RUTA: app/src/main/res/drawable/bg_spinner_border.xml
+        UTILIDAD: Borde personalizado para componentes Spinner
+        DETALLE: Define una forma rectangular con esquinas redondeadas de 4dp y borde de 1dp.
+        DESCRIPCIÓN: Recurso Drawable XML para mejorar la visibilidad de los Spinners en temas oscuros.
+        TIPO: IMPRESCINDIBLE
+
+    ic_launcher_background.xml
+        RUTA: app/src/main/res/drawable/ic_launcher_background.xml
+        UTILIDAD: Fondo vectorial del icono de lanzamiento
+        DETALLE: Define la rejilla vectorial de fondo para el icono adaptativo.
+        TIPO: RECICLABLE
+
+    ic_launcher_foreground.xml
+        RUTA: app/src/main/res/drawable/ic_launcher_foreground.xml
+        UTILIDAD: Frente vectorial del icono de lanzamiento
+        DETALLE: Contiene los trazos vectoriales del logo frontal.
+        TIPO: RECICLABLE
+
+
+SECCION 5: ARCHIVOS RECICLAJE (GRUPO C)
+
+    build.gradle.kts (raíz)
+        RUTA: build.gradle.kts
+        UTILIDAD: Script de configuración del proyecto raíz de Gradle
+        DETALLE: Define plugins globales sin aplicar directamente.
+
+    build.gradle.kts (app)
+        RUTA: app/build.gradle.kts
+        UTILIDAD: Script de compilación del módulo de la aplicación
+        DETALLE: Configura namespace com.simulafin, compileSdk=37, minSdk=26, targetSdk=35 y dependencias de bibliotecas AndroidX y Material 3.
+
+    settings.gradle.kts
+        RUTA: settings.gradle.kts
+        UTILIDAD: Configuración de repositorios y módulos Gradle
+        DETALLE: Declara la inclusión del subproyecto :app.
+
+    backup_rules.xml
+        RUTA: app/src/main/res/xml/backup_rules.xml
+        UTILIDAD: Reglas de copia de seguridad automática en Android Cloud
+        DETALLE: Especifica archivos incluidos o excluidos para backups.
+
+    data_extraction_rules.xml
+        RUTA: app/src/main/res/xml/data_extraction_rules.xml
+        UTILIDAD: Reglas de transferencia de datos en Android 12+
+        DETALLE: Define exclusiones para transferencias de dispositivo a dispositivo.

@@ -14,6 +14,8 @@
         android:layout_marginStart="61dp"
         android:layout_marginTop="2dp"
         android:text="Eliminar"
+        app:backgroundTint="@color/button_red"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/btnAgregaItem"
         app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
 
@@ -36,6 +38,8 @@
         android:layout_marginStart="5dp"
         android:layout_marginTop="4dp"
         android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/spnItems"
         app:layout_constraintTop_toBottomOf="@+id/divider" />
 
@@ -54,9 +58,11 @@
     <Spinner
         android:id="@+id/spnSimulacion"
         android:layout_width="301dp"
-        android:layout_height="29dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_marginTop="2dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         android:entries="@array/lista_opciones_simulacion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvTituloInput" />
@@ -68,6 +74,8 @@
         android:layout_marginStart="5dp"
         android:layout_marginTop="20dp"
         android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/spnSimulacion"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -78,15 +86,19 @@
         android:layout_marginStart="5dp"
         android:layout_marginTop="2dp"
         android:text="+"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white"
         app:layout_constraintStart_toEndOf="@+id/spnCuenta"
         app:layout_constraintTop_toBottomOf="@+id/btnNuevaSim" />
 
     <Spinner
         android:id="@+id/spnCuenta"
         android:layout_width="301dp"
-        android:layout_height="30dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
         android:layout_marginTop="2dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         android:entries="@array/lista_opciones_cuentas"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/spnSimulacion" />
@@ -116,9 +128,11 @@
     <Spinner
         android:id="@+id/spnItems"
         android:layout_width="299dp"
-        android:layout_height="30dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="5dp"
         android:layout_marginTop="5dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="48dp"
         android:entries="@array/lista_items"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/divider" />
@@ -130,6 +144,8 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="2dp"
         android:text="Agregar"
+        app:backgroundTint="@color/button_green"
+        android:textColor="@color/white"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
 

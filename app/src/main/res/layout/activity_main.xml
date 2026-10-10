@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -33,33 +34,43 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:text="Simulaciones" />
+        android:text="Simulaciones"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnCuentas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:text="Cuentas" />
+        android:text="Cuentas"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnItems"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:text="Ítems de Egreso" />
+        android:text="Ítems de Egreso"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnRegistro"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:text="Registro" />
+        android:text="Registro"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
     <Button
         android:id="@+id/btnRespaldo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Respaldo de BD" />
+        android:text="Respaldo de BD"
+        app:backgroundTint="@color/button_celeste"
+        android:textColor="@color/white" />
 
 </LinearLayout>
