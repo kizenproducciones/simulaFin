@@ -13,6 +13,7 @@ fun AppCompatActivity.configurarCabecera() {
         EgresosSesion.limpiar()
         SimulacionesSesion.guardadas.clear()
         SesionUsuario.usuarioActivo = "Usuario Activo"
+        SesionUsuario.idUsuario = 0L
         val bienvenida = Intent(this, BienvenidaActivity::class.java)
         bienvenida.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(bienvenida)

@@ -25,6 +25,9 @@ class MainActivity : AppCompatActivity() {
         val btnCuentas = findViewById<Button>(R.id.btnCuentas)
         val btnItems = findViewById<Button>(R.id.btnItems)
         val btnRespaldo = findViewById<Button>(R.id.btnRespaldo)
+        findViewById<Button>(R.id.btnPerfil).setOnClickListener {
+            startActivity(Intent(this, PerfilActivity::class.java))
+        }
 
         btnSimulaciones.setOnClickListener {
             val intent = Intent(this, InputSimCuentaActivity::class.java)
@@ -46,5 +49,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, RespaldoActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        findViewById<TextView>(R.id.txvUsuarioActivo).text = "Hola, ${SesionUsuario.usuarioActivo}"
     }
 }

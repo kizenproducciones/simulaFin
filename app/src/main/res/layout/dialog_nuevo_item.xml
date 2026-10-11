@@ -6,7 +6,5 @@
     </LinearLayout>
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nombre" style="@style/SfLabel" />
     <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etNombreCuenta" style="@style/SfField" android:hint="Nombre del ítem" android:inputType="text" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Valor mensual" style="@style/SfLabel" />
-    <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etSaldoCuenta" style="@style/SfField" android:hint="$ 0" android:inputType="number" />
     <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnGuardarCuenta" android:text="Guardar" style="@style/SfButton" />
 </LinearLayout>

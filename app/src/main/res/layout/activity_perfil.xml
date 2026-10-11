@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:background="@color/sf_warm_background"
+    android:theme="@style/SfScreen">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp">
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/btnVolver"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/sf_back"
+            android:contentDescription="Volver al menú"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mi perfil"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:textColor="@color/sf_olive" />
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/SfTitle"
+                android:text="Editar datos de usuario" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Nombre de usuario" />
+            <EditText android:id="@+id/etPerfilNombre" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfField" android:hint="Nombre de usuario" android:inputType="textPersonName" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Contraseña actual (obligatoria para guardar)" />
+            <EditText android:id="@+id/etPerfilActual" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfField" android:hint="Contraseña actual" android:inputType="textPassword" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Nueva contraseña (opcional)" />
+            <EditText android:id="@+id/etPerfilNueva" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfField" android:hint="Dejar vacío para mantener la actual" android:inputType="textPassword" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Confirmar nueva contraseña" />
+            <EditText android:id="@+id/etPerfilConfirmar" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfField" android:hint="Repetir nueva contraseña" android:inputType="textPassword" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnGuardarPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                style="@style/SfButton"
+                android:text="Guardar cambios" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

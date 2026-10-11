@@ -11,6 +11,7 @@
             <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="60dp" android:id="@+id/btnConsultarSimulaciones" style="@style/SfMenu" android:text="Consultar simulaciones  ›" android:gravity="start|center_vertical" />
             <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="60dp" android:id="@+id/btnCuentas" style="@style/SfMenu" android:text="Mis cuentas  ›" android:gravity="start|center_vertical" />
             <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="60dp" android:id="@+id/btnItems" style="@style/SfMenu" android:text="Ítems de egreso  ›" android:gravity="start|center_vertical" />
+            <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="60dp" android:id="@+id/btnPerfil" style="@style/SfMenu" android:text="Mi perfil  ›" android:gravity="start|center_vertical" />
             <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="60dp" android:id="@+id/btnRespaldo" style="@style/SfMenu" android:text="Respaldar / Importar base  ›" android:gravity="start|center_vertical" />
         </LinearLayout>
     </ScrollView>

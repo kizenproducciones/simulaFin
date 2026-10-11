@@ -8,7 +8,7 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfTitle" android:text="Bienvenido de nuevo" android:layout_marginTop="24dp" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Nombre de usuario" />
-            <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etUsuario" style="@style/SfField" android:hint="Nombre de usuario" android:inputType="textEmailAddress" />
+            <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etUsuario" style="@style/SfField" android:hint="Nombre de usuario" android:inputType="textPersonName" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Contraseña" />
             <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/etPassword" style="@style/SfField" android:hint="Contraseña" android:inputType="textPassword" />
             <androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="52dp" android:id="@+id/btnIngresar" style="@style/SfButton" android:text="Ingresar" />

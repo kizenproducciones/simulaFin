@@ -12,11 +12,8 @@ import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import java.text.NumberFormat
-import java.util.Locale
 
 class ItemsActivity : AppCompatActivity() {
-    private val moneda = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"))
     private lateinit var adapter: BaseAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,7 +28,7 @@ class ItemsActivity : AppCompatActivity() {
                 val row = convertView ?: layoutInflater.inflate(R.layout.item_egreso, parent, false)
                 val cuenta = getItem(position)
                 row.findViewById<TextView>(R.id.tvConceptoEgreso).text = cuenta.nombre
-                row.findViewById<TextView>(R.id.tvValorEgreso).text = "Valor mensual: ${moneda.format(cuenta.saldo)}"
+                row.findViewById<TextView>(R.id.tvValorEgreso).text = "El monto se define en cada simulación"
                 row.findViewById<Button>(R.id.btnEditarItemEgreso).setOnClickListener { mostrarItem(cuenta) }
                 row.findViewById<Button>(R.id.btnEliminarItemEgreso).setOnClickListener {
                     AlertDialog.Builder(this@ItemsActivity)
@@ -56,22 +53,15 @@ class ItemsActivity : AppCompatActivity() {
     private fun mostrarItem(cuenta: EgresosSesion.ItemVisual? = null) {
         val form = layoutInflater.inflate(R.layout.dialog_nuevo_item, null)
         val nombre = form.findViewById<EditText>(R.id.etNombreCuenta)
-        val saldo = form.findViewById<EditText>(R.id.etSaldoCuenta)
         form.findViewById<TextView>(R.id.tvTituloDialogCuenta).text =
             if (cuenta == null) "Nuevo ítem" else "Editar ítem"
         nombre.setText(cuenta?.nombre.orEmpty())
-        saldo.setText(cuenta?.saldo?.toString().orEmpty())
         val dialog = AlertDialog.Builder(this).setView(form).create()
         form.findViewById<Button>(R.id.btnCancelarCuenta).setOnClickListener { dialog.dismiss() }
         form.findViewById<Button>(R.id.btnGuardarCuenta).setOnClickListener {
             val texto = nombre.text.toString().trim()
-            val monto = saldo.text.toString().trim().toLongOrNull()
             if (texto.isEmpty()) {
                 nombre.error = "Ingresa el nombre del ítem"
-                return@setOnClickListener
-            }
-            if (monto == null || monto <= 0) {
-                saldo.error = "Ingresa un valor mensual mayor que cero"
                 return@setOnClickListener
             }
             // Validación con for e if, como en los ejercicios de clase.
@@ -81,8 +71,8 @@ class ItemsActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
             }
-            if (cuenta == null) EgresosSesion.items.add(EgresosSesion.ItemVisual(texto, monto))
-            else { cuenta.nombre = texto; cuenta.saldo = monto }
+            if (cuenta == null) EgresosSesion.items.add(EgresosSesion.ItemVisual(texto))
+            else cuenta.nombre = texto
             adapter.notifyDataSetChanged()
             dialog.dismiss()
         }

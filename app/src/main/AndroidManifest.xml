@@ -4,6 +4,7 @@
     <activity android:name=".LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize">
             </activity>
     <activity android:name=".MainActivity" android:exported="false" />
+    <activity android:name=".PerfilActivity" android:exported="false" />
     <activity android:name=".MenuSimActivity" android:exported="false" />
     <activity android:name=".RegistroActivity" android:exported="false" />
     <activity android:name=".CuentasActivity" android:exported="false" />

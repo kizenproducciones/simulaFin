@@ -23,7 +23,7 @@ class InputSimItemsActivity : AppCompatActivity() {
     private lateinit var adapterItem: ArrayAdapter<String>
     private val listaItems = ArrayList<String>()
 
-    private lateinit var txtValorItem: TextView
+    private lateinit var txtValorItem: EditText
     private lateinit var txvTotalItems: TextView
     private lateinit var lvItems: ListView
     private lateinit var adapterListado: ArrayAdapter<String>
@@ -87,19 +87,8 @@ class InputSimItemsActivity : AppCompatActivity() {
         // Listener para actualizar el monto del item seleccionado en el Spinner
         spnSeleccionItem.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-                val itemSeleccionado = listaItems.getOrNull(position) ?: ""
-                if (position == 0) {
-                    txtValorItem.setText("")
-                } else {
-                    var valorRef = ""
-                    for (item in EgresosSesion.items) {
-                        if (item.nombre == itemSeleccionado) {
-                            valorRef = item.saldo.toString()
-                            break
-                        }
-                    }
-                    txtValorItem.setText(valorRef)
-                }
+                // Cada simulación recibe su propio monto: no existe valor fijo en el catálogo.
+                txtValorItem.text.clear()
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {
@@ -116,16 +105,10 @@ class InputSimItemsActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Tomar el monto registrado en Ítems de egreso, nunca el texto de pantalla.
-            var montoItem = 0L
-            for (item in EgresosSesion.items) {
-                if (item.nombre == itemSeleccionado) {
-                    montoItem = item.saldo
-                    break
-                }
-            }
-            if (montoItem <= 0L) {
-                Toast.makeText(this, "Ingresa un valor mensual mayor que cero", Toast.LENGTH_SHORT).show()
+            // El importe se asigna solo a este ítem dentro de esta simulación.
+            val montoItem = txtValorItem.text.toString().trim().toLongOrNull()
+            if (montoItem == null || montoItem <= 0L) {
+                txtValorItem.error = "Ingresa un monto mensual mayor que cero"
                 return@setOnClickListener
             }
 
@@ -144,7 +127,7 @@ class InputSimItemsActivity : AppCompatActivity() {
 
             // Resetear selección y valor mostrado
             spnSeleccionItem.setSelection(0)
-            txtValorItem.text = ""
+            txtValorItem.text.clear()
             itemSeleccionadoListViewPosition = -1
             lvItems.clearChoices()
         }
@@ -218,7 +201,7 @@ class InputSimItemsActivity : AppCompatActivity() {
         listaItems.addAll(disponibles)
         adapterItem.notifyDataSetChanged()
         spnSeleccionItem.setSelection(0)
-        txtValorItem.text = ""
+        txtValorItem.text.clear()
         findViewById<Button>(R.id.btnAgregarItem).isEnabled = disponibles.isNotEmpty()
     }
 
