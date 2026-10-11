@@ -9,7 +9,21 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfTitle" android:text="Paso 2: seleccionar egresos" />
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Ítem" />
-            <Spinner android:layout_width="match_parent" android:layout_height="48dp" android:id="@+id/spnSeleccionItem" android:background="@drawable/sf_field" android:paddingStart="12dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+                <Spinner android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:id="@+id/spnSeleccionItem" android:background="@drawable/sf_field" android:paddingStart="12dp" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnCrearItemRapido"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="0dp"
+                    android:minWidth="48dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textSize="25sp"
+                    android:contentDescription="Crear un ítem de egreso nuevo sin salir de la simulación"
+                    style="@style/SfSecondary" />
+            </LinearLayout>
             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/SfLabel" android:text="Valor mensual" />
             <EditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txtValorItem" style="@style/SfField" android:hint="Monto de este egreso" android:inputType="number" android:gravity="center_vertical" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="top" android:baselineAligned="false" android:paddingTop="12dp" android:paddingBottom="4dp" android:minHeight="68dp">

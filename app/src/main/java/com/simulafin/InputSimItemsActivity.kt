@@ -1,6 +1,8 @@
 package com.simulafin
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -47,6 +49,7 @@ class InputSimItemsActivity : AppCompatActivity() {
         txvTotalItems = findViewById(R.id.txvTotalItems)
         lvItems = findViewById(R.id.lvItems)
         val btnAgregarItem = findViewById<Button>(R.id.btnAgregarItem)
+        val btnCrearItemRapido = findViewById<Button>(R.id.btnCrearItemRapido)
         val bynEliminarItem = findViewById<Button>(R.id.bynEliminarItem)
         val btnOkItems = findViewById<Button>(R.id.btnOkItems)
 
@@ -97,6 +100,11 @@ class InputSimItemsActivity : AppCompatActivity() {
         }
 
 
+
+        // Crear un ítem del catálogo sin abandonar la simulación.
+        btnCrearItemRapido.setOnClickListener {
+            mostrarNuevoItem()
+        }
 
         btnAgregarItem.setOnClickListener {
             val itemSeleccionado = spnSeleccionItem.selectedItem?.toString() ?: ""
@@ -165,6 +173,50 @@ class InputSimItemsActivity : AppCompatActivity() {
             siguientePantalla.putExtra("EXTRA_TOTAL_GASTOS", totalGastos)
             startActivity(siguientePantalla)
         }
+    }
+
+    /** Crea un ítem sin monto, lo incorpora al catálogo y lo selecciona en el paso 2. */
+    private fun mostrarNuevoItem() {
+        val formulario = layoutInflater.inflate(R.layout.dialog_nuevo_item, null)
+        val campoNombre = formulario.findViewById<EditText>(R.id.etNombreCuenta)
+        formulario.findViewById<TextView>(R.id.tvTituloDialogCuenta).text = "Nuevo ítem"
+
+        val dialogo = AlertDialog.Builder(this).setView(formulario).create()
+        formulario.findViewById<Button>(R.id.btnCancelarCuenta).setOnClickListener {
+            dialogo.dismiss()
+        }
+        formulario.findViewById<Button>(R.id.btnGuardarCuenta).setOnClickListener {
+            val nombre = campoNombre.text.toString().trim()
+            if (nombre.isEmpty()) {
+                campoNombre.error = "Ingresa el nombre del ítem"
+                return@setOnClickListener
+            }
+
+            // Un solo ítem por nombre, igual que en la pantalla de Ítems de egreso.
+            for (existente in EgresosSesion.items) {
+                if (existente.nombre.trim().equals(nombre, ignoreCase = true)) {
+                    campoNombre.error = "Ya existe un ítem con ese nombre"
+                    return@setOnClickListener
+                }
+            }
+
+            // El catálogo guarda solo nombres. El monto se define al presionar Agregar.
+            EgresosSesion.items.add(EgresosSesion.ItemVisual(nombre))
+            actualizarItemsDisponibles()
+
+            // Seleccionar automáticamente el nuevo ítem para escribir su monto.
+            for (posicion in 1 until listaItems.size) {
+                if (listaItems[posicion].equals(nombre, ignoreCase = true)) {
+                    spnSeleccionItem.setSelection(posicion)
+                    break
+                }
+            }
+
+            dialogo.dismiss()
+            Toast.makeText(this, "Ítem creado. Ahora ingresa su monto", Toast.LENGTH_SHORT).show()
+        }
+        dialogo.show()
+        dialogo.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
     }
 
     /** Indica si el ítem ya está en la simulación actual. */
