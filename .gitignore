@@ -1,0 +1,28 @@
+# Gradle / Android build files
+*.iml
+.gradle/
+build/
+app/build/
+/build/
+
+# Local configuration file (SDK path, etc.)
+local.properties
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.ipr
+*.iws
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Captures and native build files
+/captures
+.externalNativeBuild
+.cxx
+
+# Kotlin build caches
+.kotlin/
+
+*.zip

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_background">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:padding="24dp"
+        app:layout_constraintWidth_max="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:context=".ConsultaSimulacionesActivity">
+
+        <ImageView
+            android:id="@+id/btnHome"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="Inicio / Home"
+            android:src="@drawable/ic_home"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/txvUsuarioActivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Usuario: Activo"
+            android:textSize="14sp"
+            android:textStyle="bold|italic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTituloConsultaSimulaciones"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Consulta de Simulaciones"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvEtiquetaSim"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Seleccione Simulación:"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvTituloConsultaSimulaciones" />
+
+        <Spinner
+            android:id="@+id/spnSeleccionSim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_spinner_border"
+            android:minHeight="48dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaSim" />
+
+        <TextView
+            android:id="@+id/tvEtiquetaValorSim"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Monto / Valor de Simulación:"
+            android:textSize="16sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/spnSeleccionSim" />
+
+        <EditText
+            android:id="@+id/txtValorSim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ems="10"
+            android:hint="Monto de la simulación"
+            android:inputType="number"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaValorSim" />
+
+        <TableLayout
+            android:id="@+id/tblResultadosSimulacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_spinner_border"
+            android:padding="8dp"
+            android:stretchColumns="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtValorSim">
+
+            <TableRow android:padding="3dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Campo"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:text="Resultado (Tabla Simulaciones)"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Simulación:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValNombre"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Cuenta:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValCuenta"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Fecha/Hora:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValFecha"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Disponible:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValDisponible"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Egresos:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValEgresos"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Meses:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValMeses"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+
+            <TableRow android:padding="2dp">
+
+                <TextView
+                    android:paddingEnd="6dp"
+                    android:text="Excedente:"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tblValExcedente"
+                    android:text="---"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </TableRow>
+        </TableLayout>
+
+        <ListView
+            android:id="@+id/lsvDetallesSim"
+            android:layout_width="361dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="2dp"
+            android:background="@drawable/bg_spinner_border"
+            android:divider="@android:color/darker_gray"
+            android:dividerHeight="1dp"
+            app:layout_constraintBottom_toTopOf="@+id/btnExportaCSV"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tblResultadosSimulacion"
+            app:layout_constraintVertical_bias="0.043" />
+
+        <Button
+            android:id="@+id/btnExportarJson"
+            android:layout_width="161dp"
+            android:layout_height="54dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginBottom="2dp"
+            android:text="Exportar JSON"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/button_celeste"
+            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Button
+            android:id="@+id/btnExportaCSV"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginBottom="2dp"
+            android:text="Exportar CSV"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/button_celeste"
+            app:layout_constraintBottom_toTopOf="@+id/btnExportarJson"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Button
+            android:id="@+id/btnImprimir"
+            android:layout_width="108dp"
+            android:layout_height="47dp"
+            android:layout_marginEnd="48dp"
+            android:layout_marginBottom="2dp"
+            android:text="Imprimir"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/button_celeste"
+            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnEnviar"
+            android:layout_width="108dp"
+            android:layout_height="49dp"
+            android:layout_marginStart="17dp"
+            android:layout_marginEnd="48dp"
+            android:layout_marginBottom="8dp"
+            android:text="Enviar"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/button_celeste"
+            app:layout_constraintBottom_toTopOf="@+id/btnImprimir"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/btnExportaCSV" />
+
+        <TextView
+            android:id="@+id/txvPiePagina"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:gravity="center"
+            android:text="Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos."
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
