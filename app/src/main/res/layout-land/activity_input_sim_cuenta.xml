@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        tools:context=".InputSimCuentaActivity">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/btnHome"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:contentDescription="Inicio / Home"
+                android:focusable="true"
+                android:src="@drawable/ic_home"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txvUsuarioActivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Usuario: Activo"
+                android:textColor="#C5CBD3"
+                android:textSize="14sp"
+                android:textStyle="bold|italic"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvTituloInputSimCuenta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Datos de Simulación y Cuenta"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@+id/btnHome"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- SIMULACIÓN -->
+            <TextView
+                android:id="@+id/txvSimulacion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Simulación"
+                android:textColor="#C5CBD3"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnHome" />
+
+            <Spinner
+                android:id="@+id/spnSeleccioSim"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_spinner_border"
+                android:minHeight="40dp"
+                app:layout_constraintEnd_toStartOf="@+id/btnNuevaSim"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txvSimulacion" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNuevaSim"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="0dp"
+                android:text="+"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_green"
+                app:layout_constraintBottom_toBottomOf="@+id/spnSeleccioSim"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toTopOf="@+id/spnSeleccioSim"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guidelineCenter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+            <!-- CUENTA -->
+            <TextView
+                android:id="@+id/txvCuenta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="12dp"
+                android:text="Cuenta"
+                android:textColor="#C5CBD3"
+                android:textSize="13sp"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toBottomOf="@+id/btnHome" />
+
+            <Spinner
+                android:id="@+id/spnSeleccionCuenta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_spinner_border"
+                android:minHeight="40dp"
+                app:layout_constraintEnd_toStartOf="@+id/btnNuevaCuenta"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toBottomOf="@+id/txvCuenta" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNuevaCuenta"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="0dp"
+                android:text="+"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_green"
+                app:layout_constraintBottom_toBottomOf="@+id/spnSeleccionCuenta"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/spnSeleccionCuenta"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+            <!-- MONTO -->
+            <TextView
+                android:id="@+id/txvValor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Total en la Cuenta"
+                android:textColor="#C5CBD3"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/spnSeleccioSim" />
+
+            <EditText
+                android:id="@+id/txtValorCuenta"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_spinner_border"
+                android:hint="Monto Cuenta selección"
+                android:inputType="number"
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/white"
+                android:textColorHint="#9AA2B0"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toStartOf="@+id/btnGrabaSim"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txvValor" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGrabaSim"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Grabar"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_green"
+                app:cornerRadius="6dp"
+                app:layout_constraintBottom_toBottomOf="@+id/txtValorCuenta"
+                app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toTopOf="@+id/txtValorCuenta" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOkCuenta"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="2dp"
+                android:text="OK"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_green"
+                app:cornerRadius="6dp"
+                app:layout_constraintBottom_toBottomOf="@+id/txtValorCuenta"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/guidelineCenter"
+                app:layout_constraintTop_toTopOf="@+id/txtValorCuenta" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="Aqui seleccionaremos la simulacion o crearemos una nueva simulacion, seleccionando la cuenta en la que simularemos que presentara el moto disponible de esa cuenta...al hacer ckick salta a la vista para elejir los items de gastos"
+                android:textColor="#8F98A8"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtValorCuenta" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

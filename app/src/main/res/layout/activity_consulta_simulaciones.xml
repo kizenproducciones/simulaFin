@@ -9,8 +9,8 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:padding="24dp"
-        app:layout_constraintWidth_max="420dp"
+        android:padding="12dp"
+        app:layout_constraintWidth_max="480dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -33,6 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Usuario: Activo"
+            android:textColor="#C5CBD3"
             android:textSize="14sp"
             android:textStyle="bold|italic"
             app:layout_constraintEnd_toEndOf="parent"
@@ -42,20 +43,22 @@
             android:id="@+id/tvTituloConsultaSimulaciones"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="6dp"
             android:text="Consulta de Simulaciones"
-            android:textSize="24sp"
+            android:textColor="@color/white"
+            android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/btnHome" />
 
         <TextView
             android:id="@+id/tvEtiquetaSim"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="6dp"
             android:text="Seleccione Simulación:"
-            android:textSize="16sp"
+            android:textColor="#C5CBD3"
+            android:textSize="13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvTituloConsultaSimulaciones" />
 
@@ -65,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:background="@drawable/bg_spinner_border"
-            android:minHeight="48dp"
+            android:minHeight="40dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaSim" />
@@ -74,20 +77,25 @@
             android:id="@+id/tvEtiquetaValorSim"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="6dp"
             android:text="Monto / Valor de Simulación:"
-            android:textSize="16sp"
+            android:textColor="#C5CBD3"
+            android:textSize="13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/spnSeleccionSim" />
 
         <EditText
             android:id="@+id/txtValorSim"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_marginTop="2dp"
-            android:ems="10"
+            android:background="@drawable/bg_spinner_border"
             android:hint="Monto de la simulación"
             android:inputType="number"
+            android:paddingHorizontal="10dp"
+            android:textColor="@color/white"
+            android:textColorHint="#9AA2B0"
+            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaValorSim" />
@@ -96,213 +104,225 @@
             android:id="@+id/tblResultadosSimulacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_spinner_border"
-            android:padding="8dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card_dark"
+            android:padding="6dp"
             android:stretchColumns="1"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/txtValorSim">
 
-            <TableRow android:padding="3dp">
-
+            <TableRow android:padding="2dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Campo"
                     android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
-
                 <TextView
                     android:text="Resultado (Tabla Simulaciones)"
                     android:textColor="@color/white"
-                    android:textSize="12sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Simulación:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValNombre"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Cuenta:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValCuenta"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Fecha/Hora:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValFecha"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Disponible:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValDisponible"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Egresos:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValEgresos"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Meses:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValMeses"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
 
-            <TableRow android:padding="2dp">
-
+            <TableRow android:padding="1dp">
                 <TextView
                     android:paddingEnd="6dp"
                     android:text="Excedente:"
-                    android:textColor="@color/white"
-                    android:textSize="12sp" />
-
+                    android:textColor="#C5CBD3"
+                    android:textSize="11sp" />
                 <TextView
                     android:id="@+id/tblValExcedente"
                     android:text="---"
                     android:textColor="@color/white"
-                    android:textSize="12sp" />
+                    android:textSize="11sp" />
             </TableRow>
         </TableLayout>
 
         <ListView
             android:id="@+id/lsvDetallesSim"
-            android:layout_width="361dp"
-            android:layout_height="160dp"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="2dp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
             android:background="@drawable/bg_spinner_border"
-            android:divider="@android:color/darker_gray"
+            android:divider="#454F5E"
             android:dividerHeight="1dp"
-            app:layout_constraintBottom_toTopOf="@+id/btnExportaCSV"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false"
             app:layout_constraintTop_toBottomOf="@+id/tblResultadosSimulacion"
-            app:layout_constraintVertical_bias="0.043" />
-
-        <Button
-            android:id="@+id/btnExportarJson"
-            android:layout_width="161dp"
-            android:layout_height="54dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginBottom="2dp"
-            android:text="Exportar JSON"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/button_celeste"
-            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <Button
-            android:id="@+id/btnExportaCSV"
-            android:layout_width="150dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="40dp"
-            android:layout_marginBottom="2dp"
-            android:text="Exportar CSV"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/button_celeste"
-            app:layout_constraintBottom_toTopOf="@+id/btnExportarJson"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <Button
-            android:id="@+id/btnImprimir"
-            android:layout_width="108dp"
-            android:layout_height="47dp"
-            android:layout_marginEnd="48dp"
-            android:layout_marginBottom="2dp"
-            android:text="Imprimir"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/button_celeste"
-            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
+            app:layout_constraintBottom_toTopOf="@+id/layoutBotonesConsulta"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <Button
-            android:id="@+id/btnEnviar"
-            android:layout_width="108dp"
-            android:layout_height="49dp"
-            android:layout_marginStart="17dp"
-            android:layout_marginEnd="48dp"
-            android:layout_marginBottom="8dp"
-            android:text="Enviar"
-            android:textColor="@color/white"
-            app:backgroundTint="@color/button_celeste"
-            app:layout_constraintBottom_toTopOf="@+id/btnImprimir"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/btnExportaCSV" />
+        <LinearLayout
+            android:id="@+id/layoutBotonesConsulta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportaCSV"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:text="Exportar CSV"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/button_celeste"
+                    app:cornerRadius="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportarJson"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:text="Exportar JSON"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/button_celeste"
+                    app:cornerRadius="6dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnviar"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:text="Enviar"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/button_green"
+                    app:cornerRadius="6dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnImprimir"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:text="Imprimir"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/button_celeste"
+                    app:cornerRadius="6dp" />
+            </LinearLayout>
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txvPiePagina"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="4dp"
             android:gravity="center"
+            android:textSize="11sp"
+            android:textColor="#8F98A8"
+            android:layout_marginBottom="2dp"
             android:text="Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos."
-            android:textSize="14sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

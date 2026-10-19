@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="8dp"
+    android:layout_height="wrap_content"
+    android:padding="6dp"
     tools:context=".fragments.SimulacionOutputFragment">
 
     <!-- Título principal -->
@@ -12,10 +12,9 @@
         android:id="@+id/tvTituloOutput"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="1dp"
         android:text="Resultados de la Simulación"
-        android:textSize="16sp"
+        android:textColor="@color/white"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -25,10 +24,10 @@
         android:id="@+id/tvLabelTotalItems"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="2dp"
         android:layout_marginEnd="4dp"
         android:text="Total Mensual Items"
+        android:textColor="#C5CBD3"
         android:textSize="12sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@+id/tvLabelTotalMeses"
@@ -41,9 +40,9 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="4dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginEnd="5dp"
+        android:layout_marginTop="2dp"
         android:text="Total Meses"
+        android:textColor="#C5CBD3"
         android:textSize="12sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -54,12 +53,15 @@
     <EditText
         android:id="@+id/txtTotalItems"
         android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="1dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="2dp"
         android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_spinner_border"
         android:hint="0"
         android:inputType="number"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textColorHint="#9AA2B0"
         android:textSize="13sp"
         app:layout_constraintEnd_toStartOf="@+id/txtTotalMeses"
         app:layout_constraintHorizontal_weight="1"
@@ -69,12 +71,15 @@
     <EditText
         android:id="@+id/txtTotalMeses"
         android:layout_width="0dp"
-        android:layout_height="40dp"
+        android:layout_height="36dp"
         android:layout_marginStart="4dp"
         android:layout_marginTop="2dp"
-        android:layout_marginEnd="5dp"
+        android:background="@drawable/bg_spinner_border"
         android:hint="0"
         android:inputType="number"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textColorHint="#9AA2B0"
         android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_weight="1"
@@ -86,9 +91,9 @@
         android:id="@+id/tvLabelExcedente"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="1dp"
+        android:layout_marginTop="2dp"
         android:text="Excedente Resultante"
+        android:textColor="#C5CBD3"
         android:textSize="12sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -97,81 +102,88 @@
     <EditText
         android:id="@+id/txtExcedente"
         android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="1dp"
-        android:layout_marginEnd="5dp"
-        android:layout_marginBottom="1dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_spinner_border"
         android:hint="0"
         android:inputType="number"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textColorHint="#9AA2B0"
         android:textSize="13sp"
-        app:layout_constraintBottom_toTopOf="@+id/layoutBotones"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvLabelExcedente" />
 
-    <!-- Fila 3: Fila de Botones de Acción bien distribuida -->
+    <!-- Fila 3: Botones de Acción bien alineados -->
     <LinearLayout
         android:id="@+id/layoutBotones"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="5dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtExcedente">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuardaSim"
             android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_marginEnd="3dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="2dp"
             android:layout_weight="1"
             android:padding="0dp"
             android:text="Guardar"
             android:textColor="@color/white"
             android:textSize="11sp"
-            app:backgroundTint="@color/button_green" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/button_green"
+            app:cornerRadius="6dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLimpiar"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="38dp"
             android:layout_marginStart="2dp"
-            android:layout_marginEnd="3dp"
+            android:layout_marginEnd="2dp"
             android:layout_weight="1"
             android:padding="0dp"
             android:text="Limpiar"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             android:textSize="11sp"
-            app:backgroundTint="@color/white" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/button_celeste"
+            app:cornerRadius="6dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnImprime"
             android:layout_width="0dp"
-            android:layout_height="42dp"
+            android:layout_height="38dp"
             android:layout_marginStart="2dp"
-            android:layout_marginEnd="3dp"
+            android:layout_marginEnd="2dp"
             android:layout_weight="1"
             android:padding="0dp"
             android:text="Imprimir"
             android:textColor="@color/white"
             android:textSize="11sp"
-            app:backgroundTint="@color/button_celeste" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/button_celeste"
+            app:cornerRadius="6dp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnEliminaSim"
-            android:layout_width="95dp"
-            android:layout_height="match_parent"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
             android:layout_marginStart="2dp"
             android:layout_weight="1"
             android:padding="0dp"
             android:text="Eliminar"
             android:textColor="@color/white"
             android:textSize="11sp"
-            app:backgroundTint="@color/button_red" />
+            android:textStyle="bold"
+            app:backgroundTint="@color/button_red"
+            app:cornerRadius="6dp" />
 
     </LinearLayout>
 

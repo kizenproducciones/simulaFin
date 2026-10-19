@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_background">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        tools:context=".MainActivity">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txvUsuarioActivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Usuario: Activo"
+                android:textColor="#C5CBD3"
+                android:textSize="14sp"
+                android:textStyle="bold|italic"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvTituloMain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SimulaFin - Menú Principal"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSimulaciones"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="6dp"
+                android:text="Simulaciones"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_green"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/rounded_add_to_queue_24"
+                app:iconSize="20dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toStartOf="@+id/btnCuentas"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTituloMain" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCuentas"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="12dp"
+                android:text="Cuentas"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_celeste"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/baseline_table_view_24"
+                app:iconSize="20dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/btnSimulaciones"
+                app:layout_constraintTop_toBottomOf="@+id/tvTituloMain" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnItems"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="6dp"
+                android:text="Ítems de Egreso"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_celeste"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/baseline_shopping_cart_24"
+                app:iconSize="20dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toStartOf="@+id/btnRegistro"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnSimulaciones" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegistro"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:text="Registro"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_celeste"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/baseline_co_present_24"
+                app:iconSize="20dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/btnItems"
+                app:layout_constraintTop_toBottomOf="@+id/btnCuentas" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRespaldo"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:text="Respaldo de BD"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_celeste"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/baseline_system_update_24"
+                app:iconSize="20dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnItems" />
+
+            <TextView
+                android:id="@+id/txvPiePagina"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="Menú Principal: Seleccione una opción para gestionar Simulaciones, Cuentas, Ítems, Usuarios o Respaldos."
+                android:textColor="#8F98A8"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnRespaldo" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
