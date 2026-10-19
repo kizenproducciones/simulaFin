@@ -1,329 +1,59 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/dark_background">
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:padding="12dp"
-        app:layout_constraintWidth_max="480dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        tools:context=".ConsultaSimulacionesActivity">
-
-        <ImageView
-            android:id="@+id/btnHome"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:contentDescription="Inicio / Home"
-            android:src="@drawable/ic_home"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <TextView
-            android:id="@+id/txvUsuarioActivo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Usuario: Activo"
-            android:textColor="#C5CBD3"
-            android:textSize="14sp"
-            android:textStyle="bold|italic"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/tvTituloConsultaSimulaciones"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Consulta de Simulaciones"
-            android:textColor="@color/white"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnHome" />
-
-        <TextView
-            android:id="@+id/tvEtiquetaSim"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Seleccione Simulación:"
-            android:textColor="#C5CBD3"
-            android:textSize="13sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvTituloConsultaSimulaciones" />
-
-        <Spinner
-            android:id="@+id/spnSeleccionSim"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_spinner_border"
-            android:minHeight="40dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaSim" />
-
-        <TextView
-            android:id="@+id/tvEtiquetaValorSim"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Monto / Valor de Simulación:"
-            android:textColor="#C5CBD3"
-            android:textSize="13sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/spnSeleccionSim" />
-
-        <EditText
-            android:id="@+id/txtValorSim"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginTop="2dp"
-            android:background="@drawable/bg_spinner_border"
-            android:hint="Monto de la simulación"
-            android:inputType="number"
-            android:paddingHorizontal="10dp"
-            android:textColor="@color/white"
-            android:textColorHint="#9AA2B0"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaValorSim" />
-
-        <TableLayout
-            android:id="@+id/tblResultadosSimulacion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_card_dark"
-            android:padding="6dp"
-            android:stretchColumns="1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtValorSim">
-
-            <TableRow android:padding="2dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Campo"
-                    android:textColor="@color/white"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:text="Resultado (Tabla Simulaciones)"
-                    android:textColor="@color/white"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Simulación:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValNombre"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Cuenta:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValCuenta"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Fecha/Hora:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValFecha"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Disponible:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValDisponible"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Egresos:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValEgresos"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Meses:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValMeses"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-
-            <TableRow android:padding="1dp">
-                <TextView
-                    android:paddingEnd="6dp"
-                    android:text="Excedente:"
-                    android:textColor="#C5CBD3"
-                    android:textSize="11sp" />
-                <TextView
-                    android:id="@+id/tblValExcedente"
-                    android:text="---"
-                    android:textColor="@color/white"
-                    android:textSize="11sp" />
-            </TableRow>
-        </TableLayout>
-
-        <ListView
-            android:id="@+id/lsvDetallesSim"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_spinner_border"
-            android:divider="#454F5E"
-            android:dividerHeight="1dp"
-            android:scrollbars="vertical"
-            android:fadeScrollbars="false"
-            app:layout_constraintTop_toBottomOf="@+id/tblResultadosSimulacion"
-            app:layout_constraintBottom_toTopOf="@+id/layoutBotonesConsulta"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <LinearLayout
-            android:id="@+id/layoutBotonesConsulta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="4dp"
-            android:orientation="vertical"
-            app:layout_constraintBottom_toTopOf="@+id/txvPiePagina"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnExportaCSV"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:text="Exportar CSV"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/button_celeste"
-                    app:cornerRadius="6dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnExportarJson"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="3dp"
-                    android:layout_weight="1"
-                    android:text="Exportar JSON"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/button_celeste"
-                    app:cornerRadius="6dp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnEnviar"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="3dp"
-                    android:layout_weight="1"
-                    android:text="Enviar"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/button_green"
-                    app:cornerRadius="6dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnImprimir"
-                    android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="3dp"
-                    android:layout_weight="1"
-                    android:text="Imprimir"
-                    android:textColor="@color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/button_celeste"
-                    app:cornerRadius="6dp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/txvPiePagina"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textSize="11sp"
-            android:textColor="#8F98A8"
-            android:layout_marginBottom="2dp"
-            android:text="Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos."
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/dark_background" android:fitsSystemWindows="true">
+  <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintWidth_max="420dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:orientation="horizontal">
+      <ImageView android:id="@+id/btnHome" android:layout_width="36dp" android:layout_height="36dp" android:contentDescription="Inicio / Home" android:src="@drawable/ic_home" android:clickable="true" android:focusable="true" android:padding="6dp" android:background="@drawable/bg_card_rounded"/>
+      <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+      <TextView android:id="@+id/txvUsuarioActivo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Usuario: Activo" android:textSize="12sp" android:textStyle="normal" android:fontFamily="sans-serif" android:gravity="end" android:maxLines="2"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tvTituloConsultaSimulaciones" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Consulta de Simulaciones" android:textSize="18sp" android:textStyle="normal" android:fontFamily="sans-serif-medium"/>
+    <TextView android:id="@+id/tvEtiquetaSim" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Seleccione Simulación:" android:textSize="14sp" android:fontFamily="sans-serif"/>
+    <Spinner android:id="@+id/spnSeleccionSim" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="4dp" android:background="@drawable/bg_spinner_select" android:minHeight="0dp" android:paddingStart="14dp" android:paddingEnd="38dp" android:popupBackground="@color/dark_surface" android:theme="@style/ThemeOverlay.SimulaFin.Selection"/>
+    <TextView android:id="@+id/tvEtiquetaValorSim" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Monto / Valor de Simulación:" android:textSize="14sp" android:fontFamily="sans-serif"/>
+    <EditText android:id="@+id/txtValorSim" android:layout_width="match_parent" android:layout_height="36dp" android:layout_marginTop="4dp" android:ems="10" android:hint="Monto de la simulación" android:inputType="number" android:background="@drawable/bg_valor_rounded" android:paddingStart="14dp" android:paddingEnd="14dp" android:minHeight="0dp" android:fontFamily="sans-serif" android:textSize="13sp" android:paddingTop="0dp" android:paddingBottom="0dp"/>
+    <LinearLayout android:id="@+id/tblResultadosSimulacion" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="vertical" android:background="@drawable/bg_card_rounded" android:padding="6dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="4dp" android:layout_marginTop="2dp">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Campo" android:textColor="@color/white" android:textSize="12sp" android:textStyle="bold" android:fontFamily="sans-serif"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:text="Resultado" android:textColor="@color/white" android:textSize="12sp" android:textStyle="bold" android:fontFamily="sans-serif"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Simulación:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValNombre" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Cuenta:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValCuenta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Fecha/Hora:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValFecha" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Disponible:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValDisponible" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Egresos:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValEgresos" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Meses:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValMeses" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="80dp" android:layout_height="wrap_content" android:text="Excedente:" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif"/>
+        <TextView android:id="@+id/tblValExcedente" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="6dp" android:layout_marginEnd="2dp" android:minHeight="28dp" android:gravity="center_vertical" android:text="---" android:textColor="@color/white" android:textSize="12sp" android:fontFamily="sans-serif" android:background="@drawable/bg_valor_rounded" android:padding="4dp"/>
+      </LinearLayout>
+    </LinearLayout>
+    <ListView android:id="@+id/lsvDetallesSim" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="4dp" android:layout_marginBottom="0dp" android:background="@drawable/bg_card_rounded" android:divider="@android:color/darker_gray" android:dividerHeight="1dp" android:padding="4dp" android:clipToPadding="false" android:nestedScrollingEnabled="true" android:layout_weight="1"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp" android:gravity="center_vertical">
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnExportaCSV" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginStart="0dp" android:text="Exportar CSV" android:textColor="@color/white" app:backgroundTint="@color/button_celeste" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:minWidth="0dp" android:textSize="13sp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnEnviar" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginStart="6dp" android:layout_marginEnd="0dp" android:text="Enviar" android:textColor="@color/white" app:backgroundTint="@color/button_celeste" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:layout_weight="1" android:minWidth="0dp" android:textSize="13sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="4dp" android:gravity="center_vertical">
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnExportarJson" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginStart="0dp" android:text="Exportar JSON" android:textColor="@color/white" app:backgroundTint="@color/button_celeste" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:minWidth="0dp" android:textSize="13sp"/>
+      <com.google.android.material.button.MaterialButton android:id="@+id/btnImprimir" android:layout_width="0dp" android:layout_height="36dp" android:layout_marginEnd="0dp" android:text="Imprimir" android:textColor="@color/white" app:backgroundTint="@color/button_celeste" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp" android:minHeight="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:minWidth="0dp" android:textSize="13sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/txvPiePagina" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="0dp" android:gravity="center" android:text="Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos." android:textSize="10sp" android:fontFamily="sans-serif" android:layout_marginTop="4dp"/>
+  </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

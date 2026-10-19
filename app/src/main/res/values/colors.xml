@@ -2,15 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <!-- Fondo dark oscuro (gris pizarra, no negro puro) -->
-    <color name="dark_background">#1E222A</color>
-    <color name="dark_surface">#2A2F3A</color>
-    <color name="dark_surface_variant">#363C4A</color>
-
-    <!-- Escala de grises pura para todos los botones -->
-    <color name="button_green">#4B5262</color> <!-- Gris principal/destacado -->
-    <color name="button_green_pressed">#383E4C</color>
-    <color name="button_red">#3F4654</color> <!-- Gris medio para borrar/menos -->
-    <color name="button_red_pressed">#2E333E</color>
-    <color name="button_celeste">#363C4A</color> <!-- Gris sobrio para navegación/secundarios -->
+    <color name="dark_background">#292D32</color>
+    <color name="dark_surface">#373C42</color>
+    <color name="button_green">#41614B</color>
+    <color name="button_red">#954A4A</color>
+    <color name="button_celeste">#4A5662</color>
+    <color name="dark_surface_variant">#343A40</color>
 </resources>
