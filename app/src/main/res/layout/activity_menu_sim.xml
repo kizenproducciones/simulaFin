@@ -57,7 +57,7 @@
             android:id="@+id/btnPasoApaso"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:text="Simulación Paso a Paso"
             android:textColor="@color/white"
             android:textSize="16sp"
@@ -107,6 +107,24 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAnalisisSim"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="6dp"
+            android:text="Análisis"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/button_celeste"
+            app:cornerRadius="8dp"
+            app:icon="@drawable/outline_add_chart_24"
+            app:iconSize="24dp"
+            app:iconTint="@color/white"
+            app:layout_constraintTop_toBottomOf="@+id/btnConsultaSim"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
         <TextView
             android:id="@+id/txvPiePagina"
             android:layout_width="match_parent"
@@ -115,7 +133,7 @@
             android:textSize="13sp"
             android:textColor="#8F98A8"
             android:layout_marginBottom="4dp"
-            android:text="Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments o consultar simulaciones anteriores."
+            android:text="Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments, consultar simulaciones o análisis."
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />

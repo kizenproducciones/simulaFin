@@ -23,6 +23,7 @@ import com.simulafin.clases.Simulacion
 import com.simulafin.clases.DetalleSimulacion
 import com.simulafin.clases.SesionUsuario
 import com.simulafin.clases.presentaPie
+import com.simulafin.clases.toFormatoChile
 import java.io.File
 import java.io.FileOutputStream
 

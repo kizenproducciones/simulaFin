@@ -21,7 +21,7 @@ import java.io.FileOutputStream
 
 class RespaldoActivity : AppCompatActivity() {
 
-    // Launcher para seleccionar un archivo de base de datos a cargar (donde elija el usuario)
+    // Launcher para seleccionar y cargar un archivo de base de datos externo (.db)
     private val abrirArchivoLauncher = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
             val exito = cargaBdSim(uri.toString())
@@ -33,7 +33,7 @@ class RespaldoActivity : AppCompatActivity() {
         }
     }
 
-    // Launcher para crear/guardar un archivo de respaldo en la ubicación elegida por el usuario
+    // Launcher para guardar una copia de respaldo en una ubicación personalizada
     private val crearArchivoLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri: Uri? ->
         if (uri != null) {
             val exito = copiarBdAUri(uri)
@@ -45,11 +45,11 @@ class RespaldoActivity : AppCompatActivity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?)  {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_respaldo)
 
-        presentaPie("Gestor de Respaldo: Permite realizar copias de seguridad de la base de datos simulafin.db y recuperarlas.")
+        presentaPie("Gestor de Respaldo: Permite respaldar, recuperar o cargar bases de datos.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
         txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
@@ -70,12 +70,11 @@ class RespaldoActivity : AppCompatActivity() {
         // Botón Respaldar
         btnRespaldar.setOnClickListener {
             val opciones = arrayOf(
-                "Guardar en Descargas (por defecto)",
-                "Respaldar limpio (Vaciando BD primero)",
-                "Elegir ubicación..."
+                "Guardar en Descargas (simulafin_backup.db)",
+                "Elegir ubicación personalizada..."
             )
             AlertDialog.Builder(this)
-                .setTitle("Gestor de Respaldo")
+                .setTitle("Respaldar Base de Datos")
                 .setItems(opciones) { _, which ->
                     val dbHelper = BaseDatosHelper(this)
                     val cantUsuarios = dbHelper.obtenerCantidadUsuarios()
@@ -83,24 +82,12 @@ class RespaldoActivity : AppCompatActivity() {
                         0 -> {
                             val exito = respaldaBDSim("")
                             if (exito) {
-                                Toast.makeText(this, "Respaldo guardado. Usuarios en BD: $cantUsuarios", Toast.LENGTH_LONG).show()
+                                Toast.makeText(this, "Respaldo guardado en Descargas con éxito (Usuarios en BD: $cantUsuarios)", Toast.LENGTH_LONG).show()
                             } else {
                                 Toast.makeText(this, "Error al crear el respaldo", Toast.LENGTH_SHORT).show()
                             }
                         }
                         1 -> {
-                            mostrarDialogPasswordAdmin {
-                                dbHelper.vaciarTodaLaBaseDatos()
-                                val cantUsuariosDespues = dbHelper.obtenerCantidadUsuarios()
-                                val exito = respaldaBDSim("")
-                                if (exito) {
-                                    Toast.makeText(this, "BD vaciada. Usuarios en BD: $cantUsuariosDespues", Toast.LENGTH_LONG).show()
-                                } else {
-                                    Toast.makeText(this, "Error al guardar el respaldo limpio", Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                        }
-                        2 -> {
                             crearArchivoLauncher.launch("simulafin_backup.db")
                         }
                     }
@@ -109,25 +96,15 @@ class RespaldoActivity : AppCompatActivity() {
                 .show()
         }
 
-        // Botón Vaciar Base de Datos
-        btnVaciaBaseDatos.setOnClickListener {
-            mostrarDialogPasswordAdmin {
-                val dbHelper = BaseDatosHelper(this)
-                dbHelper.vaciarTodaLaBaseDatos()
-                val cantUsuariosDespues = dbHelper.obtenerCantidadUsuarios()
-                Toast.makeText(this, "Base de datos vaciada con éxito. Usuario activo '${SesionUsuario.usuarioActivo}' conservado como administrador (Total usuarios: $cantUsuariosDespues)", Toast.LENGTH_LONG).show()
-            }
-        }
-
-        // Botón Cargar / Recuperar
+        // Botón Recuperar / Cargar Base de Datos
         btnRecuperar.setOnClickListener {
             val opciones = arrayOf(
-                "Cargar desde Descargas (por defecto)",
-                "Generar y Cargar baseDatosTest1.db (Casos de Prueba)",
-                "Elegir archivo..."
+                "Cargar desde Descargas (simulafin_backup.db)",
+                "Generar y Cargar baseParaAnalisis.db (Análisis Sercotec)",
+                "Elegir archivo para importar..."
             )
             AlertDialog.Builder(this)
-                .setTitle("Cargar / Recuperar Base de Datos")
+                .setTitle("Recuperar / Cargar Base de Datos")
                 .setItems(opciones) { _, which ->
                     val dbHelper = BaseDatosHelper(this)
                     when (which) {
@@ -148,11 +125,11 @@ class RespaldoActivity : AppCompatActivity() {
                             }
                         }
                         1 -> {
-                            val exito = dbHelper.generaBaseDatosTest1()
+                            val exito = dbHelper.generaBaseDatosParaAnalisis()
                             if (exito) {
-                                Toast.makeText(this, "Base de datos 'baseDatosTest1.db' generada y cargada con éxito con los 5 casos de prueba", Toast.LENGTH_LONG).show()
+                                Toast.makeText(this, "Base de datos 'baseParaAnalisis.db' generada y cargada con éxito", Toast.LENGTH_LONG).show()
                             } else {
-                                Toast.makeText(this, "Error al generar baseDatosTest1.db", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this, "Error al generar baseParaAnalisis.db", Toast.LENGTH_SHORT).show()
                             }
                         }
                         2 -> {
@@ -163,13 +140,25 @@ class RespaldoActivity : AppCompatActivity() {
                 .setNegativeButton("Cancelar", null)
                 .show()
         }
+
+        // Botón Vaciar Base de Datos
+        btnVaciaBaseDatos.setOnClickListener {
+            mostrarDialogPasswordAdmin {
+                val dbHelper = BaseDatosHelper(this)
+                dbHelper.vaciarTodaLaBaseDatos()
+                Toast.makeText(
+                    this,
+                    "Base de datos vaciada completamente (0 usuarios). El primer usuario que se registre será el Administrador.",
+                    Toast.LENGTH_LONG
+                ).show()
+
+                // Cerrar la aplicación para forzar un nuevo inicio desde cero
+                finishAffinity()
+            }
+        }
     }
 
-    /**
-     * Función respaldaBDSim: Copia la base de datos simulafin.db hacia la rutaFin especificada.
-     * Si rutaFin está vacía, guarda por defecto en la carpeta de Descargas (Downloads).
-     */
-    fun respaldaBDSim(rutaFin: String): Boolean {
+    private fun respaldaBDSim(rutaFin: String): Boolean {
         return try {
             val dbFile = getDatabasePath(BaseDatosHelper.DATABASE_NAME)
             if (!dbFile.exists()) {
@@ -194,11 +183,7 @@ class RespaldoActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Función cargaBdSim: Restaura/Carga la base de datos simulafin.db desde la rutaOrigen especificada.
-     * Soporta rutas de archivos locales o URIs (content://).
-     */
-    fun cargaBdSim(rutaOrigen: String): Boolean {
+    private fun cargaBdSim(rutaOrigen: String): Boolean {
         return try {
             val dbDestino = getDatabasePath(BaseDatosHelper.DATABASE_NAME)
             dbDestino.parentFile?.mkdirs()
@@ -222,9 +207,6 @@ class RespaldoActivity : AppCompatActivity() {
         }
     }
 
-    /**
-     * Copia la base de datos actual simulafin.db directamente a una URI de archivo elegida por el usuario.
-     */
     private fun copiarBdAUri(uriDestino: Uri): Boolean {
         return try {
             val dbFile = getDatabasePath(BaseDatosHelper.DATABASE_NAME)

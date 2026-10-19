@@ -95,6 +95,7 @@
                 android:layout_width="0dp"
                 android:layout_height="46dp"
                 android:layout_marginTop="6dp"
+                android:layout_marginEnd="6dp"
                 android:text="Consulta Simulaciones"
                 android:textColor="@color/white"
                 android:textSize="14sp"
@@ -104,9 +105,28 @@
                 app:icon="@drawable/baseline_data_exploration_24"
                 app:iconSize="22dp"
                 app:iconTint="@color/white"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/btnAnalisisSim"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/btnPasoApaso" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAnalisisSim"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:text="Análisis"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/button_celeste"
+                app:cornerRadius="6dp"
+                app:icon="@drawable/outline_add_chart_24"
+                app:iconSize="22dp"
+                app:iconTint="@color/white"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/btnConsultaSim"
+                app:layout_constraintTop_toBottomOf="@+id/btnSintesis" />
 
             <TextView
                 android:id="@+id/txvPiePagina"
@@ -114,7 +134,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments o consultar simulaciones anteriores."
+                android:text="Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments, consultar simulaciones o análisis."
                 android:textColor="#8F98A8"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"

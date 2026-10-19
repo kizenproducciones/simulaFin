@@ -5,15 +5,14 @@
 
     <application
         android:allowBackup="true"
-        android:requestLegacyExternalStorage="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SimulaFin">
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -31,58 +30,50 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".MainActivity"
             android:exported="false" />
-
         <activity
             android:name=".MenuSimActivity"
             android:exported="false" />
-
         <activity
             android:name=".RegistroActivity"
             android:exported="false" />
-
         <activity
             android:name=".registroUsuarioNuevo"
             android:exported="false" />
-
         <activity
             android:name=".CuentasActivity"
             android:exported="false" />
-
         <activity
             android:name=".ItemsActivity"
             android:exported="false" />
-
         <activity
             android:name=".SimulacionActivity"
             android:exported="false" />
-
         <activity
             android:name=".InputSimCuentaActivity"
             android:exported="false" />
-
         <activity
             android:name=".InputSimItemsActivity"
             android:exported="false" />
-
         <activity
             android:name=".OutSimResumenActivity"
             android:exported="false" />
-
         <activity
             android:name=".ConsultaSimulacionesActivity"
             android:exported="false" />
-
         <activity
             android:name=".RespaldoActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".AnalisisSimActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

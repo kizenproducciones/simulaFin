@@ -57,7 +57,7 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_marginTop="20dp"
-            android:text="Respaldar"
+            android:text="Respaldar Base de Datos"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -75,9 +75,9 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_marginTop="6dp"
-            android:text="Recuperar"
+            android:text="Recuperar / Cargar Base de Datos"
             android:textColor="@color/white"
-            android:textSize="16sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             app:backgroundTint="@color/button_celeste"
             app:cornerRadius="8dp"
@@ -117,7 +117,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:text="Gestor de Respaldo: Permite realizar copias de seguridad de la base de datos simulafin.db y recuperarlas." />
+            android:text="Gestor de Respaldo: Permite respaldar, recuperar o cargar bases de datos de prueba o externas." />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

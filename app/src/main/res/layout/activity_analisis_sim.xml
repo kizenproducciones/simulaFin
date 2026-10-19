@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- CABECERA Y USUARIO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <ImageView
+                android:id="@+id/btnHome"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_home"
+                android:contentDescription="Home"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp" />
+
+            <TextView
+                android:id="@+id/txvUsuarioActivo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Usuario Activo: ---"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Análisis Comparativo (No Editable)"
+            android:textColor="#00E676"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ========================================== -->
+        <!-- PANEL 1: SIMULACIÓN 1                      -->
+        <!-- ========================================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_rounded"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entradas de la Simulación"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <!-- ComboBox / Spinner para elegir simulación 1 -->
+            <Spinner
+                android:id="@+id/spnSim1"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_spinner_border"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Cuadro de texto no editable para cuenta -->
+            <TextView
+                android:id="@+id/txtCuenta1"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="c1"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Cuadro de texto no editable para valor de cuenta -->
+            <TextView
+                android:id="@+id/txtValorCta1"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="11111111"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ítems de egreso:"
+                android:textColor="#00E676"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/txvDetalles1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="i01 - $1111\ni1 - $111"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resumen y Resultado"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Mensual Items"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalItems1"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="1222"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Meses"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalMeses1"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="9092"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excedente Resultante"
+                android:textColor="#9E9E9E"
+                android:textSize="10sp" />
+            <TextView
+                android:id="@+id/txtExcedente1"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:text="687"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="6dp" />
+        </LinearLayout>
+
+        <!-- ========================================== -->
+        <!-- PANEL 2: SIMULACIÓN 2                      -->
+        <!-- ========================================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_rounded"
+            android:padding="12dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entradas de la Simulación"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <Spinner
+                android:id="@+id/spnSim2"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_spinner_border"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/txtCuenta2"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="c1"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/txtValorCta2"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="11111111"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ítems de egreso:"
+                android:textColor="#00E676"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/txvDetalles2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="i01 - $1111\ni1 - $111"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resumen y Resultado"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Mensual Items"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalItems2"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="1222"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Meses"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalMeses2"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="9092"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excedente Resultante"
+                android:textColor="#9E9E9E"
+                android:textSize="10sp" />
+            <TextView
+                android:id="@+id/txtExcedente2"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:text="687"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="6dp" />
+        </LinearLayout>
+
+        <!-- ========================================== -->
+        <!-- PANEL 3: SIMULACIÓN 3                      -->
+        <!-- ========================================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_rounded"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entradas de la Simulación"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <Spinner
+                android:id="@+id/spnSim3"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_spinner_border"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/txtCuenta3"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="c1"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/txtValorCta3"
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:text="11111111"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ítems de egreso:"
+                android:textColor="#00E676"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/txvDetalles3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="i01 - $1111\ni1 - $111"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resumen y Resultado"
+                android:textColor="#B0BEC5"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Mensual Items"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalItems3"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="1222"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="4dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Total Meses"
+                        android:textColor="#9E9E9E"
+                        android:textSize="10sp" />
+                    <TextView
+                        android:id="@+id/txtTotalMeses3"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:text="9092"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_valor_rounded"
+                        android:paddingStart="6dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Excedente Resultante"
+                android:textColor="#9E9E9E"
+                android:textSize="10sp" />
+            <TextView
+                android:id="@+id/txtExcedente3"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:text="687"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_valor_rounded"
+                android:paddingStart="6dp" />
+        </LinearLayout>
+
+        <!-- BOTONES INFERIORES -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <Button
+                android:id="@+id/btnImprimirAnalisis"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Imprimir"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnExportarCsvAnalisis"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Exportar CSV"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

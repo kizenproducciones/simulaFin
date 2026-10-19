@@ -15,7 +15,7 @@ class MenuSimActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_menu_sim)
 
-        presentaPie("Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments o consultar simulaciones anteriores.")
+        presentaPie("Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments, consultar simulaciones o análisis.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
         txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
@@ -32,6 +32,7 @@ class MenuSimActivity : AppCompatActivity() {
         val btnPasoApaso = findViewById<Button>(R.id.btnPasoApaso)
         val btnSintesis = findViewById<Button>(R.id.btnSintesis)
         val btnConsultaSim = findViewById<Button>(R.id.btnConsultaSim)
+        val btnAnalisisSim = findViewById<Button>(R.id.btnAnalisisSim)
 
         btnPasoApaso?.setOnClickListener {
             val intent = Intent(this, InputSimCuentaActivity::class.java)
@@ -45,6 +46,11 @@ class MenuSimActivity : AppCompatActivity() {
 
         btnConsultaSim?.setOnClickListener {
             val intent = Intent(this, ConsultaSimulacionesActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnAnalisisSim?.setOnClickListener {
+            val intent = Intent(this, AnalisisSimActivity::class.java)
             startActivity(intent)
         }
 

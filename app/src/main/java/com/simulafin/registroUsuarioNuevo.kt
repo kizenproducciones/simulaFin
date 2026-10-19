@@ -57,12 +57,18 @@ class registroUsuarioNuevo : AppCompatActivity() {
             }
 
             // Guardar el nuevo usuario en la tabla Usuario de la base de datos
-            val guardadoExitoso = dbHelper.registrarUsuario(nombre, clave) //aki es donde graba
-            //ACYIVA USUARIO EN APP msge Toast
+            val esPrimerUsuario = dbHelper.obtenerCantidadUsuarios() == 0
+            val guardadoExitoso = dbHelper.registrarUsuario(nombre, clave)
+            
             if (guardadoExitoso) {
                 // Registrar y activar el nuevo usuario en la sesión local
                 SesionUsuario.usuarioActivo = nombre
-                Toast.makeText(this, "Usuario '$nombre' registrado con éxito en la base de datos", Toast.LENGTH_SHORT).show()
+                val msge = if (esPrimerUsuario) {
+                    "Usuario '$nombre' registrado con éxito como Administrador en la base de datos"
+                } else {
+                    "Usuario '$nombre' registrado con éxito en la base de datos"
+                }
+                Toast.makeText(this, msge, Toast.LENGTH_LONG).show()
 
                 // Navegar al menú principal con el nuevo usuario activo
                 val intentMain = Intent(this, MainActivity::class.java)
