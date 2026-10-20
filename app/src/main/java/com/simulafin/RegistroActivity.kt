@@ -10,6 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.simulafin.clases.BaseDatosHelper
+import com.simulafin.clases.HashUtils
 import com.simulafin.clases.SesionUsuario
 import com.simulafin.clases.presentaClave
 import com.simulafin.clases.presentaPie
@@ -70,8 +71,11 @@ class RegistroActivity : AppCompatActivity() {
             if (!exito) {
                 if (dbHelper.existeUsuario(nombre)) {
                     val db = dbHelper.writableDatabase
+                    val salt = HashUtils.generarSalt()
+                    val claveHashed = HashUtils.hashPassword(clave, salt)
                     val values = ContentValues().apply {
-                        put("claveUsuario", clave)
+                        put("claveUsuario", claveHashed)
+                        put("saltUsuario", salt)
                     }
                     db.update("Usuarios", values, "nombreUsuario = ?", arrayOf(nombre))
                     db.close()

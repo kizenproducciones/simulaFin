@@ -2,11 +2,15 @@
 package com.simulafin.clases
 
 import android.content.ContentValues
+import android.content.ContentUris
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import android.os.Build
 import android.os.Environment
+import android.provider.MediaStore
 import java.io.File
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -212,19 +216,19 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
 
         val db = this.writableDatabase
         try {
-            try { db.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { }
-
             val cursor = db.rawQuery("SELECT COUNT(*) FROM Usuarios", null)
             val count = if (cursor.moveToFirst()) cursor.getInt(0) else 0
             cursor.close()
 
+            // Si la base de datos está vacía (count == 0), el primer usuario registrado es el Administrador (esAdmin = 1)
+            // Para los siguientes usuarios registrados, esAdmin = 0
             val esAdminVal = if (count == 0) 1 else 0
             val salt = HashUtils.generarSalt()
             val claveHashed = HashUtils.hashPassword(clave, salt)
             val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
 
             val values = ContentValues().apply {
-                put("nombreUsuario", nombre)
+                put("nombreUsuario", nombre.trim())
                 put("claveUsuario", claveHashed)
                 put("saltUsuario", salt)
                 put("fechaHoraUsuario", fechaHoraActual)
@@ -244,9 +248,10 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         val db = this.readableDatabase
         var esValido = false
         try {
-            try { db.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { }
-
-            val cursor = db.query("Usuarios", null, "nombreUsuario = ?", arrayOf(nombre), null, null, null)
+            val cursor = db.rawQuery(
+                "SELECT claveUsuario, saltUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)",
+                arrayOf(nombre.trim())
+            )
             if (cursor.moveToFirst()) {
                 val idxHash = cursor.getColumnIndex("claveUsuario")
                 val idxSalt = cursor.getColumnIndex("saltUsuario")
@@ -272,12 +277,21 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
     }
 
     fun verificarPasswordAdmin(password: String): Boolean {
-        val db = this.readableDatabase
-        var esValido = false
-        try {
-            try { db.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { }
+        if (password.isBlank()) return false
 
-            val cursor = db.query("Usuarios", null, "esAdmin = 1", null, null, null, null)
+        // 1. Validar contra el usuario activo en la sesión actual
+        val uActivo = SesionUsuario.usuarioActivo
+        if (uActivo.isNotBlank() && uActivo != "Usuario Activo") {
+            if (validarUsuario(uActivo, password)) {
+                return true
+            }
+        }
+
+        // 2. Validar contra cualquier usuario Administrador en la base de datos
+        var esValido = false
+        val db = this.readableDatabase
+        try {
+            val cursor = db.rawQuery("SELECT claveUsuario, saltUsuario FROM Usuarios WHERE esAdmin = 1 OR esAdmin = '1'", null)
             while (cursor.moveToNext()) {
                 val idxHash = cursor.getColumnIndex("claveUsuario")
                 val idxSalt = cursor.getColumnIndex("saltUsuario")
@@ -300,27 +314,52 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         } finally {
             try { db.close() } catch (e: Exception) { e.printStackTrace() }
         }
+
+        if (esValido) return true
+
+        // 3. Si no es el admin explícito, verificar si la contraseña pertenece a algún usuario registrado en la tabla
+        try {
+            val db2 = this.readableDatabase
+            val cursor2 = db2.rawQuery("SELECT nombreUsuario FROM Usuarios", null)
+            while (cursor2.moveToNext()) {
+                val idx = cursor2.getColumnIndex("nombreUsuario")
+                if (idx >= 0) {
+                    val uNom = cursor2.getString(idx) ?: ""
+                    if (uNom.isNotBlank() && validarUsuario(uNom, password)) {
+                        esValido = true
+                        break
+                    }
+                }
+            }
+            cursor2.close()
+            db2.close()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
         return esValido
     }
 
     fun actualizarUsuario(nombreAnterior: String, nombreNuevo: String, claveNueva: String): Boolean {
         val db = this.writableDatabase
-        try { db.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { }
         val salt = HashUtils.generarSalt()
         val claveHashed = HashUtils.hashPassword(claveNueva, salt)
         val values = ContentValues().apply {
-            put("nombreUsuario", nombreNuevo)
+            put("nombreUsuario", nombreNuevo.trim())
             put("claveUsuario", claveHashed)
             put("saltUsuario", salt)
         }
-        val filas = db.update("Usuarios", values, "nombreUsuario = ?", arrayOf(nombreAnterior))
+        var filas = db.update("Usuarios", values, "LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreAnterior.trim()))
+        if (filas == 0 && nombreNuevo.isNotBlank()) {
+            filas = db.update("Usuarios", values, "LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreNuevo.trim()))
+        }
         db.close()
         return filas > 0
     }
 
     fun existeUsuario(nombre: String): Boolean {
         val db = this.readableDatabase
-        val cursor = db.query("Usuarios", arrayOf("idUsuario"), "nombreUsuario = ?", arrayOf(nombre), null, null, null)
+        val cursor = db.rawQuery("SELECT idUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombre.trim()))
         val existe = cursor.moveToFirst()
         cursor.close()
         db.close()
@@ -329,7 +368,7 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
 
     fun obtenerIdUsuarioActivo(nombreUsuario: String): Int {
         val db = this.readableDatabase
-        val cursor = db.query("Usuarios", arrayOf("idUsuario"), "nombreUsuario = ?", arrayOf(nombreUsuario), null, null, null)
+        val cursor = db.rawQuery("SELECT idUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreUsuario.trim()))
         val id = if (cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow("idUsuario")) else 1
         cursor.close()
         db.close()
@@ -340,7 +379,7 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         if (nombreActual.isNotBlank() && nombreActual != "Usuario Activo") {
             return nombreActual
         }
-        var nombreEncontrado = "admin"
+        var nombreEncontrado = ""
         try {
             val db = this.readableDatabase
             val cursor = db.query("Usuarios", arrayOf("nombreUsuario"), null, null, null, null, "idUsuario ASC", "1")
@@ -357,7 +396,9 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         } catch (e: Exception) {
             e.printStackTrace()
         }
-        SesionUsuario.usuarioActivo = nombreEncontrado
+        if (nombreEncontrado.isNotBlank()) {
+            SesionUsuario.usuarioActivo = nombreEncontrado
+        }
         return nombreEncontrado
     }
 
@@ -810,8 +851,39 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
      */
     fun generaBaseDatosParaAnalisis(): Boolean {
         return try {
+            // Leer y respaldar los usuarios existentes de la BD activa para conservarlos intactos
+            val usuariosExistentes = mutableListOf<ContentValues>()
+            try {
+                val dbActiva = this.readableDatabase
+                val cursor = dbActiva.query("Usuarios", null, null, null, null, null, null)
+                while (cursor.moveToNext()) {
+                    val idxNom = cursor.getColumnIndex("nombreUsuario")
+                    val idxHash = cursor.getColumnIndex("claveUsuario")
+                    val idxSalt = cursor.getColumnIndex("saltUsuario")
+                    val idxFecha = cursor.getColumnIndex("fechaHoraUsuario")
+                    val idxAdmin = cursor.getColumnIndex("esAdmin")
+                    val idxTema = cursor.getColumnIndex("preferenciaTema")
+
+                    val cv = ContentValues().apply {
+                        if (idxNom >= 0) put("nombreUsuario", cursor.getString(idxNom))
+                        if (idxHash >= 0) put("claveUsuario", cursor.getString(idxHash))
+                        if (idxSalt >= 0) put("saltUsuario", cursor.getString(idxSalt))
+                        if (idxFecha >= 0) put("fechaHoraUsuario", cursor.getString(idxFecha))
+                        if (idxAdmin >= 0) put("esAdmin", cursor.getInt(idxAdmin))
+                        if (idxTema >= 0) put("preferenciaTema", cursor.getString(idxTema))
+                    }
+                    usuariosExistentes.add(cv)
+                }
+                cursor.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+
             val dbFile = context.getDatabasePath("baseParaAnalisis.db")
             dbFile.parentFile?.mkdirs()
+            if (dbFile.exists()) {
+                dbFile.delete()
+            }
 
             val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
             CreacionBaseDatosSimula(db)
@@ -819,16 +891,24 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             val idUsuario = 1
             val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
 
-            val saltTest = HashUtils.generarSalt()
-            val claveTestHashed = HashUtils.hashPassword("admin123", saltTest)
-            val cvUser = ContentValues().apply {
-                put("nombreUsuario", "admin")
-                put("claveUsuario", claveTestHashed)
-                put("saltUsuario", saltTest)
-                put("fechaHoraUsuario", fechaHoraActual)
-                put("esAdmin", 1)
+            // Preservar usuarios existentes intactos con sus contraseñas reales
+            if (usuariosExistentes.isNotEmpty()) {
+                for (cv in usuariosExistentes) {
+                    db.insertWithOnConflict("Usuarios", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+                }
+            } else {
+                val nombreUser = SesionUsuario.usuarioActivo.ifBlank { "Usuario" }
+                val saltTest = HashUtils.generarSalt()
+                val claveTestHashed = HashUtils.hashPassword("1234", saltTest)
+                val cvUser = ContentValues().apply {
+                    put("nombreUsuario", nombreUser)
+                    put("claveUsuario", claveTestHashed)
+                    put("saltUsuario", saltTest)
+                    put("fechaHoraUsuario", fechaHoraActual)
+                    put("esAdmin", 1)
+                }
+                db.insertWithOnConflict("Usuarios", null, cvUser, SQLiteDatabase.CONFLICT_IGNORE)
             }
-            db.insertWithOnConflict("Usuarios", null, cvUser, SQLiteDatabase.CONFLICT_IGNORE)
 
             // Cuenta Base Sercotec: $10.222.333
             val montoCuenta = 10222333
@@ -874,17 +954,24 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
 
             db.close()
 
-            // Copiar a simulafin.db activa para uso inmediato en la app
+            // Cerrar conexiones abiertas a simulafin.db y eliminarla limpiamente antes de reemplazarla
+            try {
+                this.close()
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+            context.deleteDatabase(DATABASE_NAME)
+
+            // Copiar baseParaAnalisis.db a la base de datos activa simulafin.db
             val dbActiva = context.getDatabasePath(DATABASE_NAME)
+            dbActiva.parentFile?.mkdirs()
             dbFile.copyTo(dbActiva, overwrite = true)
 
-            // Exportar copia a Descargas (Downloads)
-            val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
-                ?: context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
-            if (downloadsDir != null) {
-                downloadsDir.mkdirs()
-                val copiaDescargas = File(downloadsDir, "baseParaAnalisis.db")
-                dbFile.copyTo(copiaDescargas, overwrite = true)
+            // Exportar copia a la carpeta Descargas
+            try {
+                copiarArchivoADescargas(dbFile, "baseParaAnalisis.db")
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
 
             true
@@ -892,6 +979,51 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             e.printStackTrace()
             false
         }
+    }
+
+    private fun copiarArchivoADescargas(origen: File, nombreArchivo: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val resolver = context.contentResolver
+            val downloadsUri = MediaStore.Downloads.EXTERNAL_CONTENT_URI
+            val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/"
+            val selection = "${MediaStore.MediaColumns.DISPLAY_NAME} = ? AND " +
+                "${MediaStore.MediaColumns.RELATIVE_PATH} = ?"
+            val uriExistente = resolver.query(
+                downloadsUri,
+                arrayOf(MediaStore.MediaColumns._ID),
+                selection,
+                arrayOf(nombreArchivo, relativePath),
+                null
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    ContentUris.withAppendedId(downloadsUri, cursor.getLong(0))
+                } else {
+                    null
+                }
+            }
+
+            val uriDestino = uriExistente ?: resolver.insert(
+                downloadsUri,
+                ContentValues().apply {
+                    put(MediaStore.MediaColumns.DISPLAY_NAME, nombreArchivo)
+                    put(MediaStore.MediaColumns.MIME_TYPE, "application/vnd.sqlite3")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
+                }
+            ) ?: throw IOException("No se pudo crear $nombreArchivo en Descargas")
+
+            resolver.openOutputStream(uriDestino, "wt")?.use { output ->
+                origen.inputStream().use { input -> input.copyTo(output) }
+            } ?: throw IOException("No se pudo abrir $nombreArchivo en Descargas")
+            return
+        }
+
+        val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            ?: context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
+            ?: throw IOException("No se encontró la carpeta Descargas")
+        if (!downloadsDir.exists() && !downloadsDir.mkdirs()) {
+            throw IOException("No se pudo crear la carpeta Descargas")
+        }
+        origen.copyTo(File(downloadsDir, nombreArchivo), overwrite = true)
     }
 
     private fun insertarSimulacionConItemsEnDb(

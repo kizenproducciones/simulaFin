@@ -25,6 +25,14 @@ class LoginActivity : AppCompatActivity() {
         val dbHelper = BaseDatosHelper(this)
         dbHelper.generaBaseDatos()
 
+        // Validar primera ejecución para asegurar la BD vacía al cargar por primera vez
+        val prefs = getSharedPreferences("SimulaFinPrefs", MODE_PRIVATE)
+        val esPrimeraEjecucion = prefs.getBoolean("es_primera_ejecucion", true)
+        if (esPrimeraEjecucion) {
+            dbHelper.vaciarTodaLaBaseDatos()
+            prefs.edit().putBoolean("es_primera_ejecucion", false).apply()
+        }
+
         //componentes valido activos
         val etUsuario = findViewById<EditText>(R.id.etUsuario)
         val etPassword = findViewById<EditText>(R.id.etPassword)

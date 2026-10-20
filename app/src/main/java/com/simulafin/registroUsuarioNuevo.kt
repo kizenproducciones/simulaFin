@@ -52,7 +52,16 @@ class registroUsuarioNuevo : AppCompatActivity() {
             }
 
             if (dbHelper.existeUsuario(nombre)) {
-                Toast.makeText(this, "El usuario '$nombre' ya existe en la base de datos", Toast.LENGTH_SHORT).show()
+                val exitoActualizar = dbHelper.actualizarUsuario(nombre, nombre, clave)
+                if (exitoActualizar) {
+                    SesionUsuario.usuarioActivo = nombre
+                    Toast.makeText(this, "Contraseña actualizada con éxito para '$nombre'", Toast.LENGTH_LONG).show()
+                    val intentMain = Intent(this, MainActivity::class.java)
+                    startActivity(intentMain)
+                    finish()
+                } else {
+                    Toast.makeText(this, "El usuario '$nombre' ya existe en la base de datos", Toast.LENGTH_SHORT).show()
+                }
                 return@setOnClickListener
             }
 

@@ -160,10 +160,12 @@ class RespaldoActivity : AppCompatActivity() {
 
     private fun respaldaBDSim(rutaFin: String): Boolean {
         return try {
+            val dbHelper = BaseDatosHelper(this)
+            dbHelper.close()
+
             val dbFile = getDatabasePath(BaseDatosHelper.DATABASE_NAME)
             if (!dbFile.exists()) {
-                val helper = BaseDatosHelper(this)
-                helper.writableDatabase.close()
+                dbHelper.writableDatabase.close()
             }
 
             val archivoDestino = if (rutaFin.isNotEmpty()) {
@@ -185,6 +187,10 @@ class RespaldoActivity : AppCompatActivity() {
 
     private fun cargaBdSim(rutaOrigen: String): Boolean {
         return try {
+            val dbHelper = BaseDatosHelper(this)
+            dbHelper.close()
+            deleteDatabase(BaseDatosHelper.DATABASE_NAME)
+
             val dbDestino = getDatabasePath(BaseDatosHelper.DATABASE_NAME)
             dbDestino.parentFile?.mkdirs()
 

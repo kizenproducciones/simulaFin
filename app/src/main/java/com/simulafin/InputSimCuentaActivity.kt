@@ -38,6 +38,7 @@ class InputSimCuentaActivity : AppCompatActivity() {
     private val listaCuentasBD = mutableListOf<Cuenta>()
 
     private lateinit var txtValorCuenta: EditText
+    private var isUpdatingCuentasProgrammatically: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -122,6 +123,8 @@ class InputSimCuentaActivity : AppCompatActivity() {
         // Listener para actualizar el monto en txtValorCuenta según la cuenta seleccionada desde la tabla Cuentas
         spnSeleccionCuenta.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                if (isUpdatingCuentasProgrammatically) return
+
                 if (position == 0) {
                     txtValorCuenta.setText("")
                 } else {
@@ -164,8 +167,10 @@ class InputSimCuentaActivity : AppCompatActivity() {
 
             val cuentaObj = listaCuentasBD.find { it.nombreCuenta == cuentaSeleccionada }
             if (cuentaObj != null) {
-                dbHelper.actualizarCuenta(cuentaObj.idCuenta, cuentaObj.nombreCuenta, nuevoValor.toIntOrNull() ?: 0)
-                cargarDatosDesdeBD()
+                val pos = spnSeleccionCuenta.selectedItemPosition
+                val montoNum = nuevoValor.toIntOrNull() ?: 0
+                dbHelper.actualizarCuenta(cuentaObj.idCuenta, cuentaObj.nombreCuenta, montoNum)
+                cargarDatosDesdeBD(preservarPosicion = pos, preservarMonto = nuevoValor)
             }
             Toast.makeText(this, "Valor guardado para $cuentaSeleccionada: $$nuevoValor", Toast.LENGTH_SHORT).show()
         }
@@ -175,7 +180,12 @@ class InputSimCuentaActivity : AppCompatActivity() {
         }
     }
 
-    private fun cargarDatosDesdeBD() {
+    private fun cargarDatosDesdeBD(preservarPosicion: Int = -1, preservarMonto: String? = null) {
+        val posCuentaPrev = if (preservarPosicion > 0) preservarPosicion else spnSeleccionCuenta.selectedItemPosition
+        val valorCuentaPrev = preservarMonto ?: txtValorCuenta.text.toString()
+
+        isUpdatingCuentasProgrammatically = true
+
         // Cargar Simulaciones exclusivamente desde la tabla Simulaciones de la base de datos (nombreSim)
         listaSimulacionesBD.clear()
         listaSimulaciones.clear()
@@ -210,6 +220,15 @@ class InputSimCuentaActivity : AppCompatActivity() {
             }
         }
         adapterCuenta.notifyDataSetChanged()
+
+        if (posCuentaPrev > 0 && posCuentaPrev < listaCuentas.size) {
+            spnSeleccionCuenta.setSelection(posCuentaPrev)
+        }
+        if (valorCuentaPrev.isNotEmpty()) {
+            txtValorCuenta.setText(valorCuentaPrev)
+        }
+
+        isUpdatingCuentasProgrammatically = false
     }
 
     private fun cargarSimulacionesDesdeBD(seleccionNuevaSim: String? = null) {

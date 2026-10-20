@@ -50,6 +50,7 @@ class SimulacionInputFragment : Fragment() {
 
     private lateinit var controller: SimulacionController
     private var idUsuarioActivo: Int = 1
+    private var isUpdatingCuentasProgrammatically: Boolean = false
 
     fun getSimulacionSeleccionada(): String = spnSimulacion.selectedItem?.toString() ?: ""
     fun getCuentaSeleccionada(): String = spnCuenta.selectedItem?.toString() ?: ""
@@ -173,6 +174,8 @@ class SimulacionInputFragment : Fragment() {
 
         spnCuenta.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                if (isUpdatingCuentasProgrammatically) return
+
                 if (position == 0) {
                     txtTotalCuenta.setText("")
                 } else {
@@ -288,8 +291,15 @@ class SimulacionInputFragment : Fragment() {
         }
     }
 
-    private fun cargarCuentasDesdeBD() {
-        val seleccionPrev = spnCuenta.selectedItem?.toString() ?: ""
+    private fun cargarCuentasDesdeBD(preservarPosicion: Int = -1, preservarMonto: String? = null) {
+        val posActual = if (preservarPosicion > 0) preservarPosicion else spnCuenta.selectedItemPosition
+        val seleccionPrev = if (posActual > 0 && posActual <= listaCuentasBD.size) {
+            listaCuentasBD[posActual - 1].nombreCuenta
+        } else {
+            spnCuenta.selectedItem?.toString() ?: ""
+        }
+
+        isUpdatingCuentasProgrammatically = true
         listaCuentasBD.clear()
         listaCuentas.clear()
         val cuentas = controller.obtenerCuentas(idUsuarioActivo)
@@ -305,10 +315,23 @@ class SimulacionInputFragment : Fragment() {
             }
         }
         adapterCuenta.notifyDataSetChanged()
-        val index = listaCuentas.indexOf(seleccionPrev)
+
+        val index = if (preservarPosicion > 0 && preservarPosicion < listaCuentas.size) {
+            preservarPosicion
+        } else {
+            listaCuentas.indexOf(seleccionPrev)
+        }
+
         if (index > 0) {
             spnCuenta.setSelection(index)
+            val cuentaActualizada = listaCuentasBD.getOrNull(index - 1)
+            if (preservarMonto != null) {
+                txtTotalCuenta.setText(preservarMonto)
+            } else if (cuentaActualizada != null) {
+                txtTotalCuenta.setText(cuentaActualizada.totalCuenta.toString())
+            }
         }
+        isUpdatingCuentasProgrammatically = false
     }
 
     private fun cargarItemsDesdeBD() {
@@ -425,29 +448,14 @@ class SimulacionInputFragment : Fragment() {
 
             val nuevoMonto = nuevoValorStr.toIntOrNull() ?: 0
 
-            val builder = AlertDialog.Builder(ctx)
-            builder.setTitle("Actualizar Valor de Cuenta")
-            builder.setMessage("¿Desea actualizar el valor de la cuenta '${cuentaObj.nombreCuenta}' a $$nuevoMonto en la base de datos?")
-
-            builder.setPositiveButton("Sí") { dialog, _ ->
-                val exito = controller.actualizarCuenta(cuentaObj.idCuenta, cuentaObj.nombreCuenta, nuevoMonto)
-                if (exito) {
-                    Toast.makeText(ctx, "Valor de la cuenta '${cuentaObj.nombreCuenta}' actualizado a $$nuevoMonto con éxito", Toast.LENGTH_SHORT).show()
-                    cargarCuentasDesdeBD()
-                    spnCuenta.setSelection(pos)
-                    txtTotalCuenta.setText(nuevoMonto.toString())
-                    notificarTotalGastos()
-                } else {
-                    Toast.makeText(ctx, "Error al actualizar el valor de la cuenta en la base de datos", Toast.LENGTH_SHORT).show()
-                }
-                dialog.dismiss()
+            val exito = controller.actualizarCuenta(cuentaObj.idCuenta, cuentaObj.nombreCuenta, nuevoMonto)
+            if (exito) {
+                Toast.makeText(ctx, "Monto de la cuenta '${cuentaObj.nombreCuenta}' actualizado a $$nuevoMonto con éxito", Toast.LENGTH_SHORT).show()
+                cargarCuentasDesdeBD(preservarPosicion = pos, preservarMonto = nuevoMonto.toString())
+                notificarTotalGastos()
+            } else {
+                Toast.makeText(ctx, "Error al actualizar el monto de la cuenta en la base de datos", Toast.LENGTH_SHORT).show()
             }
-
-            builder.setNegativeButton("No") { dialog, _ ->
-                dialog.cancel()
-            }
-
-            builder.show()
         }
     }
 
