@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
 import com.simulafin.clases.SesionUsuario
 import com.simulafin.clases.presentaPie
 
@@ -25,6 +26,16 @@ class MainActivity : AppCompatActivity() {
         val btnItems = findViewById<Button>(R.id.btnItems)
         val btnRegistro = findViewById<Button>(R.id.btnRegistro)
         val btnRespaldo = findViewById<Button>(R.id.btnRespaldo)
+
+        findViewById<Button>(R.id.btnCerrarSesion).setOnClickListener {
+            SesionUsuario.usuarioActivo = ""
+            SesionSimulacion.limpiar()
+            val intent = Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
+        }
 
         //CLIK BTON SIMULA
         btnSimulaciones.setOnClickListener {
