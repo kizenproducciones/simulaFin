@@ -53,6 +53,10 @@ class ConsultaSimulacionesActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_consulta_simulaciones)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         presentaPie("Módulo de consulta para revisar e inspeccionar simulaciones previamente guardadas en la base de datos.")
 
         dbHelper = BaseDatosHelper(this)

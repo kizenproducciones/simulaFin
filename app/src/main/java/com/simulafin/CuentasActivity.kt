@@ -42,6 +42,10 @@ class CuentasActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_cuentas)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         presentaPie("Gestión de Cuentas: Permite consultar y administrar las fuentes de fondos y saldos reales disponibles.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)

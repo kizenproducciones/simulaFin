@@ -25,26 +25,24 @@
 
         <TextView
             android:id="@+id/txvUsuarioActivo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:text="Usuario: Activo"
             android:textColor="#C5CBD3"
             android:textSize="13sp"
             android:textStyle="bold|italic"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="@id/btnHome"  android:gravity="center" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" app:layout_constraintStart_toEndOf="@id/btnHome" app:layout_constraintEnd_toStartOf="@id/btnVolverAnterior" app:layout_constraintBottom_toBottomOf="@id/btnHome"/>
+        <ImageView  android:id="@+id/btnVolverAnterior" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_volver_anterior" android:contentDescription="Volver a la pantalla anterior" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackgroundBorderless" android:padding="4dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/btnHome" app:layout_constraintBottom_toBottomOf="@id/btnHome"/>
 
         <TextView
             android:id="@+id/tvTituloItems"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="0dp"
             android:text="Gestión de Ítems"
             android:textColor="@color/white"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@+id/btnHome"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:textStyle="bold"  android:layout_marginTop="8dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/btnHome"/>
 
         <!-- Izquierda: Formulario Scrollable -->
         <ScrollView
@@ -58,7 +56,7 @@
             app:layout_constraintEnd_toStartOf="@+id/lsvItemsUsuario"
             app:layout_constraintHorizontal_weight="50"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnHome">
+            app:layout_constraintTop_toBottomOf="@+id/tvTituloItems">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -206,7 +204,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_weight="50"
             app:layout_constraintStart_toEndOf="@+id/scrollViewFormItems"
-            app:layout_constraintTop_toBottomOf="@+id/btnHome" />
+            app:layout_constraintTop_toBottomOf="@+id/tvTituloItems" />
 
         <TextView
             android:id="@+id/txvPiePagina"

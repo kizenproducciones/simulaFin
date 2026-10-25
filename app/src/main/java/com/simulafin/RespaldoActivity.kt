@@ -49,6 +49,10 @@ class RespaldoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_respaldo)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         presentaPie("Gestor de Respaldo: Permite respaldar, recuperar o cargar bases de datos.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)

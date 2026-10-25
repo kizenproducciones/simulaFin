@@ -44,6 +44,10 @@ class InputSimCuentaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_input_sim_cuenta)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         dbHelper = BaseDatosHelper(this)
         idUsuarioActivo = dbHelper.obtenerIdUsuarioActivo(SesionUsuario.usuarioActivo)
 

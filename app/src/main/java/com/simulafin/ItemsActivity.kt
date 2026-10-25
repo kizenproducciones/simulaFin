@@ -42,6 +42,10 @@ class ItemsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_items)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         presentaPie("Gestión de Ítems: Permite administrar el catálogo global de gastos y egresos mensuales.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)

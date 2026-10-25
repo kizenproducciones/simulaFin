@@ -64,6 +64,10 @@ class AnalisisSimActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_analisis_sim)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         dbHelper = BaseDatosHelper(this)
 
         presentaPie("Módulo de Análisis Comparativo: Selección independiente de 3 simulaciones mediante ComboBox para evaluación en paralelo.")

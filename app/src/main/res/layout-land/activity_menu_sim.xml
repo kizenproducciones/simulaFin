@@ -32,14 +32,14 @@
 
             <TextView
                 android:id="@+id/txvUsuarioActivo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:text="Usuario: Activo"
                 android:textColor="#C5CBD3"
                 android:textSize="14sp"
                 android:textStyle="bold|italic"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="@id/btnHome"  android:gravity="center" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" app:layout_constraintStart_toEndOf="@id/btnHome" app:layout_constraintEnd_toStartOf="@id/btnVolverAnterior" app:layout_constraintBottom_toBottomOf="@id/btnHome"/>
+            <ImageView  android:id="@+id/btnVolverAnterior" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_volver_anterior" android:contentDescription="Volver a la pantalla anterior" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackgroundBorderless" android:padding="4dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/btnHome" app:layout_constraintBottom_toBottomOf="@id/btnHome"/>
 
             <TextView
                 android:id="@+id/tvTituloMenuSim"

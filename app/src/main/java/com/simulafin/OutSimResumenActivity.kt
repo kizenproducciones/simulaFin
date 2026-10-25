@@ -27,6 +27,10 @@ class OutSimResumenActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_out_sim_resumen)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         dbHelper = BaseDatosHelper(this)
 
         // PIE INTEGRADO

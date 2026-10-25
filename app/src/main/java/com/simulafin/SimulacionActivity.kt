@@ -36,6 +36,10 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
         )
         setContentView(R.layout.activity_simulacion)
 
+        findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener {
+            onBackPressedDispatcher.onBackPressed()
+        }
+
         presentaPie("Vista de síntesis interactiva combinando entradas de datos y salida gráfica mediante Fragments.")
 
         val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
