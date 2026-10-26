@@ -22,6 +22,7 @@ import com.simulafin.clases.BaseDatosHelper
 import com.simulafin.clases.Cuenta
 import com.simulafin.clases.SesionUsuario
 import com.simulafin.clases.presentaPie
+import com.simulafin.clases.mostrarAlertaRestringida
 
 class CuentasActivity : AppCompatActivity() {
 
@@ -175,8 +176,10 @@ class CuentasActivity : AppCompatActivity() {
             // Validar en SQLite si la cuenta está asociada/comprometida a alguna simulación
             val simOcupada = dbHelper.cuentaOcupada(cuentaActual.idCuenta)
             if (simOcupada.isNotEmpty()) {
+                // [OPTIMIZACIÓN]: Reemplazado código redundante de AlertDialog por el método helper centralizado mostrarAlertaRestringida().
+                // Código anterior comentado por requerimiento de conservar el código previo:
+                /*
                 val builder = AlertDialog.Builder(this)
-
                 val tvTitle = TextView(this).apply {
                     text = "⚠️ OPERACIÓN DENEGADA"
                     setTextColor(Color.RED)
@@ -184,20 +187,24 @@ class CuentasActivity : AppCompatActivity() {
                     setTypeface(null, Typeface.BOLD)
                     setPadding(50, 40, 50, 10)
                 }
-
                 val tvMessage = TextView(this).apply {
                     text = "La cuenta '${cuentaActual.nombreCuenta}' no se puede eliminar porque está comprometida en la simulación '$simOcupada'."
                     setTextColor(android.graphics.Color.WHITE)
                     textSize = 15f
                     setPadding(50, 20, 50, 30)
                 }
-
                 builder.setCustomTitle(tvTitle)
                 builder.setView(tvMessage)
                 builder.setPositiveButton("Aceptar") { dialog, _ ->
                     dialog.dismiss()
                 }
                 builder.show()
+                */
+                
+                mostrarAlertaRestringida(
+                    "⚠️ OPERACIÓN DENEGADA",
+                    "La cuenta '${cuentaActual.nombreCuenta}' no se puede eliminar porque está comprometida en la simulación '$simOcupada'."
+                )
 
                 return@setOnClickListener
             }

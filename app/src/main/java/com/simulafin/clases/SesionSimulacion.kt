@@ -1,5 +1,4 @@
 package com.simulafin.clases
-
 object SesionSimulacion {
     var simulacion: String = ""
     var cuenta: String = ""
@@ -12,4 +11,7 @@ object SesionSimulacion {
         valorCuenta = ""
         listaItemsAgregados.clear()
     }
+
+    fun estaCompletaParaSimular(): Boolean =
+        simulacion.isNotBlank() && cuenta.isNotBlank() && valorCuenta.isNotBlank() && listaItemsAgregados.isNotEmpty()
 }

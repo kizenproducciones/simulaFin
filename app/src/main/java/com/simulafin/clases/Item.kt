@@ -5,4 +5,6 @@ data class Item(
     val idUsuario: Int = 0,
     val nombreItem: String = "",
     val valorItem: Int = 0
-)
+) {
+    fun esGastoCriticoPlaceholder(): Boolean = valorItem >= 500000
+}

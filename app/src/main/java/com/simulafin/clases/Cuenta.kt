@@ -6,4 +6,6 @@ data class Cuenta(
     val nombreCuenta: String = "",
     val totalCuenta: Int = 0,
     val fechaHoraCuenta: String = ""
-)
+) {
+    fun tieneFondos(): Boolean = totalCuenta > 0
+}

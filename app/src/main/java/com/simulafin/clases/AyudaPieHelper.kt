@@ -1,15 +1,16 @@
 package com.simulafin.clases
 
+import android.content.Context
+import android.graphics.Color
+import android.graphics.Typeface
 import android.view.MotionEvent
 import android.widget.EditText
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import com.simulafin.R
 
-/**
- * Función global para presentar el mensaje de ayuda en el pie de página de cualquier actividad.
- */
 fun AppCompatActivity.presentaPie(mensaje: String) {
     val txvPie = findViewById<TextView>(R.id.txvPiePagina)
         ?: findViewById<TextView>(R.id.textView2) //cambiar a txt definido
@@ -19,12 +20,9 @@ fun AppCompatActivity.presentaPie(mensaje: String) {
     txvPie?.text = mensaje
 }
 
-/**
- * Función para mostrar/ocultar la contraseña en el cuadro de input al hacer clic en el icono de ojo.
- */
 fun EditText.presentaClave() {
     val eyeDrawable = AppCompatResources.getDrawable(context, R.drawable.ic_eye)
-    this.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, eyeDrawable, null)
+    this.setCompoundDrawablesRelative(null, null, eyeDrawable, null)
 
     var visible = false
     this.setOnTouchListener { _, event ->
@@ -47,4 +45,34 @@ fun EditText.presentaClave() {
         }
         false
     }
+}
+
+fun Context.mostrarAlertaRestringida(titulo: String, mensaje: String) {
+    val builder = AlertDialog.Builder(this)
+
+    val tvTitle = TextView(this).apply {
+        text = titulo
+        setTextColor(Color.RED)
+        textSize = 18f
+        setTypeface(null, Typeface.BOLD)
+        setPadding(50, 40, 50, 10)
+    }
+
+    val tvMessage = TextView(this).apply {
+        text = mensaje
+        setTextColor(Color.WHITE)
+        textSize = 15f
+        setPadding(50, 20, 50, 30)
+    }
+
+    builder.setCustomTitle(tvTitle)
+    builder.setView(tvMessage)
+    builder.setPositiveButton("Aceptar") { dialog, _ ->
+        dialog.dismiss()
+    }
+    builder.show()
+}
+
+fun String.parseMontoLimpio(): Long {
+    return this.replace("[^0-9]".toRegex(), "").toLongOrNull() ?: 0L
 }

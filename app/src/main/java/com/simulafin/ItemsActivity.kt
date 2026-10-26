@@ -22,6 +22,7 @@ import com.simulafin.clases.BaseDatosHelper
 import com.simulafin.clases.Item
 import com.simulafin.clases.SesionUsuario
 import com.simulafin.clases.presentaPie
+import com.simulafin.clases.mostrarAlertaRestringida
 
 class ItemsActivity : AppCompatActivity() {
 
@@ -175,8 +176,10 @@ class ItemsActivity : AppCompatActivity() {
             // Validar en SQLite si el ítem está ocupado/comprometido por alguna simulación
             val simOcupada = dbHelper.itemOcupado(itemActual.idItem)
             if (simOcupada.isNotEmpty()) {
+                // [OPTIMIZACIÓN]: Reemplazado código redundante de AlertDialog por el método helper centralizado mostrarAlertaRestringida().
+                // Código anterior comentado por requerimiento de conservar el código previo:
+                /*
                 val builder = AlertDialog.Builder(this)
-
                 val tvTitle = TextView(this).apply {
                     text = "⚠️ OPERACIÓN DENEGADA"
                     setTextColor(Color.RED)
@@ -184,20 +187,24 @@ class ItemsActivity : AppCompatActivity() {
                     setTypeface(null, Typeface.BOLD)
                     setPadding(50, 40, 50, 10)
                 }
-
                 val tvMessage = TextView(this).apply {
                     text = "El ítem '${itemActual.nombreItem}' no se puede eliminar porque está ocupado por la simulación '$simOcupada'."
                     setTextColor(android.graphics.Color.WHITE)
                     textSize = 15f
                     setPadding(50, 20, 50, 30)
                 }
-
                 builder.setCustomTitle(tvTitle)
                 builder.setView(tvMessage)
                 builder.setPositiveButton("Aceptar") { dialog, _ ->
                     dialog.dismiss()
                 }
                 builder.show()
+                */
+                
+                mostrarAlertaRestringida(
+                    "⚠️ OPERACIÓN DENEGADA",
+                    "El ítem '${itemActual.nombreItem}' no se puede eliminar porque está ocupado por la simulación '$simOcupada'."
+                )
 
                 return@setOnClickListener
             }
