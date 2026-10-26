@@ -7,7 +7,6 @@ import java.security.SecureRandom
  * Clase de utilidad modularizada para el hashing y salting seguro de contraseñas de usuario.
  */
 object HashUtils {
-
     /**
      * Genera una Sal (Salt) aleatoria de 16 bytes para inmunizar la clave contra ataques de tablas arcoíris.
      */
@@ -17,7 +16,6 @@ object HashUtils {
         random.nextBytes(salt)
         return salt.joinToString("") { "%02x".format(it) }
     }
-
     /**
      * Calcula el hash criptográfico SHA-256 combinando la contraseña con la sal especificada.
      */

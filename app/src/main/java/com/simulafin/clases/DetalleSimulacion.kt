@@ -1,5 +1,4 @@
 package com.simulafin.clases
-
 data class DetalleSimulacion(
     val idDetalle: Int = 0,
     val idSim: Int = 0,

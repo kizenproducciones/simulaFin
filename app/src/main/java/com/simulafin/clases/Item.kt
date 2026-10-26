@@ -1,5 +1,4 @@
 package com.simulafin.clases
-
 data class Item(
     val idItem: Int = 0,
     val idUsuario: Int = 0,

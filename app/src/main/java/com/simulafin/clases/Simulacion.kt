@@ -11,9 +11,7 @@ data class Simulacion(
     val excedente: Int = 0
 ) {
     fun esViable(): Boolean = totalDisponible >= totalEgresos && totalEgresos > 0
-
     fun estaEquilibrada(): Boolean = excedente == 0 && totalEgresos > 0
-
     fun obtenerResumenTexto(): String =
         "Simulación: $nombreSim | Disponible: \$$totalDisponible | Egresos: \$$totalEgresos | Duración: $meses meses"
 }

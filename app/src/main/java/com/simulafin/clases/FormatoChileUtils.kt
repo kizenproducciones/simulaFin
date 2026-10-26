@@ -13,6 +13,5 @@ fun Number?.toFormatoChile(): String {
     val textoFormateado = nf.format(valor)
     return "$$textoFormateado"
 }
-
 fun Long.toFormatoChile(): String = (this as Number).toFormatoChile()
 fun Int.toFormatoChile(): String = (this as Number).toFormatoChile()

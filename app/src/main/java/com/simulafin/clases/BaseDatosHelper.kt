@@ -16,7 +16,6 @@ import java.util.Date
 import java.util.Locale
 
 class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
-
     fun generaBaseDatos(): Boolean {
         val dbFile: File = context.getDatabasePath(DATABASE_NAME)
         val esNueva = !dbFile.exists()
@@ -25,13 +24,11 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         db.close()
         return esNueva
     }
-
     override fun onCreate(db: SQLiteDatabase?) {
         if (db != null) {
             CreacionBaseDatosSimula(db)
         }
     }
-
     fun CreacionBaseDatosSimula(db: SQLiteDatabase? = null) {
         val database = db ?: this.writableDatabase
 
@@ -121,7 +118,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             """.trimIndent()
         )
     }
-
     // Vacía completamente la tabla Usuarios y reinicia la secuencia de forma segura usando transacciones.
     fun vaciarTablaUsuarios(db: SQLiteDatabase? = null) {
         val database = db ?: this.writableDatabase
@@ -159,7 +155,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             e.printStackTrace()
         }
     }
-
     fun obtenerCantidadUsuarios(): Int {
         val db = this.readableDatabase
         val cursor = db.rawQuery("SELECT COUNT(*) FROM Usuarios", null)
@@ -168,7 +163,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         db.close()
         return count
     }
-
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
         if (oldVersion < 2) {
             try { db?.execSQL("ALTER TABLE Usuarios ADD COLUMN esAdmin INTEGER DEFAULT 0;") } catch (e: Exception) { e.printStackTrace() }
@@ -192,11 +186,9 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             try { db?.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { e.printStackTrace() }
         }
     }
-
     // MÉTODOS PARA USUARIOS
     fun registrarUsuario(nombre: String, clave: String): Boolean {
         if (existeUsuario(nombre)) return false
-
         val db = this.writableDatabase
         try {
             val cursor = db.rawQuery("SELECT COUNT(*) FROM Usuarios", null)
@@ -267,7 +259,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 return true
             }
         }
-
         // 2. Validar contra cualquier usuario Administrador en la base de datos
         var esValido = false
         val db = this.readableDatabase
@@ -295,9 +286,7 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         } finally {
             try { db.close() } catch (e: Exception) { e.printStackTrace() }
         }
-
         if (esValido) return true
-
         // 3. Si no es el admin explícito, verificar si la contraseña pertenece a algún usuario registrado en la tabla
         try {
             val db2 = this.readableDatabase
@@ -481,7 +470,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 }
             }
             cursor.close()
-
             if (nombreSim.isEmpty()) {
                 val cursorCta = db.query("Cuentas", arrayOf("nombreCuenta"), "idCuenta = ?", arrayOf(idCuenta.toString()), null, null, null)
                 if (cursorCta.moveToFirst()) {
@@ -510,7 +498,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
         }
         return nombreSim
     }
-
     // MÉTODOS PARA ITEMS
     fun obtenerItems(idUsuario: Int = 0): List<Item> {
         val lista = mutableListOf<Item>()
@@ -575,7 +562,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 WHERE d.idItem = ?
                 LIMIT 1
             """.trimIndent()
-
             val cursor = db.rawQuery(query, arrayOf(idItem.toString()))
             if (cursor.moveToFirst()) {
                 val colIndex = cursor.getColumnIndex("nombreSim")
@@ -584,7 +570,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 }
             }
             cursor.close()
-
             if (nombreSim.isEmpty()) {
                 val cursorItem = db.query("Items", arrayOf("nombreItem"), "idItem = ?", arrayOf(idItem.toString()), null, null, null)
                 if (cursorItem.moveToFirst()) {
@@ -833,19 +818,14 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             } catch (e: Exception) {
                 e.printStackTrace()
             }
-
             val dbFile = context.getDatabasePath("baseParaAnalisis.db")
             dbFile.parentFile?.mkdirs()
             if (dbFile.exists()) {
                 dbFile.delete()
             }
-
             val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
             CreacionBaseDatosSimula(db)
-
-            val idUsuario = 1
             val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
-
             // Preservar usuarios existentes intactos con sus contraseñas reales
             if (usuariosExistentes.isNotEmpty()) {
                 for (cv in usuariosExistentes) {
@@ -865,19 +845,19 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 db.insertWithOnConflict("Usuarios", null, cvUser, SQLiteDatabase.CONFLICT_IGNORE)
             }
 
-            // Cuenta Base Sercotec: $10.222.333
+            // Asegurar que las simulaciones y cuentas de análisis se asocien a TODOS los usuarios activos existentes
+            val userIds = mutableListOf<Int>()
+            val cursorUsers = db.query("Usuarios", arrayOf("idUsuario"), null, null, null, null, null)
+            while (cursorUsers.moveToNext()) {
+                val idx = cursorUsers.getColumnIndex("idUsuario")
+                if (idx >= 0) userIds.add(cursorUsers.getInt(idx))
+            }
+            cursorUsers.close()
+            if (userIds.isEmpty()) userIds.add(1)
+
             val montoCuenta = 10222333
             val nombreCuenta = "Cuenta Sercotec Fondo Fijo"
 
-            val cvCta = ContentValues().apply {
-                put("idUsuario", idUsuario)
-                put("nombreCuenta", nombreCuenta)
-                put("totalCuenta", montoCuenta)
-                put("fechaHoraCuenta", fechaHoraActual)
-            }
-            val idCuenta = db.insertWithOnConflict("Cuentas", null, cvCta, SQLiteDatabase.CONFLICT_REPLACE)
-
-            // --- SIMULACIÓN 1: Escenario Estándar ---
             val itemsSim1 = listOf(
                 Pair("Arriendo", 450000),
                 Pair("Movilización y Transporte", 150000),
@@ -885,9 +865,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 Pair("Sueldo Diseñador", 500000),
                 Pair("Adicionales", 70000)
             )
-            insertarSimulacionConItemsEnDb(db, idUsuario, idCuenta.toInt(), "sim1-1", montoCuenta, itemsSim1)
-
-            // --- SIMULACIÓN 2: Escenario Intensivo ---
             val itemsSim2 = listOf(
                 Pair("Arriendo", 450000),
                 Pair("Movilización y Transporte", 200000),
@@ -895,9 +872,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 Pair("Sueldo Diseñador", 800000),
                 Pair("Adicionales", 150000)
             )
-            insertarSimulacionConItemsEnDb(db, idUsuario, idCuenta.toInt(), "sim1-2", montoCuenta, itemsSim2)
-
-            // --- SIMULACIÓN 3: Escenario Ahorro ---
             val itemsSim3 = listOf(
                 Pair("Arriendo", 350000),
                 Pair("Movilización y Transporte", 100000),
@@ -905,10 +879,24 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                 Pair("Sueldo Diseñador", 350000),
                 Pair("Adicionales", 40000)
             )
-            insertarSimulacionConItemsEnDb(db, idUsuario, idCuenta.toInt(), "sim1-3", montoCuenta, itemsSim3)
 
+            for (uId in userIds) {
+                val cvCta = ContentValues().apply {
+                    put("idUsuario", uId)
+                    put("nombreCuenta", nombreCuenta)
+                    put("totalCuenta", montoCuenta)
+                    put("fechaHoraCuenta", fechaHoraActual)
+                }
+                val idCuenta = db.insertWithOnConflict("Cuentas", null, cvCta, SQLiteDatabase.CONFLICT_REPLACE)
+
+                // --- SIMULACIÓN 1: Escenario Estándar ---
+                insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-1", montoCuenta, itemsSim1)
+                // --- SIMULACIÓN 2: Escenario Intensivo ---
+                insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-2", montoCuenta, itemsSim2)
+                // --- SIMULACIÓN 3: Escenario Ahorro ---
+                insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-3", montoCuenta, itemsSim3)
+            }
             db.close()
-
             // Cerrar conexiones abiertas a simulafin.db y eliminarla limpiamente antes de reemplazarla
             try {
                 this.close()
@@ -955,7 +943,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
                     null
                 }
             }
-
             val uriDestino = uriExistente ?: resolver.insert(
                 downloadsUri,
                 ContentValues().apply {
@@ -970,7 +957,6 @@ class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, 
             } ?: throw IOException("No se pudo abrir $nombreArchivo en Descargas")
             return
         }
-
         val downloadsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
             ?: context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS)
             ?: throw IOException("No se encontró la carpeta Descargas")
