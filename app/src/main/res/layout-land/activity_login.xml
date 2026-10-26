@@ -17,55 +17,99 @@
             android:layout_height="wrap_content"
             android:padding="16dp">
 
-            <!-- Columna Izquierda: Logo y Título -->
+            <!-- Columna Izquierda: Logo -->
             <ImageView
                 android:id="@+id/textView5"
                 android:layout_width="140dp"
                 android:layout_height="100dp"
+                android:layout_marginTop="20dp"
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitCenter"
                 android:src="@drawable/simula_fin_logo_dark"
-                app:layout_constraintBottom_toTopOf="@+id/tvTituloLogin"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed" />
+                app:layout_constraintTop_toTopOf="parent" />
 
+            <!-- Columna Izquierda: Título -->
             <TextView
                 android:id="@+id/tvTituloLogin"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="12dp"
                 android:text="Iniciar Sesión"
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@+id/textView4"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/textView5" />
 
-            <TextView
-                android:id="@+id/textView4"
+            <!-- Columna Izquierda: Tarjeta Institucional Centrada -->
+            <LinearLayout
+                android:id="@+id/linearLayout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:text="ACERCA DE: Trabajo de estudio Entrega IPV(Logo) Ramos, Profesores, Estudiantes, fecha "
-                android:textColor="#9AA2B0"
-                android:textSize="11sp"
-                app:layout_constraintBottom_toBottomOf="parent"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_card_rounded"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
                 app:layout_constraintEnd_toStartOf="@+id/guidelineCenter"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvTituloLogin" />
+                app:layout_constraintTop_toBottomOf="@+id/tvTituloLogin">
+
+                <ImageView
+                    android:layout_width="74dp"
+                    android:layout_height="62dp"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="Escudos institucionales Virginio Gómez y Universidad de Concepción"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/logo_institucional_escudos" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="start"
+                        android:text="TÉCNICO ANALISTA PROGRAMADOR"
+                        android:textColor="@color/white"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="sans-serif"
+                        android:gravity="start"
+                        android:text="Ahylin Gonzalez · Jorge Vera · Ignacio Gaete"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
+                        android:gravity="start"
+                        android:text="Profesor: Roberto Cisterna"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <androidx.constraintlayout.widget.Guideline
                 android:id="@+id/guidelineCenter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                app:layout_constraintGuide_percent="0.4" />
+                app:layout_constraintGuide_percent="0.5" />
 
             <!-- Columna Derecha: Formulario -->
             <EditText
@@ -133,7 +177,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="Ingrese sus credenciales para acceder al sistema de simulaciones financieras SimulaFin."
+                android:text="Ingrese sus credenciales para acceder al sistema de simulaciones financieras"
                 android:textColor="#8F98A8"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"

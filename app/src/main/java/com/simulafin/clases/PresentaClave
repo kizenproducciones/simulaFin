@@ -1,0 +1,39 @@
+package com.simulafin.clases
+
+import android.annotation.SuppressLint
+import android.view.MotionEvent
+import android.widget.EditText
+import com.simulafin.R
+
+@SuppressLint("ClickableViewAccessibility")
+fun EditText.presentaClave() {
+    var isVisible = false
+
+    setOnTouchListener { _, event ->
+        if (event.action == MotionEvent.ACTION_UP) {
+            val drawableRight = compoundDrawablesRelative[2] // Índice 2 corresponde al drawableEnd
+            if (drawableRight != null) {
+                val boundLeft = width - paddingRight - drawableRight.intrinsicWidth
+
+                if (event.rawX >= (left + boundLeft)) {
+                    isVisible = !isVisible
+
+                    inputType = if (isVisible) {
+                        android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                    } else {
+                        android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    }
+
+                    // Usando tu icono ic_eye
+                    val iconRes = R.drawable.ic_eye
+                    setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, iconRes, 0)
+
+                    setSelection(text?.length ?: 0)
+                    performClick()
+                    return@setOnTouchListener true
+                }
+            }
+        }
+        false
+    }
+}

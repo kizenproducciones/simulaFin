@@ -18,7 +18,7 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        //EN PIE DE PAG detalle
+        // EN PIE DE PAG detalle
         presentaPie("Ingrese sus credenciales para acceder al sistema de simulaciones financieras SimulaFin.")
 
         // Verificar e inicializar la base de datos y sus tablas al arrancar la app
@@ -33,37 +33,40 @@ class LoginActivity : AppCompatActivity() {
             prefs.edit().putBoolean("es_primera_ejecucion", false).apply()
         }
 
-        //componentes valido activos
+        // Componentes activos
         val etUsuario = findViewById<EditText>(R.id.etUsuario)
         val etPassword = findViewById<EditText>(R.id.etPassword)
         etPassword.presentaClave()
         val btnIngresar = findViewById<Button>(R.id.btnIngresar)
         val tvRegistrarseLink = findViewById<TextView>(R.id.tvRegistrarseLink)
 
-        //BOTON ingresar
+        // BOTON ingresar
         btnIngresar.setOnClickListener {
             val usuario = etUsuario.text.toString().trim()
             val password = etPassword.text.toString().trim()
 
-            //valida err in
+            // Valida campos vacíos
             if (usuario.isEmpty() || password.isEmpty()) {
                 Toast.makeText(this, "Por favor ingrese usuario y contraseña", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+
             // Consultar cuántos usuarios existen en la tabla Usuario de la base de datos
             val cantidadUsuarios = dbHelper.obtenerCantidadUsuarios()
-            // sin usuarios reg
+
+            // Sin usuarios registrados
             if (cantidadUsuarios == 0) {
                 Toast.makeText(this, "No hay usuarios registrados. Por favor regístrese primero.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            // Validación estricta de credenciales contra la BD. Si la tabla está vacía o no coincide, no permite el acceso.
+
+            // Validación estricta de credenciales contra la BD
             val esValido = dbHelper.validarUsuario(usuario, password)
-            //VUELVE DE UN RETORNO validado
+
             if (esValido) {
                 SesionUsuario.usuarioActivo = usuario
                 Toast.makeText(this, "Bienvenido $usuario", Toast.LENGTH_SHORT).show()
-                //carga main activity
+                // Carga main activity
                 val intentMain = Intent(this, MainActivity::class.java)
                 startActivity(intentMain)
                 finish()
@@ -71,7 +74,8 @@ class LoginActivity : AppCompatActivity() {
                 Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
             }
         }
-        //TEXTO interactivo para registarse
+
+        // TEXTO interactivo para registrarse
         tvRegistrarseLink?.setOnClickListener {
             val intent = Intent(this, registroUsuarioNuevo::class.java)
             startActivity(intent)

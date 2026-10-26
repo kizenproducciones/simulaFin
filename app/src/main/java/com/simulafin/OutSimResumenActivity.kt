@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.simulafin.clases.BaseDatosHelper
@@ -81,6 +82,35 @@ class OutSimResumenActivity : AppCompatActivity() {
         } else {
             mesesEnteros = 0L
             excedente = valorCuentaNum
+        }
+
+        // -------------------------------------------------------------------------
+        // VALIDACIÓN DE SALDO INSUFICIENTE (Meses en 0 o cuenta menor al total de gastos)
+        // -------------------------------------------------------------------------
+        if (mesesEnteros == 0L && totalGastos > 0) {
+            val builderAlerta = AlertDialog.Builder(this)
+
+            val tvTitle = TextView(this).apply {
+                text = "⚠️ ADVERTENCIA DE SALDO"
+                setTextColor(Color.WHITE) // Texto en blanco para no saturar
+                textSize = 18f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                setPadding(50, 40, 50, 10)
+            }
+
+            val tvMessage = TextView(this).apply {
+                text = "El monto total de la cuenta (\$$valorCuentaNum) no alcanza para cubrir el total de ítems de egreso mensuales (\$$totalGastos)."
+                setTextColor(Color.WHITE) // Texto en blanco
+                textSize = 15f
+                setPadding(50, 20, 50, 30)
+            }
+
+            builderAlerta.setCustomTitle(tvTitle)
+            builderAlerta.setView(tvMessage)
+            builderAlerta.setPositiveButton("Entendido") { dialog, _ ->
+                dialog.dismiss()
+            }
+            builderAlerta.show()
         }
 
         // Construir el texto del resumen detallado
@@ -163,8 +193,7 @@ class OutSimResumenActivity : AppCompatActivity() {
     }
 
     /**
-     * Función btnIMprimeSim: Genera un reporte PDF con la estructura completa de la simulación
-     * en pantalla y abre el visor de archivos PDF del sistema.
+     * Función btnIMprimeSim: Genera un reporte PDF con la estructura completa de la simulación en pantalla y abre el visor de archivos PDF del sistema.
      */
     fun btnIMprimeSim() {
         val simulacion = intent.getStringExtra("EXTRA_SIMULACION") ?: "Sin especificar"

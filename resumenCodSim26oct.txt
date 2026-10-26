@@ -1,0 +1,222 @@
+================================================================================
+RESUMEN DE CÓDIGO PROYECTO SIMULAFIN - 26 DE OCTUBRE
+================================================================================
+Este archivo integra la totalidad del código fuente, configuraciones, componentes
+de interfaz de usuario, lógica de negocio y pruebas del proyecto SimulaFin.
+
+Cada sección contiene:
+1. RUTA COMPLETA del archivo
+2. DESCRIPCIÓN de su propósito y responsabilidades
+3. INTERACCIÓN Y RELACIONES con otros archivos del proyecto
+4. CONTENIDO COMPLETO del archivo
+
+================================================================================
+1. CONFIGURACIÓN DEL PROYECTO Y CONSTRUCCIÓN (GRADLE & MANIFEST)
+================================================================================
+
+================================================================================
+RUTA COMPLETA: C:/Users/Jorge Vera Videla/Downloads/simulaFin/settings.gradle.kts
+DESCRIPCIÓN: Archivo de configuración global de Gradle para el proyecto SimulaFin. Define los repositorios de plugins y dependencias (Google, MavenCentral, Gradle Plugin Portal), incluye el módulo de aplicación ':app' y establece el nombre raíz del proyecto.
+INTERACCIÓN Y RELACIONES: Es el primer script evaluado por Gradle al sincronizar el proyecto. Define que la aplicación está contenida en el subproyecto ':app' y gestiona las fuentes de dependencias para todo el sistema.
+================================================================================
+pluginManagement {
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "SimulaFin"
+include(":app")
+
+
+================================================================================
+RUTA COMPLETA: C:/Users/Jorge Vera Videla/Downloads/simulaFin/build.gradle.kts
+DESCRIPCIÓN: Archivo de construcción Gradle a nivel raíz de proyecto. Configura los plugins comunes aplicables a los submódulos sin aplicarlos directamente en la raíz.
+INTERACCIÓN Y RELACIONES: Proporciona las versiones de los plugins de Android Application (com.android.application) y Kotlin (org.jetbrains.kotlin.android) para el módulo ':app'.
+================================================================================
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+plugins {
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.kotlin.android) apply false
+}
+
+
+================================================================================
+RUTA COMPLETA: C:/Users/Jorge Vera Videla/Downloads/simulaFin/app/build.gradle.kts
+DESCRIPCIÓN: Script de construcción del módulo principal de la aplicación Android. Especifica el namespace (com.simulafin), versiones del SDK (compileSdk 35, minSdk 26, targetSdk 35), opciones de compilación Java 11 y Kotlin JVM target 11, junto con las dependencias del proyecto (AppCompat, Material, ConstraintLayout, Activity KTX, JUnit y Espresso).
+INTERACCIÓN Y RELACIONES: Gobierna la compilación y empaquetado del módulo ':app'. Se vincula con todas las actividades, componentes y librerías del sistema.
+================================================================================
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace = "com.simulafin"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.simulafin"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.material)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.constraintlayout)
+
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+}
+
+
+================================================================================
+RUTA COMPLETA: C:/Users/Jorge Vera Videla/Downloads/simulaFin/app/src/main/AndroidManifest.xml
+DESCRIPCIÓN: Manifiesto oficial de la aplicación Android. Registra el nombre del paquete (com.simulafin), la configuración global de respaldo y almacenamiento externo legado, el tema visual (Theme.SimulaFin), el FileProvider para compartir archivos PDF/CSV/JSON de forma segura, y la declaración de todas las Activities declarando a LoginActivity como la actividad lanzadora principal.
+INTERACCIÓN Y RELACIONES: Es el catálogo del sistema Android. Declara LoginActivity, MainActivity, MenuSimActivity, RegistroActivity, registroUsuarioNuevo, CuentasActivity, ItemsActivity, SimulacionActivity, InputSimCuentaActivity, InputSimItemsActivity, OutSimResumenActivity, ConsultaSimulacionesActivity, RespaldoActivity y AnalisisSimActivity, además del FileProvider habilitado para compartir reportes con visores externos.
+================================================================================
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.simulafin">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SimulaFin">
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Pantalla inicial de inicio de sesión -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MenuSimActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RegistroActivity"
+            android:exported="false" />
+        <activity
+            android:name=".registroUsuarioNuevo"
+            android:exported="false" />
+        <activity
+            android:name=".CuentasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ItemsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SimulacionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".InputSimCuentaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".InputSimItemsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OutSimResumenActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ConsultaSimulacionesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RespaldoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AnalisisSimActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+
+</manifest>
+
+
+================================================================================
+2. CLASES DE MODELO DE DATOS Y SESIÓN (DOMAIN & DATA MODELS)
+================================================================================
+
+================================================================================
+RUTA COMPLETA: C:/Users/Jorge Vera Videla/Downloads/simulaFin/app/src/main/java/com/simulafin/clases/Usuario.kt
+DESCRIPCIÓN: Clase de datos (data class) que representa la entidad Usuario del sistema, incluyendo su identificador único, nombre, clave hash, fecha de creación, estado de administrador y preferencia de tema.
+INTERACCIÓN Y RELACIONES: Mapea la tabla 'Usuarios' en la base de datos gestionada por BaseDatosHelper. Utilizada durante el inicio de sesión, registro de nuevos usuarios y actualización de credenciales.
+================================================================================
+package com.simulafin
+
+import org.junit.Test
+import org.junit.Assert.*
+
+class ExampleUnitTest {
+    @Test
+    fun addition_isCorrect() {
+        assertEquals(4, 2 + 2)
+    }
+}

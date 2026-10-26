@@ -7,7 +7,21 @@
             <ImageView  android:id="@+id/btnVolverAnterior" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_volver_anterior" android:contentDescription="Volver a la pantalla anterior" android:clickable="true" android:focusable="true" android:background="@drawable/bg_card_rounded" android:padding="8dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/btnHome" app:layout_constraintBottom_toBottomOf="@id/btnHome"/>
             <TextView android:id="@+id/tvTituloItems" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="Gestión de Ítems" android:textSize="22sp" android:textStyle="normal" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/btnHome" android:fontFamily="sans-serif-medium" app:layout_constraintEnd_toEndOf="parent"/>
             <TextView android:id="@+id/tvEtiquetaItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Seleccione Ítem Mensual:" android:textSize="16sp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvTituloItems" android:fontFamily="sans-serif"/>
-            <Spinner android:id="@+id/spnItems" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_valor_rounded" android:minHeight="50dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@+id/btnAgregaItem" app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaItem" android:paddingStart="12dp" android:paddingEnd="12dp"/>
+
+            <Spinner
+                android:id="@+id/spnItems"
+                android:layout_width="234dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="3dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_valor_rounded"
+                android:minHeight="50dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                app:layout_constraintEnd_toStartOf="@+id/btnAgregaItem"
+                app:layout_constraintStart_toEndOf="@+id/btnEliminaItem"
+                app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaItem" />
             <com.google.android.material.button.MaterialButton android:id="@+id/btnAgregaItem" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:padding="0dp" android:text="+" android:textColor="@color/white" android:textSize="18sp" app:backgroundTint="@color/button_celeste" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@+id/spnItems" app:layout_constraintBottom_toBottomOf="@+id/spnItems" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp"/>
             <TextView android:id="@+id/tvEtiquetaNombreItem" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Nombre del Ítem:" android:textSize="16sp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@+id/spnItems" android:fontFamily="sans-serif"/>
             <EditText android:id="@+id/txtNombreItem" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:ems="10" android:hint="Nombre del ítem" android:inputType="textPersonName" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaNombreItem" android:background="@drawable/bg_valor_rounded" android:paddingStart="14dp" android:paddingEnd="14dp" android:minHeight="50dp" android:fontFamily="sans-serif" android:textSize="15sp"/>
@@ -15,8 +29,45 @@
             <EditText android:id="@+id/txtVal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:ems="10" android:hint="Monto / Valor" android:inputType="number" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaVal" android:background="@drawable/bg_valor_rounded" android:paddingStart="14dp" android:paddingEnd="14dp" android:minHeight="50dp" android:fontFamily="sans-serif" android:textSize="15sp"/>
             <com.google.android.material.button.MaterialButton android:id="@+id/btnGrabaItem" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginEnd="8dp" android:text="Grabar" android:textColor="@color/white" app:backgroundTint="@color/button_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@+id/btnEliminaItem" app:layout_constraintTop_toBottomOf="@+id/txtVal" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp"/>
             <!-- Botón Eliminar con signo - -->
-            <com.google.android.material.button.MaterialButton android:id="@+id/btnEliminaItem" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:padding="0dp" android:text="-" android:textColor="@color/white" android:textSize="20sp" app:backgroundTint="@color/button_red" app:layout_constraintStart_toEndOf="@+id/btnGrabaItem" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@+id/btnGrabaItem" app:cornerRadius="12dp" app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" android:fontFamily="sans-serif-medium" android:textAllCaps="false" android:insetTop="0dp" android:insetBottom="0dp"/>
-            <ListView android:id="@+id/lsvItemsUsuario" android:layout_width="match_parent" android:layout_height="200dp" android:layout_marginTop="16dp" android:choiceMode="singleChoice" android:divider="@android:color/darker_gray" android:dividerHeight="1dp" android:scrollbars="vertical" android:fadeScrollbars="false" app:layout_constraintTop_toBottomOf="@+id/btnGrabaItem" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" android:background="@drawable/bg_card_rounded" android:padding="6dp" android:clipToPadding="false"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEliminaItem"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="5dp"
+                android:fontFamily="sans-serif-medium"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text="-"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                app:backgroundTint="@color/button_red"
+                app:cornerRadius="12dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvEtiquetaItem"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.SimulaFin.Rectangular" />
+
+            <ListView
+                android:id="@+id/lsvItemsUsuario"
+                android:layout_width="363dp"
+                android:layout_height="264dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_card_rounded"
+                android:choiceMode="singleChoice"
+                android:clipToPadding="false"
+                android:divider="@android:color/darker_gray"
+                android:dividerHeight="1dp"
+                android:fadeScrollbars="false"
+                android:padding="6dp"
+                android:scrollbars="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/txtVal" />
+
             <TextView android:id="@+id/txvPiePagina" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textSize="12sp" android:layout_marginTop="20dp" android:layout_marginBottom="16dp" android:text="Gestión de Ítems: Permite administrar el catálogo global de gastos y egresos mensuales." app:layout_constraintTop_toBottomOf="@+id/lsvItemsUsuario" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" android:fontFamily="sans-serif"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

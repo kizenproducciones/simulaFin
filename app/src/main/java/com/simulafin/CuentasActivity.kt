@@ -187,7 +187,7 @@ class CuentasActivity : AppCompatActivity() {
 
                 val tvMessage = TextView(this).apply {
                     text = "La cuenta '${cuentaActual.nombreCuenta}' no se puede eliminar porque está comprometida en la simulación '$simOcupada'."
-                    setTextColor(Color.RED)
+                    setTextColor(android.graphics.Color.WHITE)
                     textSize = 15f
                     setPadding(50, 20, 50, 30)
                 }
