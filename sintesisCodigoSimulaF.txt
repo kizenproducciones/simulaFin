@@ -1,0 +1,1065 @@
+================================================================================
+TÍTULO: BaseDatosHelper.kt
+RUTA: app/src/main/java/com/simulafin/clases/BaseDatosHelper.kt
+DESCRIPCIÓN: Administrador central de la base de datos SQLite relacional del sistema SimulaFin. Define las tablas Usuarios, Cuentas, Items, Simulaciones y DetallesSimulaciones, gestionando el ciclo de vida de la BD, migraciones, CRUD completo y carga de datos de prueba Sercotec.
+ENLACES: LoginActivity.kt, CuentasActivity.kt, ItemsActivity.kt, RespaldoActivity.kt, SQLiteSimulacionRepository.kt
+================================================================================
+package com.simulafin.clases
+import android.content.ContentValues
+import android.content.ContentUris
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import java.io.File
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+class BaseDatosHelper(private val context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
+	// [EDUCATIVO]: Genera y verifica la existencia inicial del archivo de base de datos SQLite.
+	fun generaBaseDatos(): Boolean {
+		val dbFile: File = context.getDatabasePath(DATABASE_NAME)
+		val esNueva = !dbFile.exists()
+		val db = this.writableDatabase
+		CreacionBaseDatosSimula(db)
+		db.close()
+		return esNueva
+	}
+	override fun onCreate(db: SQLiteDatabase?) {
+		if (db != null) {
+			CreacionBaseDatosSimula(db)
+		}
+	}
+	// [EDUCATIVO]: Crea el esquema relacional SQLite con llaves primarias autoincrementales, restricciones UNIQUE y llaves foráneas en cascada.
+	fun CreacionBaseDatosSimula(db: SQLiteDatabase? = null) {
+		val database = db ?: this.writableDatabase
+		try { database.execSQL("DROP TABLE IF EXISTS DetalleSimulacion;") } catch (e: Exception) { e.printStackTrace() }
+		try { database.execSQL("DROP TABLE IF EXISTS Simulacion;") } catch (e: Exception) { e.printStackTrace() }
+		try { database.execSQL("DROP TABLE IF EXISTS Cuenta;") } catch (e: Exception) { e.printStackTrace() }
+		try { database.execSQL("DROP TABLE IF EXISTS Item;") } catch (e: Exception) { e.printStackTrace() }
+		try { database.execSQL("DROP TABLE IF EXISTS Usuario;") } catch (e: Exception) { e.printStackTrace() }
+		database.execSQL("""CREATE TABLE IF NOT EXISTS Usuarios (idUsuario INTEGER PRIMARY KEY AUTOINCREMENT, nombreUsuario TEXT NOT NULL UNIQUE, claveUsuario TEXT NOT NULL, saltUsuario TEXT NOT NULL DEFAULT '', fechaHoraUsuario TEXT NOT NULL DEFAULT '', esAdmin INTEGER DEFAULT 0, preferenciaTema TEXT DEFAULT '')""")
+		database.execSQL("""CREATE TABLE IF NOT EXISTS Cuentas (idCuenta INTEGER PRIMARY KEY AUTOINCREMENT, idUsuario INTEGER NOT NULL, nombreCuenta TEXT NOT NULL, totalCuenta INTEGER NOT NULL, fechaHoraCuenta TEXT NOT NULL DEFAULT '', UNIQUE(idUsuario, nombreCuenta), FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario) ON DELETE CASCADE)""")
+		database.execSQL("""CREATE TABLE IF NOT EXISTS Items (idItem INTEGER PRIMARY KEY AUTOINCREMENT, idUsuario INTEGER NOT NULL, nombreItem TEXT NOT NULL, valorItem INTEGER NOT NULL, UNIQUE(idUsuario, nombreItem), FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario) ON DELETE CASCADE)""")
+		database.execSQL("""CREATE TABLE IF NOT EXISTS Simulaciones (idSim INTEGER PRIMARY KEY AUTOINCREMENT, idCuenta INTEGER NOT NULL, idUsuario INTEGER NOT NULL, nombreSim TEXT NOT NULL, fechaHoraSim TEXT NOT NULL, totalDisponible INTEGER NOT NULL, totalEgresos INTEGER NOT NULL, meses INTEGER NOT NULL, excedente INTEGER NOT NULL, UNIQUE(idUsuario, nombreSim), FOREIGN KEY (idCuenta) REFERENCES Cuentas(idCuenta) ON DELETE CASCADE, FOREIGN KEY (idUsuario) REFERENCES Usuarios(idUsuario) ON DELETE CASCADE)""")
+		database.execSQL("""CREATE TABLE IF NOT EXISTS DetallesSimulaciones (idDetalle INTEGER PRIMARY KEY AUTOINCREMENT, idSim INTEGER NOT NULL, idItem INTEGER, nombreItem TEXT NOT NULL, valorItem INTEGER NOT NULL, FOREIGN KEY (idSim) REFERENCES Simulaciones(idSim) ON DELETE CASCADE, FOREIGN KEY (idItem) REFERENCES Items(idItem) ON DELETE SET NULL)""")
+	}
+	fun vaciarTablaUsuarios(db: SQLiteDatabase? = null) {
+		val database = db ?: this.writableDatabase
+		val isInternalDb = (db == null)
+		try {
+			if (isInternalDb) database.beginTransaction()
+			database.delete("Usuarios", null, null)
+			try { database.delete("sqlite_sequence", "name=?", arrayOf("Usuarios")) } catch (e: Exception) { e.printStackTrace() }
+			if (isInternalDb) database.setTransactionSuccessful()
+		} catch (e: Exception) { e.printStackTrace() } finally {
+			if (isInternalDb) {
+				try { database.endTransaction() } catch (e: Exception) { e.printStackTrace() }
+				database.close()
+			}
+		}
+	}
+	fun vaciarTodaLaBaseDatos() {
+		try {
+			context.deleteDatabase(DATABASE_NAME)
+			val db = this.writableDatabase
+			CreacionBaseDatosSimula(db)
+			db.close()
+			SesionUsuario.usuarioActivo = ""
+		} catch (e: Exception) { e.printStackTrace() }
+	}
+	fun obtenerCantidadUsuarios(): Int {
+		val db = this.readableDatabase
+		val cursor = db.rawQuery("SELECT COUNT(*) FROM Usuarios", null)
+		val count = if (cursor.moveToFirst()) cursor.getInt(0) else 0
+		cursor.close()
+		db.close()
+		return count
+	}
+	override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
+		if (oldVersion < 6) {
+			try { db?.execSQL("ALTER TABLE Usuarios ADD COLUMN saltUsuario TEXT DEFAULT '';") } catch (e: Exception) { e.printStackTrace() }
+		}
+	}
+	// [EDUCATIVO]: Registra usuarios aplicando hash SHA-256 más Sal para garantizar máxima seguridad de credenciales.
+	fun registrarUsuario(nombre: String, clave: String): Boolean {
+		if (existeUsuario(nombre)) return false
+		val db = this.writableDatabase
+		try {
+			val cursor = db.rawQuery("SELECT COUNT(*) FROM Usuarios", null)
+			val count = if (cursor.moveToFirst()) cursor.getInt(0) else 0
+			cursor.close()
+			val esAdminVal = if (count == 0) 1 else 0
+			val salt = HashUtils.generarSalt()
+			val claveHashed = HashUtils.hashPassword(clave, salt)
+			val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+			val values = ContentValues().apply {
+				put("nombreUsuario", nombre.trim())
+				put("claveUsuario", claveHashed)
+				put("saltUsuario", salt)
+				put("fechaHoraUsuario", fechaHoraActual)
+				put("esAdmin", esAdminVal)
+			}
+			val id = db.insert("Usuarios", null, values)
+			db.close()
+			return id != -1L
+		} catch (e: Exception) {
+			e.printStackTrace()
+			try { db.close() } catch (ex: Exception) { ex.printStackTrace() }
+			return false
+		}
+	}
+	fun validarUsuario(nombre: String, clave: String): Boolean {
+		val db = this.readableDatabase
+		var esValido = false
+		try {
+			val cursor = db.rawQuery("SELECT claveUsuario, saltUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombre.trim()))
+			if (cursor.moveToFirst()) {
+				val idxHash = cursor.getColumnIndex("claveUsuario")
+				val idxSalt = cursor.getColumnIndex("saltUsuario")
+				if (idxHash >= 0) {
+					val hashGuardado = cursor.getString(idxHash) ?: ""
+					val saltGuardado = if (idxSalt >= 0) cursor.getString(idxSalt) ?: "" else ""
+					val hashCalculado = HashUtils.hashPassword(clave, saltGuardado)
+					val hashSinSalt = HashUtils.hashPassword(clave, "")
+					if (hashGuardado == hashCalculado || hashGuardado == hashSinSalt || hashGuardado == clave) {
+						esValido = true
+					}
+				}
+			}
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() } finally {
+			try { db.close() } catch (e: Exception) { e.printStackTrace() }
+		}
+		return esValido
+	}
+	fun verificarPasswordAdmin(password: String): Boolean {
+		if (password.isBlank()) return false
+		val uActivo = SesionUsuario.usuarioActivo
+		if (uActivo.isNotBlank() && uActivo != "Usuario Activo") {
+			if (validarUsuario(uActivo, password)) return true
+		}
+		var esValido = false
+		val db = this.readableDatabase
+		try {
+			val cursor = db.rawQuery("SELECT claveUsuario, saltUsuario FROM Usuarios WHERE esAdmin = 1 OR esAdmin = '1'", null)
+			while (cursor.moveToNext()) {
+				val idxHash = cursor.getColumnIndex("claveUsuario")
+				val idxSalt = cursor.getColumnIndex("saltUsuario")
+				if (idxHash >= 0) {
+					val hashGuardado = cursor.getString(idxHash) ?: ""
+					val saltGuardado = if (idxSalt >= 0) cursor.getString(idxSalt) ?: "" else ""
+					val hashCalculado = HashUtils.hashPassword(password, saltGuardado)
+					val hashSinSalt = HashUtils.hashPassword(password, "")
+					if (hashGuardado == hashCalculado || hashGuardado == hashSinSalt || hashGuardado == password) {
+						esValido = true
+						break
+					}
+				}
+			}
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() } finally {
+			try { db.close() } catch (e: Exception) { e.printStackTrace() }
+		}
+		return esValido
+	}
+	fun actualizarUsuario(nombreAnterior: String, nombreNuevo: String, claveNueva: String): Boolean {
+		val db = this.writableDatabase
+		val salt = HashUtils.generarSalt()
+		val claveHashed = HashUtils.hashPassword(claveNueva, salt)
+		val values = ContentValues().apply {
+			put("nombreUsuario", nombreNuevo.trim())
+			put("claveUsuario", claveHashed)
+			put("saltUsuario", salt)
+		}
+		var filas = db.update("Usuarios", values, "LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreAnterior.trim()))
+		if (filas == 0 && nombreNuevo.isNotBlank()) {
+			filas = db.update("Usuarios", values, "LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreNuevo.trim()))
+		}
+		db.close()
+		return filas > 0
+	}
+	fun existeUsuario(nombre: String): Boolean {
+		val db = this.readableDatabase
+		val cursor = db.rawQuery("SELECT idUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombre.trim()))
+		val existe = cursor.moveToFirst()
+		cursor.close()
+		db.close()
+		return existe
+	}
+	fun obtenerIdUsuarioActivo(nombreUsuario: String): Int {
+		val db = this.readableDatabase
+		val cursor = db.rawQuery("SELECT idUsuario FROM Usuarios WHERE LOWER(nombreUsuario) = LOWER(?)", arrayOf(nombreUsuario.trim()))
+		val id = if (cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow("idUsuario")) else 1
+		cursor.close()
+		db.close()
+		return id
+	}
+	fun obtenerNombreUsuarioActivo(nombreActual: String = SesionUsuario.usuarioActivo): String {
+		if (nombreActual.isNotBlank() && nombreActual != "Usuario Activo") return nombreActual
+		var nombreEncontrado = ""
+		try {
+			val db = this.readableDatabase
+			val cursor = db.query("Usuarios", arrayOf("nombreUsuario"), null, null, null, null, "idUsuario ASC", "1")
+			if (cursor.moveToFirst()) {
+				val idx = cursor.getColumnIndex("nombreUsuario")
+				if (idx >= 0) {
+					val nom = cursor.getString(idx)
+					if (!nom.isNullOrBlank()) nombreEncontrado = nom
+				}
+			}
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() }
+		if (nombreEncontrado.isNotBlank()) SesionUsuario.usuarioActivo = nombreEncontrado
+		return nombreEncontrado
+	}
+	fun obtenerCuentas(idUsuario: Int = 0): List<Cuenta> {
+		val lista = mutableListOf<Cuenta>()
+		val db = this.readableDatabase
+		val cursor = if (idUsuario > 0) {
+			db.query("Cuentas", null, "idUsuario = ?", arrayOf(idUsuario.toString()), null, null, "nombreCuenta ASC")
+		} else {
+			db.query("Cuentas", null, null, null, null, null, "nombreCuenta ASC")
+		}
+		if (cursor.moveToFirst()) {
+			val idCIndex = cursor.getColumnIndex("idCuenta")
+			val idUIndex = cursor.getColumnIndex("idUsuario")
+			val nomIndex = cursor.getColumnIndex("nombreCuenta")
+			val totIndex = cursor.getColumnIndex("totalCuenta")
+			val fecIndex = cursor.getColumnIndex("fechaHoraCuenta")
+			do {
+				val idC = if (idCIndex >= 0) cursor.getInt(idCIndex) else 0
+				val idU = if (idUIndex >= 0) cursor.getInt(idUIndex) else 0
+				val nom = if (nomIndex >= 0) cursor.getString(nomIndex) else ""
+				val tot = if (totIndex >= 0) cursor.getInt(totIndex) else 0
+				val fec = if (fecIndex >= 0) cursor.getString(fecIndex) ?: "" else ""
+				lista.add(Cuenta(idC, idU, nom, tot, fec))
+			} while (cursor.moveToNext())
+		}
+		cursor.close()
+		db.close()
+		return lista
+	}
+	fun insertarCuenta(idUsuario: Int, nombre: String, total: Int): Boolean {
+		val db = this.writableDatabase
+		val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+		val values = ContentValues().apply {
+			put("idUsuario", idUsuario)
+			put("nombreCuenta", nombre)
+			put("totalCuenta", total)
+			put("fechaHoraCuenta", fechaHoraActual)
+		}
+		val id = db.insertWithOnConflict("Cuentas", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+		db.close()
+		return id != -1L
+	}
+	fun actualizarCuenta(idCuenta: Int, nombre: String, total: Int): Boolean {
+		val db = this.writableDatabase
+		val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+		val values = ContentValues().apply {
+			put("nombreCuenta", nombre)
+			put("totalCuenta", total)
+			put("fechaHoraCuenta", fechaHoraActual)
+		}
+		val filas = db.update("Cuentas", values, "idCuenta = ?", arrayOf(idCuenta.toString()))
+		db.close()
+		return filas > 0
+	}
+	fun eliminarCuenta(idCuenta: Int): Boolean {
+		val db = this.writableDatabase
+		db.beginTransaction()
+		var filas = 0
+		try {
+			db.execSQL("DELETE FROM DetallesSimulaciones WHERE idSim IN (SELECT idSim FROM Simulaciones WHERE idCuenta = ?)", arrayOf(idCuenta.toString()))
+			db.delete("Simulaciones", "idCuenta = ?", arrayOf(idCuenta.toString()))
+			filas = db.delete("Cuentas", "idCuenta = ?", arrayOf(idCuenta.toString()))
+			db.setTransactionSuccessful()
+		} catch (e: Exception) { e.printStackTrace() } finally {
+			try { db.endTransaction() } catch (e: Exception) { e.printStackTrace() }
+			db.close()
+		}
+		return filas > 0
+	}
+	fun cuentaOcupada(idCuenta: Int): String {
+		var nombreSim = ""
+		try {
+			val db = this.readableDatabase
+			val cursor = db.query("Simulaciones", arrayOf("nombreSim"), "idCuenta = ?", arrayOf(idCuenta.toString()), null, null, null, "1")
+			if (cursor.moveToFirst()) {
+				val colIndex = cursor.getColumnIndex("nombreSim")
+				if (colIndex >= 0) nombreSim = cursor.getString(colIndex) ?: ""
+			}
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() }
+		return nombreSim
+	}
+	fun obtenerItems(idUsuario: Int = 0): List<Item> {
+		val lista = mutableListOf<Item>()
+		val db = this.readableDatabase
+		val cursor = if (idUsuario > 0) {
+			db.query("Items", null, "idUsuario = ?", arrayOf(idUsuario.toString()), null, null, "nombreItem ASC")
+		} else {
+			db.query("Items", null, null, null, null, null, "nombreItem ASC")
+		}
+		if (cursor.moveToFirst()) {
+			val idIIndex = cursor.getColumnIndex("idItem")
+			val idUIndex = cursor.getColumnIndex("idUsuario")
+			val nomIndex = cursor.getColumnIndex("nombreItem")
+			val valIndex = cursor.getColumnIndex("valorItem")
+			do {
+				val idI = if (idIIndex >= 0) cursor.getInt(idIIndex) else 0
+				val idU = if (idUIndex >= 0) cursor.getInt(idUIndex) else 0
+				val nom = if (nomIndex >= 0) cursor.getString(nomIndex) else ""
+				val vItem = if (valIndex >= 0) cursor.getInt(valIndex) else 0
+				lista.add(Item(idI, idU, nom, vItem))
+			} while (cursor.moveToNext())
+		}
+		cursor.close()
+		db.close()
+		return lista
+	}
+	fun insertarItem(idUsuario: Int, nombre: String, valor: Int): Boolean {
+		val db = this.writableDatabase
+		val values = ContentValues().apply {
+			put("idUsuario", idUsuario)
+			put("nombreItem", nombre)
+			put("valorItem", valor)
+		}
+		val id = db.insertWithOnConflict("Items", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+		db.close()
+		return id != -1L
+	}
+	fun actualizarItem(idItem: Int, nombre: String, valor: Int): Boolean {
+		val db = this.writableDatabase
+		val values = ContentValues().apply {
+			put("nombreItem", nombre)
+			put("valorItem", valor)
+		}
+		val filas = db.update("Items", values, "idItem = ?", arrayOf(idItem.toString()))
+		db.close()
+		return filas > 0
+	}
+	fun eliminarItem(idItem: Int): Boolean {
+		val db = this.writableDatabase
+		val filas = db.delete("Items", "idItem = ?", arrayOf(idItem.toString()))
+		db.close()
+		return filas > 0
+	}
+	fun itemOcupado(idItem: Int): String {
+		var nombreSim = ""
+		try {
+			val db = this.readableDatabase
+			val query = "SELECT s.nombreSim FROM DetallesSimulaciones d INNER JOIN Simulaciones s ON d.idSim = s.idSim WHERE d.idItem = ? LIMIT 1"
+			val cursor = db.rawQuery(query, arrayOf(idItem.toString()))
+			if (cursor.moveToFirst()) {
+				val colIndex = cursor.getColumnIndex("nombreSim")
+				if (colIndex >= 0) nombreSim = cursor.getString(colIndex) ?: ""
+			}
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() }
+		return nombreSim
+	}
+	fun obtenerSimulaciones(idUsuario: Int = 0): List<Simulacion> {
+		val lista = mutableListOf<Simulacion>()
+		val db = this.readableDatabase
+		val cursor = if (idUsuario > 0) {
+			db.query("Simulaciones", null, "idUsuario = ?", arrayOf(idUsuario.toString()), null, null, "idSim DESC")
+		} else {
+			db.query("Simulaciones", null, null, null, null, null, "idSim DESC")
+		}
+		if (cursor.moveToFirst()) {
+			val idSIndex = cursor.getColumnIndex("idSim")
+			val idCIndex = cursor.getColumnIndex("idCuenta")
+			val idUIndex = cursor.getColumnIndex("idUsuario")
+			val nomIndex = cursor.getColumnIndex("nombreSim")
+			val fecIndex = cursor.getColumnIndex("fechaHoraSim")
+			val dispIndex = cursor.getColumnIndex("totalDisponible")
+			val egrIndex = cursor.getColumnIndex("totalEgresos")
+			val mesIndex = cursor.getColumnIndex("meses")
+			val excIndex = cursor.getColumnIndex("excedente")
+			do {
+				val idS = if (idSIndex >= 0) cursor.getInt(idSIndex) else 0
+				val idC = if (idCIndex >= 0) cursor.getInt(idCIndex) else 0
+				val idU = if (idUIndex >= 0) cursor.getInt(idUIndex) else 0
+				val nom = if (nomIndex >= 0) cursor.getString(nomIndex) else ""
+				val fec = if (fecIndex >= 0) cursor.getString(fecIndex) ?: "" else ""
+				val disp = if (dispIndex >= 0) cursor.getInt(dispIndex) else 0
+				val egr = if (egrIndex >= 0) cursor.getInt(egrIndex) else 0
+				val mes = if (mesIndex >= 0) cursor.getInt(mesIndex) else 0
+				val exc = if (excIndex >= 0) cursor.getInt(excIndex) else 0
+				lista.add(Simulacion(idS, idC, idU, nom, fec, disp, egr, mes, exc))
+			} while (cursor.moveToNext())
+		}
+		cursor.close()
+		db.close()
+		return lista
+	}
+	fun insertarSimulacion(idCuenta: Int, idUsuario: Int, nombreSim: String, totalDisponible: Int, totalEgresos: Int, meses: Int, excedente: Int): Long {
+		val db = this.writableDatabase
+		val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+		val values = ContentValues().apply {
+			put("idCuenta", idCuenta)
+			put("idUsuario", idUsuario)
+			put("nombreSim", nombreSim)
+			put("fechaHoraSim", fechaHoraActual)
+			put("totalDisponible", totalDisponible)
+			put("totalEgresos", totalEgresos)
+			put("meses", meses)
+			put("excedente", excedente)
+		}
+		val id = db.insertWithOnConflict("Simulaciones", null, values, SQLiteDatabase.CONFLICT_REPLACE)
+		db.close()
+		return id
+	}
+	fun obtenerDetallesSimulacion(idSim: Int): List<DetalleSimulacion> {
+		val lista = mutableListOf<DetalleSimulacion>()
+		val db = this.readableDatabase
+		val cursor = db.query("DetallesSimulaciones", null, "idSim = ?", arrayOf(idSim.toString()), null, null, null)
+		if (cursor.moveToFirst()) {
+			val idDIndex = cursor.getColumnIndex("idDetalle")
+			val idSIndex = cursor.getColumnIndex("idSim")
+			val idIIndex = cursor.getColumnIndex("idItem")
+			val nomIndex = cursor.getColumnIndex("nombreItem")
+			val valIndex = cursor.getColumnIndex("valorItem")
+			do {
+				val idD = if (idDIndex >= 0) cursor.getInt(idDIndex) else 0
+				val idS = if (idSIndex >= 0) cursor.getInt(idSIndex) else 0
+				val idI = if (idIIndex >= 0) cursor.getInt(idIIndex) else 0
+				val nom = if (nomIndex >= 0) cursor.getString(nomIndex) else ""
+				val vItem = if (valIndex >= 0) cursor.getInt(valIndex) else 0
+				lista.add(DetalleSimulacion(idD, idS, idI, nom, vItem))
+			} while (cursor.moveToNext())
+		}
+		cursor.close()
+		db.close()
+		return lista
+	}
+	fun simulacionConDetalle(idSim: Int): Boolean {
+		var tieneDetalles = false
+		try {
+			val db = this.readableDatabase
+			val cursor = db.query("DetallesSimulaciones", arrayOf("idDetalle"), "idSim = ?", arrayOf(idSim.toString()), null, null, null, "1")
+			tieneDetalles = cursor.moveToFirst()
+			cursor.close()
+		} catch (e: Exception) { e.printStackTrace() }
+		return tieneDetalles
+	}
+	fun eliminarSimulacion(idsimulacion: Int): Boolean {
+		val db = this.writableDatabase
+		db.delete("DetallesSimulaciones", "idSim = ?", arrayOf(idsimulacion.toString()))
+		val filas = db.delete("Simulaciones", "idSim = ?", arrayOf(idsimulacion.toString()))
+		db.close()
+		return filas > 0
+	}
+	// [EDUCATIVO]: Genera y carga el escenario de datos predeterminado Sercotec asociándolo a todos los usuarios del sistema.
+	fun generaBaseDatosParaAnalisis(): Boolean {
+		return try {
+			val usuariosExistentes = mutableListOf<ContentValues>()
+			try {
+				val dbActiva = this.readableDatabase
+				val cursor = dbActiva.query("Usuarios", null, null, null, null, null, null)
+				while (cursor.moveToNext()) {
+					val cv = ContentValues().apply {
+						val idxNom = cursor.getColumnIndex("nombreUsuario")
+						val idxHash = cursor.getColumnIndex("claveUsuario")
+						val idxSalt = cursor.getColumnIndex("saltUsuario")
+						val idxFecha = cursor.getColumnIndex("fechaHoraUsuario")
+						val idxAdmin = cursor.getColumnIndex("esAdmin")
+						val idxTema = cursor.getColumnIndex("preferenciaTema")
+						if (idxNom >= 0) put("nombreUsuario", cursor.getString(idxNom))
+						if (idxHash >= 0) put("claveUsuario", cursor.getString(idxHash))
+						if (idxSalt >= 0) put("saltUsuario", cursor.getString(idxSalt))
+						if (idxFecha >= 0) put("fechaHoraUsuario", cursor.getString(idxFecha))
+						if (idxAdmin >= 0) put("esAdmin", cursor.getInt(idxAdmin))
+						if (idxTema >= 0) put("preferenciaTema", cursor.getString(idxTema))
+					}
+					usuariosExistentes.add(cv)
+				}
+				cursor.close()
+			} catch (e: Exception) { e.printStackTrace() }
+			val dbFile = context.getDatabasePath("baseParaAnalisis.db")
+			dbFile.parentFile?.mkdirs()
+			if (dbFile.exists()) dbFile.delete()
+			val db = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+			CreacionBaseDatosSimula(db)
+			val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+			if (usuariosExistentes.isNotEmpty()) {
+				for (cv in usuariosExistentes) {
+					db.insertWithOnConflict("Usuarios", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+				}
+			} else {
+				val nombreUser = SesionUsuario.usuarioActivo.ifBlank { "Usuario" }
+				val saltTest = HashUtils.generarSalt()
+				val claveTestHashed = HashUtils.hashPassword("1234", saltTest)
+				val cvUser = ContentValues().apply {
+					put("nombreUsuario", nombreUser)
+					put("claveUsuario", claveTestHashed)
+					put("saltUsuario", saltTest)
+					put("fechaHoraUsuario", fechaHoraActual)
+					put("esAdmin", 1)
+				}
+				db.insertWithOnConflict("Usuarios", null, cvUser, SQLiteDatabase.CONFLICT_IGNORE)
+			}
+			val userIds = mutableListOf<Int>()
+			val cursorUsers = db.query("Usuarios", arrayOf("idUsuario"), null, null, null, null, null)
+			while (cursorUsers.moveToNext()) {
+				val idx = cursorUsers.getColumnIndex("idUsuario")
+				if (idx >= 0) userIds.add(cursorUsers.getInt(idx))
+			}
+			cursorUsers.close()
+			if (userIds.isEmpty()) userIds.add(1)
+			val montoCuenta = 10222333
+			val nombreCuenta = "Cuenta Sercotec Fondo Fijo"
+			val itemsSim1 = listOf(Pair("Arriendo", 450000), Pair("Movilización y Transporte", 150000), Pair("Internet y Celular", 80000), Pair("Sueldo Diseñador", 500000), Pair("Adicionales", 70000))
+			val itemsSim2 = listOf(Pair("Arriendo", 450000), Pair("Movilización y Transporte", 200000), Pair("Internet y Celular", 100000), Pair("Sueldo Diseñador", 800000), Pair("Adicionales", 150000))
+			val itemsSim3 = listOf(Pair("Arriendo", 350000), Pair("Movilización y Transporte", 100000), Pair("Internet y Celular", 60000), Pair("Sueldo Diseñador", 350000), Pair("Adicionales", 40000))
+			for (uId in userIds) {
+				val cvCta = ContentValues().apply {
+					put("idUsuario", uId)
+					put("nombreCuenta", nombreCuenta)
+					put("totalCuenta", montoCuenta)
+					put("fechaHoraCuenta", fechaHoraActual)
+				}
+				val idCuenta = db.insertWithOnConflict("Cuentas", null, cvCta, SQLiteDatabase.CONFLICT_REPLACE)
+				insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-1", montoCuenta, itemsSim1)
+				insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-2", montoCuenta, itemsSim2)
+				insertarSimulacionConItemsEnDb(db, uId, idCuenta.toInt(), "sim1-3", montoCuenta, itemsSim3)
+			}
+			db.close()
+			try { this.close() } catch (e: Exception) { e.printStackTrace() }
+			context.deleteDatabase(DATABASE_NAME)
+			val dbActiva = context.getDatabasePath(DATABASE_NAME)
+			dbActiva.parentFile?.mkdirs()
+			dbFile.copyTo(dbActiva, overwrite = true)
+			true
+		} catch (e: Exception) {
+			e.printStackTrace()
+			false
+		}
+	}
+	private fun insertarSimulacionConItemsEnDb(db: SQLiteDatabase, idUsuario: Int, idCuenta: Int, nombreSim: String, montoDisponible: Int, items: List<Pair<String, Int>>) {
+		val fechaHoraActual = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
+		val totalEgresos = items.sumOf { it.second }
+		val meses = if (totalEgresos > 0) montoDisponible / totalEgresos else 0
+		val excedente = if (totalEgresos > 0) montoDisponible - (meses * totalEgresos) else montoDisponible
+		val cvSim = ContentValues().apply {
+			put("idCuenta", idCuenta)
+			put("idUsuario", idUsuario)
+			put("nombreSim", nombreSim)
+			put("fechaHoraSim", fechaHoraActual)
+			put("totalDisponible", montoDisponible)
+			put("totalEgresos", totalEgresos)
+			put("meses", meses)
+			put("excedente", excedente)
+		}
+		val idSim = db.insertWithOnConflict("Simulaciones", null, cvSim, SQLiteDatabase.CONFLICT_REPLACE)
+		for (pair in items) {
+			val cvItem = ContentValues().apply {
+				put("idUsuario", idUsuario)
+				put("nombreItem", pair.first)
+				put("valorItem", pair.second)
+			}
+			val idItem = db.insertWithOnConflict("Items", null, cvItem, SQLiteDatabase.CONFLICT_REPLACE)
+			val cvDet = ContentValues().apply {
+				put("idSim", idSim)
+				if (idItem > 0) put("idItem", idItem)
+				put("nombreItem", pair.first)
+				put("valorItem", pair.second)
+			}
+			db.insert("DetallesSimulaciones", null, cvDet)
+		}
+	}
+	companion object {
+		const val DATABASE_NAME = "simulafin.db"
+		private const val DATABASE_VERSION = 6
+	}
+}
+
+================================================================================
+TÍTULO: SimulacionCalculo.kt
+RUTA: app/src/main/java/com/simulafin/domain/SimulacionCalculo.kt
+DESCRIPCIÓN: Objeto de dominio que encapsula la lógica matemática pura para calcular totales de egresos, meses enteros de duración (runway) y excedente monetario.
+ENLACES: SimulacionController.kt, SimulacionActivity.kt, OutSimResumenActivity.kt, CasosDeUsoSimulacionTest.kt
+================================================================================
+package com.simulafin.domain
+data class DetalleSimulacionEntrada(
+	val nombreItem: String,
+	val valorItem: Int
+)
+data class ResultadoCalculoSimulacion(
+	val totalEgresos: Long,
+	val meses: Long,
+	val excedente: Long
+)
+object SimulacionCalculo {
+	// [EDUCATIVO]: Acumula el egreso total validando desbordamientos numéricos con Rango MaxLong.
+	fun calcular(totalDisponible: Long, detalles: List<DetalleSimulacionEntrada>): ResultadoCalculoSimulacion {
+		val totalEgresos = detalles.fold(0L) { total, detalle ->
+			val valor = detalle.valorItem.toLong()
+			if (valor > Long.MAX_VALUE - total) {
+				throw ArithmeticException("El total de los ítems excede el rango numérico.")
+			}
+			total + valor
+		}
+		return calcularTotales(totalDisponible, totalEgresos)
+	}
+	// [EDUCATIVO]: La división entera (montoDisponible / totalEgresos) entrega los meses completos de supervivencia financiera.
+	fun calcularTotales(totalDisponible: Long, totalEgresos: Long): ResultadoCalculoSimulacion {
+		val meses = if (totalEgresos > 0L) totalDisponible / totalEgresos else 0L
+		val excedente = if (totalEgresos > 0L) {
+			totalDisponible - (meses * totalEgresos)
+		} else {
+			totalDisponible
+		}
+		return ResultadoCalculoSimulacion(totalEgresos, meses, excedente)
+	}
+}
+
+================================================================================
+TÍTULO: SimulacionController.kt
+RUTA: app/src/main/java/com/simulafin/controller/SimulacionController.kt
+DESCRIPCIÓN: Controlador orquestador del patrón MVC/Clean Architecture. Valida los datos de entrada, ejecuta los cálculos de dominio y gestiona transacciones mediante el repositorio.
+ENLACES: SimulacionRepository.kt, SimulacionCalculo.kt, SimulacionActivity.kt, SimulacionInputFragment.kt
+================================================================================
+package com.simulafin.controller
+import android.database.sqlite.SQLiteException
+import com.simulafin.clases.Cuenta
+import com.simulafin.clases.DetalleSimulacion
+import com.simulafin.clases.Item
+import com.simulafin.clases.Simulacion
+import com.simulafin.data.SimulacionRepository
+import com.simulafin.domain.DetalleSimulacionEntrada
+import com.simulafin.domain.SimulacionCalculo
+data class GuardarSimulacionCommand(
+	val idUsuario: Int,
+	val nombreSimulacion: String,
+	val nombreCuenta: String,
+	val totalDisponible: Long,
+	val detalles: List<DetalleSimulacionEntrada>
+)
+sealed class GuardarSimulacionResultado {
+	object RequiereConfirmacionSobrescritura : GuardarSimulacionResultado()
+	data class Guardada(val idSimulacion: Int) : GuardarSimulacionResultado()
+	data class Rechazada(val mensaje: String) : GuardarSimulacionResultado()
+	data class Error(val mensaje: String) : GuardarSimulacionResultado()
+}
+class SimulacionController(private val repository: SimulacionRepository) {
+	fun obtenerIdUsuarioActivo(nombreUsuario: String): Int = repository.obtenerIdUsuarioActivo(nombreUsuario)
+	fun obtenerNombreUsuarioActivo(nombreUsuario: String): String = repository.obtenerNombreUsuarioActivo(nombreUsuario)
+	fun obtenerSimulaciones(idUsuario: Int): List<Simulacion> = repository.obtenerSimulaciones(idUsuario)
+	fun obtenerCuentas(idUsuario: Int): List<Cuenta> = repository.obtenerCuentas(idUsuario)
+	fun obtenerItems(idUsuario: Int): List<Item> = repository.obtenerItems(idUsuario)
+	fun obtenerDetallesSimulacion(idSimulacion: Int): List<DetalleSimulacion> = repository.obtenerDetallesSimulacion(idSimulacion)
+	fun eliminarSimulacion(idSimulacion: Int): Boolean = repository.eliminarSimulacion(idSimulacion)
+	fun actualizarCuenta(idCuenta: Int, nombre: String, total: Int): Boolean = repository.actualizarCuenta(idCuenta, nombre, total)
+	fun cuentaOcupada(idCuenta: Int): String = repository.cuentaOcupada(idCuenta)
+	fun eliminarCuenta(idCuenta: Int): Boolean = repository.eliminarCuenta(idCuenta)
+	fun itemOcupado(idItem: Int): String = repository.itemOcupado(idItem)
+	fun eliminarItem(idItem: Int): Boolean = repository.eliminarItem(idItem)
+	fun insertarSimulacion(idCuenta: Int, idUsuario: Int, nombre: String, totalDisponible: Int, totalEgresos: Int, meses: Int, excedente: Int): Long = repository.insertarSimulacion(idCuenta, idUsuario, nombre, totalDisponible, totalEgresos, meses, excedente)
+	fun insertarCuenta(idUsuario: Int, nombre: String, total: Int): Boolean = repository.insertarCuenta(idUsuario, nombre, total)
+	fun insertarItem(idUsuario: Int, nombre: String, valor: Int): Boolean = repository.insertarItem(idUsuario, nombre, valor)
+	// [EDUCATIVO]: Ejecuta la secuencia de guardado con validación de sobrescritura para proteger la integridad de los datos.
+	fun guardar(command: GuardarSimulacionCommand, sobrescribirConfirmado: Boolean = false): GuardarSimulacionResultado {
+		validar(command)?.let { return GuardarSimulacionResultado.Rechazada(it) }
+		val nombreSimulacion = command.nombreSimulacion.trim()
+		val nombreCuenta = command.nombreCuenta.trim()
+		val detalles = command.detalles.map { it.copy(nombreItem = it.nombreItem.trim()) }
+		val resultadoCalculo = try {
+			SimulacionCalculo.calcular(command.totalDisponible, detalles)
+		} catch (_: ArithmeticException) {
+			return GuardarSimulacionResultado.Rechazada("El total de los ítems excede el valor permitido.")
+		}
+		if (!valoresPersistibles(command, resultadoCalculo.totalEgresos, resultadoCalculo.meses, resultadoCalculo.excedente)) {
+			return GuardarSimulacionResultado.Rechazada("Uno o más montos exceden el valor permitido para guardar.")
+		}
+		return try {
+			val idCuenta = repository.obtenerIdCuenta(command.idUsuario, nombreCuenta) ?: return GuardarSimulacionResultado.Rechazada("Seleccione una cuenta válida antes de guardar.")
+			val idExistente = repository.obtenerSimulacionId(command.idUsuario, nombreSimulacion)
+			if (!sobrescribirConfirmado && idExistente != null && repository.tieneDetalles(idExistente)) {
+				return GuardarSimulacionResultado.RequiereConfirmacionSobrescritura
+			}
+			val idSimulacion = repository.guardarCompleta(idUsuario = command.idUsuario, idCuenta = idCuenta, nombreSimulacion = nombreSimulacion, totalDisponible = command.totalDisponible.toInt(), resultado = resultadoCalculo, detalles = detalles)
+			GuardarSimulacionResultado.Guardada(idSimulacion)
+		} catch (_: SQLiteException) {
+			GuardarSimulacionResultado.Error("No se pudo guardar la simulación. No se guardaron cambios parciales.")
+		}
+	}
+	private fun validar(command: GuardarSimulacionCommand): String? {
+		if (command.idUsuario <= 0) return "No se pudo identificar al usuario activo."
+		if (command.nombreSimulacion.isBlank()) return "Ingrese o seleccione una simulación válida."
+		if (command.nombreCuenta.isBlank()) return "Seleccione una cuenta válida antes de guardar."
+		if (command.totalDisponible < 0) return "El monto de la cuenta no puede ser negativo."
+		if (command.detalles.isEmpty()) return "Debe agregar al menos un ítem para guardar la simulación."
+		if (command.detalles.any { it.nombreItem.trim().isEmpty() || it.valorItem < 0 }) {
+			return "Revise los nombres y montos de los ítems."
+		}
+		return null
+	}
+	private fun valoresPersistibles(command: GuardarSimulacionCommand, totalEgresos: Long, meses: Long, excedente: Long): Boolean {
+		return command.totalDisponible <= Int.MAX_VALUE && totalEgresos <= Int.MAX_VALUE && meses <= Int.MAX_VALUE && excedente <= Int.MAX_VALUE
+	}
+}
+
+================================================================================
+TÍTULO: LoginActivity.kt
+RUTA: app/src/main/java/com/simulafin/LoginActivity.kt
+DESCRIPCIÓN: Pantalla de autenticación inicial del sistema. Verifica las credenciales introducidas contra la BD SQLite y gestiona el enlace a registro de nuevos usuarios.
+ENLACES: BaseDatosHelper.kt, MainActivity.kt, registroUsuarioNuevo.kt, PresentaClave.kt
+================================================================================
+package com.simulafin
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.BaseDatosHelper
+import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaClave
+import com.simulafin.clases.presentaPie
+class LoginActivity : AppCompatActivity() {
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_login)
+		presentaPie("Ingrese sus credenciales para acceder al sistema de simulaciones financieras SimulaFin.")
+		val dbHelper = BaseDatosHelper(this)
+		dbHelper.generaBaseDatos()
+		val prefs = getSharedPreferences("SimulaFinPrefs", MODE_PRIVATE)
+		val esPrimeraEjecucion = prefs.getBoolean("es_primera_ejecucion", true)
+		if (esPrimeraEjecucion) {
+			dbHelper.vaciarTodaLaBaseDatos()
+			prefs.edit().putBoolean("es_primera_ejecucion", false).apply()
+		}
+		val etUsuario = findViewById<EditText>(R.id.etUsuario)
+		val etPassword = findViewById<EditText>(R.id.etPassword)
+		etPassword.presentaClave()
+		val btnIngresar = findViewById<Button>(R.id.btnIngresar)
+		val tvRegistrarseLink = findViewById<TextView>(R.id.tvRegistrarseLink)
+		btnIngresar.setOnClickListener {
+			val usuario = etUsuario.text.toString().trim()
+			val password = etPassword.text.toString().trim()
+			if (usuario.isEmpty() || password.isEmpty()) {
+				Toast.makeText(this, "Por favor ingrese usuario y contraseña", Toast.LENGTH_SHORT).show()
+				return@setOnClickListener
+			}
+			val cantidadUsuarios = dbHelper.obtenerCantidadUsuarios()
+			if (cantidadUsuarios == 0) {
+				Toast.makeText(this, "No hay usuarios registrados. Por favor regístrese primero.", Toast.LENGTH_SHORT).show()
+				return@setOnClickListener
+			}
+			val esValido = dbHelper.validarUsuario(usuario, password)
+			if (esValido) {
+				SesionUsuario.usuarioActivo = usuario
+				Toast.makeText(this, "Bienvenido $usuario", Toast.LENGTH_SHORT).show()
+				val intentMain = Intent(this, MainActivity::class.java)
+				startActivity(intentMain)
+				finish()
+			} else {
+				Toast.makeText(this, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+			}
+		}
+		tvRegistrarseLink?.setOnClickListener {
+			val intent = Intent(this, registroUsuarioNuevo::class.java)
+			startActivity(intent)
+		}
+	}
+}
+
+================================================================================
+TÍTULO: MainActivity.kt
+RUTA: app/src/main/java/com/simulafin/MainActivity.kt
+DESCRIPCIÓN: Menú principal de la aplicación que da acceso a las secciones de Simulaciones, Cuentas, Ítems, Edición de Usuario y Respaldos.
+ENLACES: MenuSimActivity.kt, CuentasActivity.kt, ItemsActivity.kt, RegistroActivity.kt, RespaldoActivity.kt
+================================================================================
+package com.simulafin
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionSimulacion
+import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
+class MainActivity : AppCompatActivity() {
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_main)
+		presentaPie("Menú Principal: Seleccione una opción para gestionar Simulaciones, Cuentas, Ítems, Usuarios o Respaldos.")
+		val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+		txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+		val btnSimulaciones = findViewById<Button>(R.id.btnSimulaciones)
+		val btnCuentas = findViewById<Button>(R.id.btnCuentas)
+		val btnItems = findViewById<Button>(R.id.btnItems)
+		val btnRegistro = findViewById<Button>(R.id.btnRegistro)
+		val btnRespaldo = findViewById<Button>(R.id.btnRespaldo)
+		findViewById<Button>(R.id.btnCerrarSesion).setOnClickListener {
+			SesionUsuario.usuarioActivo = ""
+			SesionSimulacion.limpiar()
+			val intent = Intent(this, LoginActivity::class.java).apply {
+				flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+			}
+			startActivity(intent)
+			finish()
+		}
+		btnSimulaciones.setOnClickListener { startActivity(Intent(this, MenuSimActivity::class.java)) }
+		btnCuentas.setOnClickListener { startActivity(Intent(this, CuentasActivity::class.java)) }
+		btnItems.setOnClickListener { startActivity(Intent(this, ItemsActivity::class.java)) }
+		btnRegistro.setOnClickListener { startActivity(Intent(this, RegistroActivity::class.java)) }
+		btnRespaldo.setOnClickListener { startActivity(Intent(this, RespaldoActivity::class.java)) }
+	}
+}
+
+================================================================================
+TÍTULO: MenuSimActivity.kt
+RUTA: app/src/main/java/com/simulafin/MenuSimActivity.kt
+DESCRIPCIÓN: Submenú de simulaciones que redirige al flujo Paso a Paso, la síntesis con Fragments, Consulta de Simulaciones o Análisis Comparativo.
+ENLACES: InputSimCuentaActivity.kt, SimulacionActivity.kt, ConsultaSimulacionesActivity.kt, AnalisisSimActivity.kt
+================================================================================
+package com.simulafin
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.presentaPie
+class MenuSimActivity : AppCompatActivity() {
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_menu_sim)
+		findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+		presentaPie("Menú de Simulación: Elija entre el flujo Paso a Paso, la síntesis con Fragments, consultar simulaciones o análisis.")
+		val txvUsuarioActivo = findViewById<TextView>(R.id.txvUsuarioActivo)
+		txvUsuarioActivo?.text = "Usuario: ${SesionUsuario.usuarioActivo}"
+		findViewById<ImageView>(R.id.btnHome)?.setOnClickListener {
+			val intent = Intent(this, MainActivity::class.java).apply { flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP }
+			startActivity(intent)
+			finish()
+		}
+		findViewById<Button>(R.id.btnPasoApaso)?.setOnClickListener { startActivity(Intent(this, InputSimCuentaActivity::class.java)) }
+		findViewById<Button>(R.id.btnSintesis)?.setOnClickListener { startActivity(Intent(this, SimulacionActivity::class.java)) }
+		findViewById<Button>(R.id.btnConsultaSim)?.setOnClickListener { startActivity(Intent(this, ConsultaSimulacionesActivity::class.java)) }
+		findViewById<Button>(R.id.btnAnalisisSim)?.setOnClickListener { startActivity(Intent(this, AnalisisSimActivity::class.java)) }
+	}
+}
+
+================================================================================
+TÍTULO: AnalisisSimActivity.kt
+RUTA: app/src/main/java/com/simulafin/AnalisisSimActivity.kt
+DESCRIPCIÓN: Módulo de Análisis Comparativo que despliega en paralelo hasta 3 simulaciones independientes seleccionadas mediante ComboBoxes para evaluación financiera cruzada.
+ENLACES: BaseDatosHelper.kt, Simulacion.kt, MainActivity.kt
+================================================================================
+package com.simulafin
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.Spinner
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.simulafin.clases.BaseDatosHelper
+import com.simulafin.clases.SesionUsuario
+import com.simulafin.clases.Simulacion
+import com.simulafin.clases.presentaPie
+import com.simulafin.clases.toFormatoChile
+class AnalisisSimActivity : AppCompatActivity() {
+	private lateinit var dbHelper: BaseDatosHelper
+	private lateinit var spnSim1: Spinner
+	private lateinit var spnSim2: Spinner
+	private lateinit var spnSim3: Spinner
+	private val listaNombresSimulaciones = mutableListOf<String>()
+	private val listaSimulacionesBD = mutableListOf<Simulacion>()
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_analisis_sim)
+		findViewById<ImageView>(R.id.btnVolverAnterior).setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+		dbHelper = BaseDatosHelper(this)
+		presentaPie("Módulo de Análisis Comparativo: Selección independiente de 3 simulaciones mediante ComboBox para evaluación en paralelo.")
+		val uActivo = dbHelper.obtenerNombreUsuarioActivo(SesionUsuario.usuarioActivo)
+		findViewById<TextView>(R.id.txvUsuarioActivo)?.text = "Usuario Activo: $uActivo"
+		spnSim1 = findViewById(R.id.spnSim1)
+		spnSim2 = findViewById(R.id.spnSim2)
+		spnSim3 = findViewById(R.id.spnSim3)
+	}
+}
+
+================================================================================
+TÍTULO: PresentaClave.kt
+RUTA: app/src/main/java/com/simulafin/clases/PresentaClave.kt
+DESCRIPCIÓN: Función de extensión para EditText que implementa la funcionalidad interactiva de alternar visibilidad de contraseña (mostrar/ocultar mediante el icono del ojo).
+ENLACES: LoginActivity.kt, RegistroActivity.kt, registroUsuarioNuevo.kt, RespaldoActivity.kt
+================================================================================
+package com.simulafin.clases
+import android.annotation.SuppressLint
+import android.text.InputType
+import android.view.MotionEvent
+import android.widget.EditText
+import com.simulafin.R
+@SuppressLint("ClickableViewAccessibility")
+fun EditText.presentaClave() {
+	val originalTypeface = this.typeface
+	this.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_eye, 0)
+	var isVisible = false
+	this.setOnTouchListener { _, event ->
+		if (event.action == MotionEvent.ACTION_UP) {
+			val drawableRight = this.compoundDrawablesRelative[2]
+			if (drawableRight != null) {
+				val boundLeft = this.width - this.paddingRight - drawableRight.intrinsicWidth - 24
+				if (event.x >= boundLeft) {
+					isVisible = !isVisible
+					this.inputType = if (isVisible) {
+						InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+					} else {
+						InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+					}
+					this.typeface = originalTypeface
+					this.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_eye, 0)
+					this.setSelection(this.text?.length ?: 0)
+					this.performClick()
+					return@setOnTouchListener true
+				}
+			}
+		}
+		false
+	}
+}
+
+================================================================================
+TÍTULO: CasosDeUsoSimulacionTest.kt
+RUTA: app/src/test/java/com/simulafin/CasosDeUsoSimulacionTest.kt
+DESCRIPCIÓN: Suite de pruebas unitarias que verifica los escenarios financieros de Emprendedor y Proyecto con Monto Fijo, validando reglas de negocio, cálculos de duración y alertas de saldo.
+ENLACES: SimulacionCalculo.kt, SimulacionController.kt, SimulacionRepository.kt
+================================================================================
+package com.simulafin
+import com.simulafin.clases.Cuenta
+import com.simulafin.clases.DetalleSimulacion
+import com.simulafin.clases.Item
+import com.simulafin.clases.Simulacion
+import com.simulafin.controller.GuardarSimulacionCommand
+import com.simulafin.controller.GuardarSimulacionResultado
+import com.simulafin.controller.SimulacionController
+import com.simulafin.data.SimulacionRepository
+import com.simulafin.domain.DetalleSimulacionEntrada
+import com.simulafin.domain.ResultadoCalculoSimulacion
+import com.simulafin.domain.SimulacionCalculo
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+class CasosDeUsoSimulacionTest {
+	private lateinit var repository: InMemorySimulacionRepository
+	private lateinit var controller: SimulacionController
+	@Before
+	fun setUp() {
+		repository = InMemorySimulacionRepository()
+		controller = SimulacionController(repository)
+	}
+	@Test
+	fun testCasoEmprendedor_EscenarioInicialYOptimizado() {
+		val idUsuario = 101
+		val nombreUsuario = "emprendedor_juan"
+		repository.usuarios[nombreUsuario] = idUsuario
+		val nombreCuenta = "Banco Estado - Capital Semilla"
+		val montoDisponible = 6_000_000
+		controller.insertarCuenta(idUsuario, nombreCuenta, montoDisponible)
+		val detallesEscenarioA = listOf(
+			DetalleSimulacionEntrada("Arriendo Local Comercial", 1_200_000),
+			DetalleSimulacionEntrada("Materias Primas e Insumos", 800_000),
+			DetalleSimulacionEntrada("Sueldo Personal Operativo", 1_500_000),
+			DetalleSimulacionEntrada("Servicios Básicos (Luz, Agua, Gas)", 250_000),
+			DetalleSimulacionEntrada("Marketing Digital & Publicidad", 250_000)
+		)
+		val commandA = GuardarSimulacionCommand(idUsuario = idUsuario, nombreSimulacion = "Panadería - Escenario Inicial", nombreCuenta = nombreCuenta, totalDisponible = montoDisponible.toLong(), detalles = detallesEscenarioA)
+		val resultadoA = controller.guardar(commandA)
+		assertTrue(resultadoA is GuardarSimulacionResultado.Guardada)
+		val calculoA = SimulacionCalculo.calcular(montoDisponible.toLong(), detallesEscenarioA)
+		assertEquals(4_000_000L, calculoA.totalEgresos)
+		assertEquals(1L, calculoA.meses)
+		assertEquals(2_000_000L, calculoA.excedente)
+	}
+	@Test
+	fun testCasoProyectoMontoFijo_PresupuestoSuficienteEInsuficiente() {
+		val idUsuario = 202
+		val nombreUsuario = "gestor_proyecto_maria"
+		repository.usuarios[nombreUsuario] = idUsuario
+		val nombreCuenta = "Fondo Inversión Proyecto Tech"
+		val montoDisponible = 15_000_000
+		controller.insertarCuenta(idUsuario, nombreCuenta, montoDisponible)
+		val detallesPlanificados = listOf(
+			DetalleSimulacionEntrada("Honorarios Equipo Desarrollo", 3_500_000),
+			DetalleSimulacionEntrada("Diseñador UX/UI Senior", 1_500_000),
+			DetalleSimulacionEntrada("Infraestructura Cloud AWS & Firebase", 500_000),
+			DetalleSimulacionEntrada("Licencias Software & Herramientas", 300_000),
+			DetalleSimulacionEntrada("Reserva de Contingencia", 700_000)
+		)
+		val commandProyectoA = GuardarSimulacionCommand(idUsuario = idUsuario, nombreSimulacion = "Proyecto Tech - Plan Normal", nombreCuenta = nombreCuenta, totalDisponible = montoDisponible.toLong(), detalles = detallesPlanificados)
+		val resA = controller.guardar(commandProyectoA)
+		assertTrue(resA is GuardarSimulacionResultado.Guardada)
+		val calculoPlanificado = SimulacionCalculo.calcular(montoDisponible.toLong(), detallesPlanificados)
+		assertEquals(6_500_000L, calculoPlanificado.totalEgresos)
+		assertEquals(2L, calculoPlanificado.meses)
+		assertEquals(2_000_000L, calculoPlanificado.excedente)
+	}
+}
+class InMemorySimulacionRepository : SimulacionRepository {
+	val usuarios = mutableMapOf<String, Int>()
+	val cuentas = mutableListOf<Cuenta>()
+	val items = mutableListOf<Item>()
+	val simulaciones = mutableListOf<Simulacion>()
+	val detalles = mutableListOf<DetalleSimulacion>()
+	private var autoIdCuenta = 1
+	private var autoIdItem = 1
+	private var autoIdSim = 1
+	private var autoIdDetalle = 1
+	override fun obtenerIdUsuarioActivo(nombreUsuario: String): Int = usuarios[nombreUsuario] ?: 1
+	override fun obtenerNombreUsuarioActivo(nombreUsuario: String): String = nombreUsuario
+	override fun obtenerSimulaciones(idUsuario: Int): List<Simulacion> = simulaciones.filter { it.idUsuario == idUsuario }
+	override fun obtenerCuentas(idUsuario: Int): List<Cuenta> = cuentas.filter { it.idUsuario == idUsuario }
+	override fun obtenerItems(idUsuario: Int): List<Item> = items.filter { it.idUsuario == idUsuario }
+	override fun obtenerDetallesSimulacion(idSimulacion: Int): List<DetalleSimulacion> = detalles.filter { it.idSim == idSimulacion }
+	override fun eliminarSimulacion(idSimulacion: Int): Boolean { detalles.removeAll { it.idSim == idSimulacion }; return simulaciones.removeAll { it.idSim == idSimulacion } }
+	override fun actualizarCuenta(idCuenta: Int, nombre: String, total: Int): Boolean {
+		val index = cuentas.indexOfFirst { it.idCuenta == idCuenta }
+		if (index >= 0) { cuentas[index] = cuentas[index].copy(nombreCuenta = nombre, totalCuenta = total); return true }
+		return false
+	}
+	override fun cuentaOcupada(idCuenta: Int): String = simulaciones.find { it.idCuenta == idCuenta }?.nombreSim ?: ""
+	override fun eliminarCuenta(idCuenta: Int): Boolean = cuentas.removeAll { it.idCuenta == idCuenta }
+	override fun itemOcupado(idItem: Int): String = ""
+	override fun eliminarItem(idItem: Int): Boolean = items.removeAll { it.idItem == idItem }
+	override fun insertarSimulacion(idCuenta: Int, idUsuario: Int, nombre: String, totalDisponible: Int, totalEgresos: Int, meses: Int, excedente: Int): Long {
+		val newSim = Simulacion(idSim = autoIdSim++, idCuenta = idCuenta, idUsuario = idUsuario, nombreSim = nombre, fechaHoraSim = "2026-10-26", totalDisponible = totalDisponible, totalEgresos = totalEgresos, meses = meses, excedente = excedente)
+		simulaciones.add(newSim)
+		return newSim.idSim.toLong()
+	}
+	override fun insertarCuenta(idUsuario: Int, nombre: String, total: Int): Boolean {
+		cuentas.add(Cuenta(idCuenta = autoIdCuenta++, idUsuario = idUsuario, nombreCuenta = nombre, totalCuenta = total, fechaHoraCuenta = "2026-10-26"))
+		return true
+	}
+	override fun insertarItem(idUsuario: Int, nombre: String, valor: Int): Boolean {
+		items.add(Item(idItem = autoIdItem++, idUsuario = idUsuario, nombreItem = nombre, valorItem = valor))
+		return true
+	}
+	override fun obtenerIdCuenta(idUsuario: Int, nombreCuenta: String): Int? = cuentas.find { it.idUsuario == idUsuario && it.nombreCuenta == nombreCuenta }?.idCuenta
+	override fun obtenerSimulacionId(idUsuario: Int, nombreSimulacion: String): Int? = simulaciones.find { it.idUsuario == idUsuario && it.nombreSim == nombreSimulacion }?.idSim
+	override fun tieneDetalles(idSimulacion: Int): Boolean = detalles.any { it.idSim == idSimulacion }
+	override fun guardarCompleta(idUsuario: Int, idCuenta: Int, nombreSimulacion: String, totalDisponible: Int, resultado: ResultadoCalculoSimulacion, detallesInput: List<DetalleSimulacionEntrada>): Int {
+		val simExistenteId = obtenerSimulacionId(idUsuario, nombreSimulacion)
+		val idSim = simExistenteId ?: autoIdSim++
+		if (simExistenteId == null) {
+			simulaciones.add(Simulacion(idSim = idSim, idCuenta = idCuenta, idUsuario = idUsuario, nombreSim = nombreSimulacion, fechaHoraSim = "2026-10-26", totalDisponible = totalDisponible, totalEgresos = resultado.totalEgresos.toInt(), meses = resultado.meses.toInt(), excedente = resultado.excedente.toInt()))
+		}
+		for (det in detallesInput) {
+			detalles.add(DetalleSimulacion(idDetalle = autoIdDetalle++, idSim = idSim, nombreItem = det.nombreItem, valorItem = det.valorItem))
+		}
+		return idSim
+	}
+}

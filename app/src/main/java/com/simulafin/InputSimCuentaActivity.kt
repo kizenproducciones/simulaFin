@@ -98,25 +98,57 @@ class InputSimCuentaActivity : AppCompatActivity() {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 if (position > 0 && position <= listaSimulacionesBD.size) {
                     val simObj = listaSimulacionesBD[position - 1]
-                    val cuentaObj = listaCuentasBD.find { it.idCuenta == simObj.idCuenta }
+
+                    isUpdatingCuentasProgrammatically = true
+
+                    // 1. Buscar simultáneamente la cuenta asociada por ID de cuenta o por nombre de cuenta
+                    var cuentaObj = listaCuentasBD.find { it.idCuenta == simObj.idCuenta }
+                    if (cuentaObj == null && simObj.idCuenta > 0) {
+                        val nomCtaBD = dbHelper.obtenerNombreCuentaPorId(simObj.idCuenta)
+                        if (nomCtaBD.isNotEmpty()) {
+                            cuentaObj = listaCuentasBD.find { it.nombreCuenta.equals(nomCtaBD, ignoreCase = true) }
+                                ?: Cuenta(idCuenta = simObj.idCuenta, nombreCuenta = nomCtaBD, totalCuenta = simObj.totalDisponible)
+                        }
+                    }
+
+                    // 2. Sincronizar simultáneamente el Spinner spnSeleccionCuenta y el monto txtValorCuenta
                     if (cuentaObj != null) {
-                        val cuentaIndex = listaCuentasBD.indexOf(cuentaObj)
-                        spnSeleccionCuenta.setSelection(cuentaIndex + 1)
-                        txtValorCuenta.setText(cuentaObj.totalCuenta.toString())
+                        val cuentaIndex = listaCuentasBD.indexOfFirst { it.idCuenta == cuentaObj.idCuenta || it.nombreCuenta.equals(cuentaObj.nombreCuenta, ignoreCase = true) }
+                        if (cuentaIndex >= 0) {
+                            spnSeleccionCuenta.setSelection(cuentaIndex + 1)
+                            txtValorCuenta.setText(cuentaObj.totalCuenta.toString())
+                        } else {
+                            cargarDatosDesdeBD()
+                            val nuevoIndex = listaCuentasBD.indexOfFirst { it.idCuenta == cuentaObj.idCuenta || it.nombreCuenta.equals(cuentaObj.nombreCuenta, ignoreCase = true) }
+                            if (nuevoIndex >= 0) {
+                                spnSeleccionCuenta.setSelection(nuevoIndex + 1)
+                                txtValorCuenta.setText(cuentaObj.totalCuenta.toString())
+                            } else {
+                                spnSeleccionCuenta.setSelection(0)
+                                txtValorCuenta.setText(simObj.totalDisponible.toString())
+                            }
+                        }
                     } else {
+                        spnSeleccionCuenta.setSelection(0)
                         txtValorCuenta.setText(simObj.totalDisponible.toString())
                     }
 
-                    // Sincronizar SesionSimulacion con los items de la simulación seleccionada
+                    isUpdatingCuentasProgrammatically = false
+
+                    // 3. Sincronizar SesionSimulacion con los datos y ítems de la simulación seleccionada
                     SesionSimulacion.simulacion = simObj.nombreSim
+                    SesionSimulacion.cuenta = cuentaObj?.nombreCuenta ?: ""
+                    SesionSimulacion.valorCuenta = txtValorCuenta.text.toString()
                     SesionSimulacion.listaItemsAgregados.clear()
                     val detallesBD = dbHelper.obtenerDetallesSimulacion(simObj.idSim)
                     for (det in detallesBD) {
                         SesionSimulacion.listaItemsAgregados.add("${det.nombreItem} - $${det.valorItem}")
                     }
                 } else if (position == 0) {
+                    isUpdatingCuentasProgrammatically = true
                     spnSeleccionCuenta.setSelection(0)
                     txtValorCuenta.setText("")
+                    isUpdatingCuentasProgrammatically = false
                     SesionSimulacion.limpiar()
                 }
             }

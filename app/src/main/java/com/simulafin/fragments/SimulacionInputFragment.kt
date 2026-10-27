@@ -143,17 +143,43 @@ class SimulacionInputFragment : Fragment() {
                 if (position > 0 && position <= listaSimulacionesBD.size) {
                     val simObj = listaSimulacionesBD[position - 1]
 
-                    // Presentar la cuenta asociada
-                    val cuentaObj = listaCuentasBD.find { it.idCuenta == simObj.idCuenta }
+                    isUpdatingCuentasProgrammatically = true
+
+                    // 1. Buscar simultáneamente la cuenta asociada por ID de cuenta o por nombre de cuenta
+                    var cuentaObj = listaCuentasBD.find { it.idCuenta == simObj.idCuenta }
+                    if (cuentaObj == null && simObj.idCuenta > 0) {
+                        val listaCuentasFrescas = controller.obtenerCuentas(idUsuarioActivo)
+                        val ctaFresca = listaCuentasFrescas.find { it.idCuenta == simObj.idCuenta }
+                        if (ctaFresca != null) {
+                            cuentaObj = listaCuentasBD.find { it.nombreCuenta.equals(ctaFresca.nombreCuenta, ignoreCase = true) } ?: ctaFresca
+                        }
+                    }
+
+                    // 2. Sincronizar simultáneamente el Spinner spnCuenta y el monto disponible txtTotalCuenta
                     if (cuentaObj != null) {
-                        val cuentaIndex = listaCuentasBD.indexOf(cuentaObj)
-                        spnCuenta.setSelection(cuentaIndex + 1)
-                        txtTotalCuenta.setText(cuentaObj.totalCuenta.toString())
+                        val cuentaIndex = listaCuentasBD.indexOfFirst { it.idCuenta == cuentaObj.idCuenta || it.nombreCuenta.equals(cuentaObj.nombreCuenta, ignoreCase = true) }
+                        if (cuentaIndex >= 0) {
+                            spnCuenta.setSelection(cuentaIndex + 1)
+                            txtTotalCuenta.setText(cuentaObj.totalCuenta.toString())
+                        } else {
+                            cargarCuentasDesdeBD()
+                            val nuevoIndex = listaCuentasBD.indexOfFirst { it.idCuenta == cuentaObj.idCuenta || it.nombreCuenta.equals(cuentaObj.nombreCuenta, ignoreCase = true) }
+                            if (nuevoIndex >= 0) {
+                                spnCuenta.setSelection(nuevoIndex + 1)
+                                txtTotalCuenta.setText(cuentaObj.totalCuenta.toString())
+                            } else {
+                                spnCuenta.setSelection(0)
+                                txtTotalCuenta.setText(simObj.totalDisponible.toString())
+                            }
+                        }
                     } else {
+                        spnCuenta.setSelection(0)
                         txtTotalCuenta.setText(simObj.totalDisponible.toString())
                     }
 
-                    // Cargar los items en la lista lstItemsSeleccionados
+                    isUpdatingCuentasProgrammatically = false
+
+                    // 3. Cargar simultáneamente los ítems pertenecientes a la simulación seleccionada
                     listaItemsAgregados.clear()
                     val detallesBD = controller.obtenerDetallesSimulacion(simObj.idSim)
                     for (det in detallesBD) {
@@ -161,7 +187,11 @@ class SimulacionInputFragment : Fragment() {
                     }
                     adapterListado.notifyDataSetChanged()
                 } else {
+                    // Si se selecciona la opción por defecto ("Seleccione la simulación")
+                    isUpdatingCuentasProgrammatically = true
+                    spnCuenta.setSelection(0)
                     txtTotalCuenta.setText("")
+                    isUpdatingCuentasProgrammatically = false
                     listaItemsAgregados.clear()
                     adapterListado.notifyDataSetChanged()
                 }

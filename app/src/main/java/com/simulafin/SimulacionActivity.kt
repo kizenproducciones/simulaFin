@@ -61,33 +61,6 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
     override fun onDatosSimulacionIngresados(totalGastos: Long, totalCuenta: Long) {
         val fragmentOutput = supportFragmentManager.findFragmentById(R.id.containerOutput) as? SimulacionOutputFragment
         fragmentOutput?.actualizarResultados(totalGastos, totalCuenta)
-
-        // Validación de saldo insuficiente con texto blanco para evitar saturación visual
-        if (totalGastos > 0 && totalCuenta < totalGastos) {
-            val builderAlerta = AlertDialog.Builder(this)
-
-            val tvTitle = TextView(this).apply {
-                text = "⚠️ ADVERTENCIA DE SALDO"
-                setTextColor(Color.WHITE)
-                textSize = 18f
-                setTypeface(null, android.graphics.Typeface.BOLD)
-                setPadding(50, 40, 50, 10)
-            }
-
-            val tvMessage = TextView(this).apply {
-                text = "El monto total de la cuenta (\$$totalCuenta) no alcanza para cubrir el total de ítems de egreso mensuales (\$$totalGastos)."
-                setTextColor(Color.WHITE)
-                textSize = 15f
-                setPadding(50, 20, 50, 30)
-            }
-
-            builderAlerta.setCustomTitle(tvTitle)
-            builderAlerta.setView(tvMessage)
-            builderAlerta.setPositiveButton("Entendido") { dialog, _ ->
-                dialog.dismiss()
-            }
-            builderAlerta.show()
-        }
     }
 
     override fun onSolicitarRecalcular() {
