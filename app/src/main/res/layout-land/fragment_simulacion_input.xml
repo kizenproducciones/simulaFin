@@ -7,6 +7,7 @@
     android:padding="6dp"
     tools:context=".fragments.SimulacionInputFragment">
 
+<<<<<<< HEAD
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -258,5 +259,246 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+=======
+    <TextView
+        android:id="@+id/tvTituloInput"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Entradas de la Simulación"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- SIMULACIÓN -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEliminaSim"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="-"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_red"
+        app:layout_constraintBottom_toBottomOf="@+id/spnSimulacion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnSimulacion"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <Spinner
+        android:id="@+id/spnSimulacion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="38dp"
+        app:layout_constraintEnd_toStartOf="@+id/btnNuevaSim"
+        app:layout_constraintStart_toEndOf="@+id/btnEliminaSim"
+        app:layout_constraintTop_toBottomOf="@+id/tvTituloInput" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNuevaSim"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="+"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_green"
+        app:layout_constraintBottom_toBottomOf="@+id/spnSimulacion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnSimulacion"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <!-- CUENTA -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEliminaCuenta"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="-"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_red"
+        app:layout_constraintBottom_toBottomOf="@+id/spnCuenta"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnCuenta"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <Spinner
+        android:id="@+id/spnCuenta"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="38dp"
+        app:layout_constraintEnd_toStartOf="@+id/btnNuevaCuenta"
+        app:layout_constraintStart_toEndOf="@+id/btnEliminaCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/spnSimulacion" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNuevaCuenta"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="+"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_green"
+        app:layout_constraintBottom_toBottomOf="@+id/spnCuenta"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnCuenta"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <EditText
+        android:id="@+id/txtTotalCuenta"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:hint="Monto total cuenta"
+        android:inputType="number"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textColorHint="#9AA2B0"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toStartOf="@+id/btnGrabaValorCta"
+        app:layout_constraintStart_toStartOf="@+id/spnCuenta"
+        app:layout_constraintTop_toBottomOf="@+id/spnCuenta" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGrabaValorCta"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="✔"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:backgroundTint="@color/button_green"
+        app:layout_constraintBottom_toBottomOf="@+id/txtTotalCuenta"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/txtTotalCuenta"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="4dp"
+        android:background="#454F5E"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtTotalCuenta" />
+
+    <!-- ITEM -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEliminaItem"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="-"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_red"
+        app:layout_constraintBottom_toBottomOf="@+id/spnItems"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnItems"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <Spinner
+        android:id="@+id/spnItems"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:minHeight="38dp"
+        app:layout_constraintEnd_toStartOf="@+id/btnNuevoItem"
+        app:layout_constraintStart_toEndOf="@+id/btnEliminaItem"
+        app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNuevoItem"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:padding="0dp"
+        android:text="+"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/button_green"
+        app:layout_constraintBottom_toBottomOf="@+id/spnItems"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/spnItems"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
+
+    <EditText
+        android:id="@+id/txtValorItem"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:hint="Monto ítem"
+        android:inputType="number"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textColorHint="#9AA2B0"
+        android:textSize="13sp"
+        app:layout_constraintEnd_toEndOf="@+id/spnItems"
+        app:layout_constraintStart_toStartOf="@+id/spnItems"
+        app:layout_constraintTop_toBottomOf="@+id/spnItems" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAgregaItem"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginTop="4dp"
+        android:text="Agregar"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        app:backgroundTint="@color/button_green"
+        app:cornerRadius="6dp"
+        app:layout_constraintStart_toStartOf="@+id/txtValorItem"
+        app:layout_constraintTop_toBottomOf="@+id/txtValorItem" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAgregaItem2"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginStart="8dp"
+        android:text="Eliminar"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        app:backgroundTint="@color/button_red"
+        app:cornerRadius="6dp"
+        app:layout_constraintStart_toEndOf="@+id/btnAgregaItem"
+        app:layout_constraintTop_toTopOf="@+id/btnAgregaItem" />
+
+    <ListView
+        android:id="@+id/lstItemsSeleccionados"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_spinner_border"
+        android:fadeScrollbars="false"
+        android:scrollbarFadeDuration="0"
+        android:scrollbars="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnAgregaItem" />
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -292,14 +292,26 @@ class SimulacionInputFragment : Fragment() {
         }
     }
 
+<<<<<<< HEAD
+=======
+    fun onSimulacionGuardadaExitosa(nombreSimulacion: String) {
+        cargarSimulacionesDesdeBD(nombreSimulacion)
+    }
+
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     private fun cargarDatosDesdeBD() {
         cargarSimulacionesDesdeBD()
         cargarCuentasDesdeBD()
         cargarItemsDesdeBD()
     }
 
+<<<<<<< HEAD
     private fun cargarSimulacionesDesdeBD() {
         val seleccionPrev = spnSimulacion.selectedItem?.toString() ?: ""
+=======
+    private fun cargarSimulacionesDesdeBD(seleccionTarget: String? = null) {
+        val seleccionPrev = seleccionTarget ?: (spnSimulacion.selectedItem?.toString() ?: "")
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
         listaSimulacionesBD.clear()
         listaSimulaciones.clear()
         val simulaciones = controller.obtenerSimulaciones(idUsuarioActivo)
@@ -317,7 +329,15 @@ class SimulacionInputFragment : Fragment() {
         adapterSimulacion.notifyDataSetChanged()
         val index = listaSimulaciones.indexOf(seleccionPrev)
         if (index > 0) {
+<<<<<<< HEAD
             spnSimulacion.setSelection(index)
+=======
+            val posicionActual = spnSimulacion.selectedItemPosition
+            spnSimulacion.setSelection(index)
+            if (posicionActual == index) {
+                spnSimulacion.onItemSelectedListener?.onItemSelected(spnSimulacion, null, index, index.toLong())
+            }
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
         }
     }
 

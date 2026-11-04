@@ -6,6 +6,10 @@ import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
 import android.os.Bundle
 import android.os.Environment
+<<<<<<< HEAD
+=======
+import android.widget.EditText
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -59,8 +63,16 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
     override fun getSimulacionController(): SimulacionController = simulacionController
 
     override fun onDatosSimulacionIngresados(totalGastos: Long, totalCuenta: Long) {
+<<<<<<< HEAD
         val fragmentOutput = supportFragmentManager.findFragmentById(R.id.containerOutput) as? SimulacionOutputFragment
         fragmentOutput?.actualizarResultados(totalGastos, totalCuenta)
+=======
+        val fragmentInput = supportFragmentManager.findFragmentById(R.id.containerInput) as? SimulacionInputFragment
+        val listaItems = fragmentInput?.getListaItemsAgregados() ?: emptyList()
+
+        val fragmentOutput = supportFragmentManager.findFragmentById(R.id.containerOutput) as? SimulacionOutputFragment
+        fragmentOutput?.actualizarResultados(totalGastos, totalCuenta, listaItems)
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     }
 
     override fun onSolicitarRecalcular() {
@@ -128,9 +140,13 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
                     }
                     .setNegativeButton("No") { dialog, _ ->
                         dialog.dismiss()
+<<<<<<< HEAD
                         val fragmentInput = supportFragmentManager
                             .findFragmentById(R.id.containerInput) as? SimulacionInputFragment
                         fragmentInput?.mostrarDialogNuevaSimulacion()
+=======
+                        mostrarDialogGuardarComoNuevaSimulacion(command)
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
                     }
                     .show()
             }
@@ -140,6 +156,12 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
                     "Simulación '${command.nombreSimulacion}' guardada correctamente",
                     Toast.LENGTH_LONG
                 ).show()
+<<<<<<< HEAD
+=======
+                val fragmentInput = supportFragmentManager
+                    .findFragmentById(R.id.containerInput) as? SimulacionInputFragment
+                fragmentInput?.onSimulacionGuardadaExitosa(command.nombreSimulacion)
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
             }
             is GuardarSimulacionResultado.Rechazada -> {
                 Toast.makeText(this, resultado.mensaje, Toast.LENGTH_SHORT).show()
@@ -150,6 +172,36 @@ class SimulacionActivity : AppCompatActivity(), OnSimulacionDatosListener, Simul
         }
     }
 
+<<<<<<< HEAD
+=======
+    private fun mostrarDialogGuardarComoNuevaSimulacion(commandOriginal: GuardarSimulacionCommand) {
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle("Guardar como nueva simulación")
+
+        val input = EditText(this)
+        input.hint = "Ingrese el nuevo nombre de la simulación"
+        input.setPadding(40, 30, 40, 30)
+        builder.setView(input)
+
+        builder.setPositiveButton("Guardar") { dialog, _ ->
+            val nuevoNombre = input.text.toString().trim()
+            if (nuevoNombre.isEmpty()) {
+                Toast.makeText(this, "Por favor ingrese un nombre válido", Toast.LENGTH_SHORT).show()
+            } else {
+                val nuevoCommand = commandOriginal.copy(nombreSimulacion = nuevoNombre)
+                manejarResultadoGuardado(nuevoCommand, sobrescribirConfirmado = false)
+            }
+            dialog.dismiss()
+        }
+
+        builder.setNegativeButton("Cancelar") { dialog, _ ->
+            dialog.dismiss()
+        }
+
+        builder.show()
+    }
+
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     override fun onSolicitarImprimirSimulacion() {
         val fragmentInput = supportFragmentManager.findFragmentById(R.id.containerInput) as? SimulacionInputFragment
         val fragmentOutput = supportFragmentManager.findFragmentById(R.id.containerOutput) as? SimulacionOutputFragment

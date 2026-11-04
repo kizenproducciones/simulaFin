@@ -4,8 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+<<<<<<< HEAD
 import android.widget.Button
 import android.widget.EditText
+=======
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ListView
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.simulafin.R
@@ -18,6 +25,13 @@ class SimulacionOutputFragment : Fragment() {
     private var txtTotalMeses: EditText? = null
     private var txtExcedente: EditText? = null
 
+<<<<<<< HEAD
+=======
+    private var lstDetalleItemsOutput: ListView? = null
+    private var adapterDetalles: ArrayAdapter<String>? = null
+    private val listaItemsDetalle = mutableListOf<String>()
+
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -33,6 +47,19 @@ class SimulacionOutputFragment : Fragment() {
         txtTotalMeses = view.findViewById(R.id.txtTotalMeses)
         txtExcedente = view.findViewById(R.id.txtExcedente)
 
+<<<<<<< HEAD
+=======
+        lstDetalleItemsOutput = view.findViewById(R.id.lstDetalleItemsOutput)
+        if (lstDetalleItemsOutput != null) {
+            adapterDetalles = ArrayAdapter(
+                requireContext(),
+                R.layout.item_detalle_simulacion,
+                listaItemsDetalle
+            )
+            lstDetalleItemsOutput?.adapter = adapterDetalles
+        }
+
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
         val btnGuardaSim = view.findViewById<Button>(R.id.btnGuardaSim)
         val btnLimpiar = view.findViewById<Button>(R.id.btnLimpiar)
         val btnEliminaSim = view.findViewById<Button>(R.id.btnEliminaSim)
@@ -70,6 +97,11 @@ class SimulacionOutputFragment : Fragment() {
         txtTotalItems?.setText("")
         txtTotalMeses?.setText("")
         txtExcedente?.setText("")
+<<<<<<< HEAD
+=======
+        listaItemsDetalle.clear()
+        adapterDetalles?.notifyDataSetChanged()
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     }
 
     fun printSimulacion() {
@@ -99,7 +131,11 @@ class SimulacionOutputFragment : Fragment() {
         builder.show()
     }
 
+<<<<<<< HEAD
     fun actualizarResultados(totalGastos: Long, totalCuenta: Long = 0L) {
+=======
+    fun actualizarResultados(totalGastos: Long, totalCuenta: Long = 0L, listaItems: List<String> = emptyList()) {
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
         if (txtTotalItems == null) return
 
         txtTotalItems?.setText("$totalGastos")
@@ -116,5 +152,12 @@ class SimulacionOutputFragment : Fragment() {
             txtTotalMeses?.setText("")
             txtExcedente?.setText("")
         }
+<<<<<<< HEAD
+=======
+
+        listaItemsDetalle.clear()
+        listaItemsDetalle.addAll(listaItems)
+        adapterDetalles?.notifyDataSetChanged()
+>>>>>>> 3a5c600 (VERSION MEJORADA detlles correjidos en sintesis renombra sim)
     }
 }
