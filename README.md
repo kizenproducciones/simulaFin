@@ -1,9 +1,10 @@
-El objetivo del repositorio es el desarrollo colaborativo de una app con android studio lenguaje kotlin
-Aqui está la documentación y el código
-para entregar en los ramos de TNT y Metodologías
-app SimulaFin
-simuladorFinanzasPersonales Básico
+﻿# simulador-financiero-web
 
-Ahylin Gonzalez
-Ignacio Gaete
-Jorge Vera
+## Descripción
+Simulador financiero (SimulaFin) en versión web.
+
+## Tecnologías
+- HTML, CSS, JavaScript
+
+## Objetivo
+Simular escenarios/cálculos financieros de forma interactiva.
