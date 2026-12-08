@@ -1,10 +1,16 @@
 ﻿# simulador-financiero-web
 
 ## Descripción
-Simulador financiero (SimulaFin) en versión web.
+Aplicación Android (Kotlin) para simulación financiera (SimulaFin).
+
+## Contenido
+- Proyecto Android/Gradle con módulo pp.
+- Configuración de build (uild.gradle.kts, settings, etc.).
 
 ## Tecnologías
-- HTML, CSS, JavaScript
+- Kotlin
+- Android SDK
+- Gradle
 
 ## Objetivo
-Simular escenarios/cálculos financieros de forma interactiva.
+Simular escenarios/cálculos financieros en una app Android.
